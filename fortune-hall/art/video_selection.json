@@ -3,6 +3,11 @@
     "greeting.mp4": "video_candidates/ziwei/T2_v1.mp4",
     "listening.mp4": "video_candidates/ziwei/T3_v1.mp4",
     "thinking.mp4": "video_candidates/ziwei/T4_v2.mp4",
-    "chart_intro.mp4": "video_candidates/ziwei/T5_v1.mp4"
+    "chart_intro.mp4": "video_candidates/ziwei/T5_v1.mp4",
+    "enter.mp4": "video_candidates/ziwei/T1_v1.mp4"
+  },
+  "scenes": {
+    "lobby_loop.mp4": "video_candidates/scenes/G2_v1.mp4",
+    "enter_hall.mp4": "video_candidates/scenes/G1k3_v1.mp4"
   }
 }

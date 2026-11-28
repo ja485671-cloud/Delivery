@@ -1,0 +1,86 @@
+{
+  "G1_v1.mp4": {
+    "clip": "scenes.G1",
+    "note": "走進命理館（入口 → 大廳）",
+    "model": "fal-ai/kling-video/v2.5-turbo/pro/image-to-video",
+    "prompt": "First-person point of view at night: the camera walks up the misty stone steps toward the ornate carved wooden doors of an old fortune-telling house. The heavy doors slowly swing open by themselves, warm golden light pours out, and the camera glides forward through the doorway into a grand circular hall with a domed wooden ceiling, a round skylight with a beam of moonlight, and five glowing colored doorways. Smooth continuous forward dolly movement, cinematic, photorealistic, no people",
+    "start": "content/scenes/entrance.png",
+    "end": "content/scenes/lobby_portrait.png",
+    "duration": 5,
+    "say": null,
+    "voice": null,
+    "generated_at": "2026-11-28T06:44:30+00:00"
+  },
+  "G2_v1.mp4": {
+    "clip": "scenes.G2",
+    "note": "大廳待機（循環）",
+    "model": "fal-ai/kling-video/v2.5-turbo/pro/image-to-video",
+    "prompt": "A grand circular hall at night, completely still camera. The beam of moonlight from the skylight shimmers softly, thin incense smoke drifts slowly across the floor, stars twinkle inside the purple doorway, the crescent moon glows in the blue doorway, the red lanterns in the red doorway sway gently, tiny golden dust particles float in the light. No people, no camera movement, photorealistic, seamless loop",
+    "start": "content/scenes/lobby_portrait.png",
+    "end": "content/scenes/lobby_portrait.png",
+    "duration": 5,
+    "say": null,
+    "voice": null,
+    "generated_at": "2026-11-28T06:48:16+00:00"
+  },
+  "G1_v2.mp4": {
+    "clip": "scenes.G1",
+    "note": "走進命理館（關著的門 → 開門 → 大廳）",
+    "model": "fal-ai/kling-video/v2.5-turbo/pro/image-to-video",
+    "prompt": "First-person point of view at night. The ornate carved wooden doors of an old fortune-telling house are shut tight, with only a thin line of golden light glowing through the gap. The camera slowly walks up the misty stone steps toward the closed doors. As the camera gets close, the heavy doors slowly swing open inward by themselves, warm golden light floods out through the mist, and the camera glides forward through the doorway into a grand circular hall with a domed wooden ceiling, a round skylight with a beam of moonlight, and five glowing colored doorways. Smooth continuous forward dolly movement, cinematic, photorealistic, no people",
+    "start": "content/scenes/entrance_closed.png",
+    "end": "content/scenes/lobby_portrait.png",
+    "duration": 5,
+    "say": null,
+    "voice": null,
+    "generated_at": "2026-11-28T07:01:38+00:00"
+  },
+  "G1_v3.mp4": {
+    "clip": "scenes.G1",
+    "note": "走進命理館（關著的門 → 開門 → 大廳）",
+    "model": "fal-ai/kling-video/v2.5-turbo/pro/image-to-video",
+    "prompt": "First-person point of view at night. The ornate carved wooden doors of an old fortune-telling house are shut tight, with only a thin line of golden light glowing through the gap. The camera slowly walks up the misty stone steps toward the closed doors. As the camera gets close, the heavy doors slowly swing open inward by themselves, warm golden light floods out through the mist, and the camera glides forward through the doorway into a grand circular hall with a domed wooden ceiling, a round skylight with a beam of moonlight, and five glowing colored doorways. Smooth continuous forward dolly movement, cinematic, photorealistic, no people",
+    "start": "content/scenes/entrance_closed.png",
+    "end": "content/scenes/lobby_portrait.png",
+    "duration": 5,
+    "say": null,
+    "voice": null,
+    "generated_at": "2026-11-28T07:07:38+00:00"
+  },
+  "G1_v4.mp4": {
+    "clip": "scenes.G1",
+    "note": "走進命理館（關著的門 → 走上石階 → 推開門 → 大廳，10 秒）",
+    "model": "fal-ai/kling-video/v2.5-turbo/pro/image-to-video",
+    "prompt": "First-person point of view of a person walking slowly at a natural, unhurried walking pace at night, with a gentle walking head bob. The two wooden doors of an old fortune-telling house are shut tight, with only a thin line of golden light glowing through the center seam. The person slowly climbs the misty stone steps one by one toward the closed doors and stops in front of them. Two hands reach out from the bottom of the frame, press against the two doors and slowly push them open inward. Warm golden light floods out through the mist. Then the person slowly walks through the doorway into a grand circular hall with a domed wooden ceiling, a round skylight with a beam of moonlight, and five glowing colored doorways, and stops in the center of the hall. Slow, calm, cinematic, photorealistic",
+    "start": "content/scenes/entrance_closed.png",
+    "end": "content/scenes/lobby_portrait.png",
+    "duration": 10,
+    "say": null,
+    "voice": null,
+    "generated_at": "2026-11-28T07:10:50+00:00"
+  },
+  "G1_v5.mp4": {
+    "clip": "scenes.G1",
+    "note": "走進命理館（關門 → 門往內開 → 走進大廳，10 秒，不出現手）",
+    "model": "fal-ai/kling-video/v2.5-turbo/pro/image-to-video",
+    "prompt": "First-person point of view of a visitor walking slowly at a calm, natural walking pace at night, with a very gentle walking sway. In front of the visitor are the two closed wooden doors of an old fortune-telling house, with a thin line of golden light glowing through the center seam. The visitor slowly walks up the misty stone steps toward the doors. Then the two doors slowly open by themselves, swinging INWARD, away from the viewer, into the building: the left door rotates on its left-side hinge and swings back into the interior, the right door rotates on its right-side hinge and swings back into the interior, so the door leaves move away from the camera and end up pressed against the inside walls of the entrance hall. The doors never move toward the camera. Warm golden light floods out through the mist. The visitor then walks slowly through the open doorway into a grand circular hall with a domed wooden ceiling, a round skylight with a beam of moonlight, and five glowing colored doorways, and stops in the center of the hall. No hands, no arms, no people visible at any time. Slow, calm, cinematic, photorealistic",
+    "start": "content/scenes/entrance_closed.png",
+    "end": "content/scenes/lobby_portrait.png",
+    "duration": 10,
+    "say": null,
+    "voice": null,
+    "generated_at": "2026-11-28T07:21:24+00:00"
+  },
+  "G1k3_v1.mp4": {
+    "clip": "scenes.G1k3",
+    "note": "走進命理館（Kling 3.0 Pro 版本，對照用）",
+    "model": "fal-ai/kling-video/v3/pro/image-to-video",
+    "prompt": "First-person point of view of a visitor walking slowly at a calm, natural walking pace at night, with a very gentle walking sway. In front of the visitor are the two closed wooden doors of an old fortune-telling house, with a thin line of golden light glowing through the center seam. The visitor slowly walks up the misty stone steps toward the doors. Then the two doors slowly open by themselves, swinging INWARD, away from the viewer, into the building: the left door rotates on its left-side hinge and swings back into the interior, the right door rotates on its right-side hinge and swings back into the interior, so the door leaves move away from the camera and end up pressed against the inside walls of the entrance hall. The doors never move toward the camera. Warm golden light floods out through the mist. The visitor then walks slowly through the open doorway into a grand circular hall with a domed wooden ceiling, a round skylight with a beam of moonlight, and five glowing colored doorways, and stops in the center of the hall. No hands, no arms, no people visible at any time. Slow, calm, cinematic, photorealistic",
+    "start": "content/scenes/entrance_closed.png",
+    "end": "content/scenes/lobby_portrait.png",
+    "duration": 10,
+    "say": null,
+    "voice": null,
+    "generated_at": "2026-11-28T07:27:24+00:00"
+  }
+}

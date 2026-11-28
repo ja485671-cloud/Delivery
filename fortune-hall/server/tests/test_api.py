@@ -20,6 +20,14 @@ def test_ziwei_matches_verified_chart():
     assert "简" not in str(d) and "宫" not in str(d)  # 已轉繁體
 
 
+def test_branch_chou_not_converted_to_ugly():
+    # OpenCC 會把地支「丑」轉成「醜」，tw.py 要改回來
+    d = client.post("/api/chart/ziwei", json={"calendar": "solar", "birth_date": "1990-06-15",
+                                               "birth_time": "08:30", "gender": "男"}).json()
+    branches = [p["branch"] for p in d["chart"]["palaces"]]
+    assert "丑" in branches and "醜" not in str(d)
+
+
 def test_ziwei_requires_time():
     r = client.post("/api/chart/ziwei", json={**ME, "birth_time": None})
     assert r.status_code == 422 and "時辰" in r.json()["error"]

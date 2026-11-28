@@ -11,3 +11,6 @@ art/candidates/**/*.png
 # AI 影片候選（體積大，只留在本機；參數記在 manifest.json）
 art/video_candidates/**/*.mp4
 art/video_candidates/**/*.mp3
+
+# 本機測試用（由 index.html 自動產生）
+mockups/*/local.html

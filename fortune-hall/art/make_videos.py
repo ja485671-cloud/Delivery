@@ -41,6 +41,8 @@ OUT_DIR = ART_DIR / "video_candidates"
 
 I2V = "fal-ai/kling-video/v2.5-turbo/pro/image-to-video"
 AVATAR = "fal-ai/kling-video/ai-avatar/v2/standard"
+# Kling 3.0 Pro：每秒 US$0.112（不生成聲音）；參數名稱是 start_image_url / end_image_url
+I2V_V3 = "fal-ai/kling-video/v3/pro/image-to-video"
 
 NEGATIVE = ("blur, distort, low quality, morphing face, changing identity, extra fingers, deformed hands, "
             "text, subtitles, watermark, logo, camera shake")
@@ -65,6 +67,8 @@ class Clip:
     duration: int = 5
     say: list[str] = field(default_factory=list)  # avatar 的台詞
     note: str = ""
+    negative: str = ""       # 空白＝用預設 NEGATIVE
+    model: str = ""          # 空白＝預設（i2v 用 I2V、avatar 用 AVATAR）
 
     @property
     def code(self) -> str:
@@ -78,6 +82,8 @@ class Clip:
         if self.kind == "avatar":
             chars = sum(len(s) for s in self.say)
             return 0.0562 * max(4, chars / 4.5 + 1)  # 粗估：每秒約 4.5 字
+        if self.model == I2V_V3:
+            return 0.112 * self.duration
         return 0.35 + 0.07 * max(0, self.duration - 5)
 
 
@@ -133,6 +139,63 @@ add(Clip(
     "sky begin to swirl and rotate, glowing threads of starlight connect the stars into a luminous circular "
     "ring divided into twelve segments, magical golden and violet light, cinematic, photorealistic",
     scene("ziwei"), None, note="擺盤開場（星空旋轉 → 十二宮圓環）",
+))
+
+
+# ---------------------------------------------------------------- 共用場景與走進房間
+
+SCENE_DIR = CONTENT / "scenes"
+
+G1_PROMPT = (
+    "First-person point of view of a visitor walking slowly at a calm, natural walking pace at night, with a "
+    "very gentle walking sway. In front of the visitor are the two closed wooden doors of an old fortune-telling "
+    "house, with a thin line of golden light glowing through the center seam. The visitor slowly walks up the "
+    "misty stone steps toward the doors. Then the two doors slowly open by themselves, swinging INWARD, away "
+    "from the viewer, into the building: the left door rotates on its left-side hinge and swings back into the "
+    "interior, the right door rotates on its right-side hinge and swings back into the interior, so the door "
+    "leaves move away from the camera and end up pressed against the inside walls of the entrance hall. The "
+    "doors never move toward the camera. Warm golden light floods out through the mist. The visitor then walks "
+    "slowly through the open doorway into a grand circular hall with a domed wooden ceiling, a round skylight "
+    "with a beam of moonlight, and five glowing colored doorways, and stops in the center of the hall. "
+    "No hands, no arms, no people visible at any time. Slow, calm, cinematic, photorealistic"
+)
+G1_NEGATIVE = (
+    "doors opening outward, doors swinging toward the camera, door leaves coming toward the viewer, hands, arms, "
+    "fingers, people, person, figure, blur, distort, low quality, text, watermark, camera shake"
+)
+
+add(Clip(
+    "scenes.G1", "i2v",
+    # v2：從「門關著」開始（使用者要求），靠近時門才打開
+    # v4：使用者覺得太快 → 10 秒、走路速度
+    # v5：v3/v4 門都往外開（朝鏡頭）、v4 還出現奇怪的手 → 用物理描述鎖定「往內開」，完全不出現手
+    G1_PROMPT,
+    SCENE_DIR / "entrance_closed.png", SCENE_DIR / "lobby_portrait.png", duration=10,
+    negative=G1_NEGATIVE,
+    note="走進命理館（關門 → 門往內開 → 走進大廳，10 秒，不出現手）",
+))
+add(Clip(
+    "scenes.G1k3", "i2v", G1_PROMPT,
+    SCENE_DIR / "entrance_closed.png", SCENE_DIR / "lobby_portrait.png", duration=10,
+    negative=G1_NEGATIVE, model=I2V_V3,
+    note="走進命理館（Kling 3.0 Pro 版本，對照用）",
+))
+add(Clip(
+    "scenes.G2", "i2v",
+    "A grand circular hall at night, completely still camera. The beam of moonlight from the skylight shimmers "
+    "softly, thin incense smoke drifts slowly across the floor, stars twinkle inside the purple doorway, the "
+    "crescent moon glows in the blue doorway, the red lanterns in the red doorway sway gently, tiny golden "
+    "dust particles float in the light. No people, no camera movement, photorealistic, seamless loop",
+    SCENE_DIR / "lobby_portrait.png", SCENE_DIR / "lobby_portrait.png", note="大廳待機（循環）",
+))
+add(Clip(
+    "ziwei.T1", "i2v",
+    "First-person point of view: from the center of the circular hall the camera turns toward the purple "
+    "starry doorway on the far left and walks forward through it, the starlight swirling around the camera, "
+    "and arrives in an octagonal observatory room at night with a round skylight, where a kind elderly Taoist "
+    "master in a purple robe sits behind a dark wooden table, smiling at the camera. Smooth continuous camera "
+    "movement, cinematic, photorealistic",
+    SCENE_DIR / "lobby_portrait.png", scene("ziwei"), note="走進房間（大廳 → 紫微）",
 ))
 
 
@@ -210,15 +273,23 @@ def run_clip(fal_client, c: Clip, dry: bool) -> None:
         args = {"image_url": upload(fal_client, c.start), "audio_url": upload(fal_client, audio), "prompt": c.prompt}
         model = AVATAR
     else:
-        args = {"prompt": c.prompt, "duration": str(c.duration), "negative_prompt": NEGATIVE, "cfg_scale": 0.5}
+        model = c.model or I2V
+        args = {"prompt": c.prompt, "duration": str(c.duration), "negative_prompt": c.negative or NEGATIVE,
+                "cfg_scale": 0.5}
         if dry:
-            print("   模型：", I2V, "| 起始：", c.start.name, "| 結束：", c.end.name if c.end else "（無）")
+            print("   模型：", model, "| 起始：", c.start.name, "| 結束：", c.end.name if c.end else "（無）")
             print("   提示詞：", c.prompt)
             return
-        args["image_url"] = upload(fal_client, c.start)
-        if c.end:
-            args["tail_image_url"] = args["image_url"] if c.end == c.start else upload(fal_client, c.end)
-        model = I2V
+        start_url = upload(fal_client, c.start)
+        end_url = (start_url if c.end == c.start else upload(fal_client, c.end)) if c.end else None
+        if model == I2V_V3:
+            args.update({"start_image_url": start_url, "generate_audio": False})
+            if end_url:
+                args["end_image_url"] = end_url
+        else:
+            args["image_url"] = start_url
+            if end_url:
+                args["tail_image_url"] = end_url
 
     t0 = time.time()
     result = fal_client.subscribe(model, arguments=args, with_logs=False)

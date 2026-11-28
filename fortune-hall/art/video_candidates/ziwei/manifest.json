@@ -68,5 +68,17 @@
       "language_boost": "Chinese"
     },
     "generated_at": "2026-11-28T05:47:51+00:00"
+  },
+  "T1_v1.mp4": {
+    "clip": "ziwei.T1",
+    "note": "走進房間（大廳 → 紫微）",
+    "model": "fal-ai/kling-video/v2.5-turbo/pro/image-to-video",
+    "prompt": "First-person point of view: from the center of the circular hall the camera turns toward the purple starry doorway on the far left and walks forward through it, the starlight swirling around the camera, and arrives in an octagonal observatory room at night with a round skylight, where a kind elderly Taoist master in a purple robe sits behind a dark wooden table, smiling at the camera. Smooth continuous camera movement, cinematic, photorealistic",
+    "start": "content/scenes/lobby_portrait.png",
+    "end": "content/teachers/ziwei/images/scene.png",
+    "duration": 5,
+    "say": null,
+    "voice": null,
+    "generated_at": "2026-11-28T06:50:55+00:00"
   }
 }

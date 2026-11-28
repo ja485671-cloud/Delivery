@@ -1,0 +1,430 @@
+<title>命理館流程預覽</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+  /* 版面：一個 2:3 的直式舞台置中，影片與所有疊加層都在舞台內；刻意固定暗色 */
+  @font-face {
+    font-family: "Masa";
+    src: url("https://cdn.jsdelivr.net/gh/max32002/masafont@2.1/webfont/MasaFont-Regular.woff2") format("woff2");
+    font-display: swap;
+  }
+  :root {
+    color-scheme: dark;
+    --ink: #07060a;
+    --paper: #ece4d4;
+    --muted: #b9a27a;
+    --gold1: #fff1b8; --gold2: #f0c35a; --gold3: #b9832a;
+    --lacquer: #1b0c07;
+    --seal: #a3261c;
+    --brush: "Masa", "Noto Serif TC", serif;
+    --serif: "Noto Serif TC", "PMingLiU", serif;
+  }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--ink); color: var(--paper); font-family: var(--serif);
+    display: grid; place-items: center; overflow: hidden; }
+  /* 手機比 2:3 更長：上下空白用目前場景的模糊暗化版填滿 */
+  .backdrop { position: fixed; inset: -10%; background: center / cover no-repeat;
+    filter: blur(28px) brightness(.38) saturate(1.2); transition: background-image .6s; }
+  .stage { position: relative; aspect-ratio: 2 / 3; box-shadow: 0 0 60px rgba(0,0,0,.8); width: min(100vw, 480px, calc(100dvh * 2 / 3));
+    overflow: hidden; background: #000; }
+  .stage video, .stage .still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    opacity: 0; transition: opacity .35s ease; }
+  .stage .on { opacity: 1; }
+  .layer { position: absolute; inset: 0; pointer-events: none; }
+  .layer > * { pointer-events: auto; }
+  [hidden] { display: none !important; }
+
+  .gold { background: linear-gradient(180deg, var(--gold1) 0%, var(--gold2) 45%, var(--gold3) 60%, var(--gold2) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 1px 0 #2a1406) drop-shadow(0 0 6px rgba(255, 190, 90, .55)); }
+
+  /* 入口按鈕 */
+  .start { position: absolute; left: 50%; bottom: 9%; transform: translateX(-50%);
+    padding: 14px 34px; border: 1px solid rgba(240, 195, 90, .6); border-radius: 999px; cursor: pointer;
+    background: rgba(10, 8, 12, .55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    font-family: var(--brush); font-size: 26px; letter-spacing: .3em; text-indent: .3em; color: var(--gold1);
+    white-space: nowrap;
+    box-shadow: 0 0 30px rgba(240, 195, 90, .25); animation: breathe 2.8s ease-in-out infinite; }
+  @keyframes breathe { 50% { box-shadow: 0 0 46px rgba(240, 195, 90, .45); } }
+  .brand { position: absolute; top: 6%; left: 0; right: 0; text-align: center; font-family: var(--brush);
+    font-size: clamp(34px, 11vw, 52px); letter-spacing: .25em; text-indent: .25em; }
+
+  /* 直式牌匾（逐一浮現） */
+  .plaque { position: absolute; transform: translate(-50%, calc(-100% + 10px)); padding: .45em .3em;
+    writing-mode: vertical-rl; text-orientation: upright; cursor: pointer; opacity: 0;
+    background: radial-gradient(ellipse at 50% 30%, #3a1a0d, var(--lacquer) 75%);
+    border: 2px solid var(--gold2); outline: 1px solid rgba(240, 195, 90, .45); outline-offset: -5px;
+    border-radius: 3px; box-shadow: 0 4px 14px rgba(0,0,0,.7), 0 0 18px rgba(240,195,90,.25);
+    font-family: var(--brush); font-size: clamp(16px, 4.6vw, 24px); line-height: 1; letter-spacing: .12em;
+    transition: opacity .9s ease, transform .9s ease, box-shadow .3s; }
+  .plaque.show { opacity: 1; transform: translate(-50%, -100%); }
+  .plaque.sel { box-shadow: 0 0 0 2px #ffe7a0, 0 0 26px 6px rgba(255, 200, 100, .7); }
+  .plaque:focus-visible { outline: 2px solid #fff; }
+  .hint { position: absolute; left: 0; right: 0; bottom: 6%; text-align: center; font-size: 14px; letter-spacing: .2em;
+    color: #e6d6b4; text-shadow: 0 1px 6px #000; opacity: 0; transition: opacity .8s; }
+  .hint.show { opacity: .9; }
+
+  /* 霧面玻璃面板（介紹框、對話框共用） */
+  /* 固定在螢幕底部：手機比 2:3 長，面板落在畫面下方的空白處，不會擋住門 */
+  .glass { position: fixed; z-index: 5; left: 50%; bottom: max(12px, env(safe-area-inset-bottom, 0px));
+    width: min(calc(100vw - 24px), 456px); border-radius: 20px; padding: 22px 20px 18px;
+    background:
+      radial-gradient(120% 70% at 100% 0%, color-mix(in srgb, var(--theme, #f0c35a) 22%, transparent), transparent 60%),
+      linear-gradient(180deg, rgba(22, 18, 24, .8), rgba(10, 8, 12, .92));
+    backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgba(232, 196, 120, .28); box-shadow: 0 24px 60px rgba(0, 0, 0, .65);
+    transform: translate(-50%, 16px); opacity: 0; pointer-events: none; transition: opacity .45s, transform .45s; }
+  .glass.show { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+  .glass::before { content: ""; position: absolute; left: 22px; right: 22px; top: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold2), transparent); }
+  .eyebrow { font-size: 12px; letter-spacing: .32em; color: var(--muted); font-weight: 500; }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 6px; }
+  .name { font-family: var(--brush); font-size: 32px; line-height: 1.15; }
+  .seal { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 6px;
+    font-family: var(--brush); font-size: 21px; color: #fbe9e4; background: var(--seal);
+    box-shadow: inset 0 0 0 2px rgba(255, 220, 200, .35); transform: rotate(-4deg); }
+  .intro { margin: 12px 0 14px; font-size: 15px; font-weight: 300; line-height: 1.85; }
+  .rule { height: 1px; background: linear-gradient(90deg, rgba(232,196,120,.35), rgba(232,196,120,0)); }
+  .meta { display: grid; grid-template-columns: auto 1fr; gap: 10px 14px; align-items: center; margin: 14px 0 16px; }
+  .meta dt { font-size: 12px; letter-spacing: .24em; color: var(--muted); }
+  .meta dd { margin: 0; font-size: 13.5px; font-weight: 300; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tags span { padding: 2px 10px; border-radius: 999px; font-size: 12.5px;
+    border: 1px solid rgba(232, 196, 120, .3); background: rgba(232, 196, 120, .06); }
+  .btn { position: relative; display: block; width: 100%; height: 48px; border: 0; border-radius: 14px; cursor: pointer;
+    font-family: var(--serif); font-weight: 700; font-size: 16px; letter-spacing: .5em; text-indent: .5em; color: #22160a;
+    background: linear-gradient(135deg, #f8e3a6 0%, #e1b45a 45%, #c58f3a 100%);
+    box-shadow: 0 10px 24px rgba(201, 151, 63, .3), inset 0 1px 0 rgba(255, 255, 255, .5); }
+  .btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .soon { margin-top: 10px; text-align: center; font-size: 13px; color: var(--muted); }
+  .close { position: absolute; top: 10px; right: 12px; width: 32px; height: 32px; border: 0; background: none;
+    color: var(--muted); font-size: 20px; cursor: pointer; }
+
+  /* 字幕 */
+  .sub { position: absolute; left: 16px; right: 16px; bottom: 7%; text-align: center; font-size: 17px; line-height: 1.7;
+    letter-spacing: .06em; text-shadow: 0 1px 2px #000, 0 0 12px rgba(0,0,0,.9); opacity: 0; transition: opacity .4s; }
+  .sub.show { opacity: 1; }
+
+  /* 對話（收資料） */
+  .chat { top: auto; max-height: 62%; display: flex; flex-direction: column; gap: 10px; }
+  .log { display: flex; flex-direction: column; gap: 8px; overflow-y: auto; min-height: 0; }
+  .msg { max-width: 88%; padding: 8px 12px; border-radius: 14px; font-size: 14.5px; line-height: 1.6; }
+  .msg.t { align-self: flex-start; background: rgba(240, 195, 90, .08); border: 1px solid rgba(240,195,90,.22); }
+  .msg.t b { font-family: var(--brush); font-weight: normal; color: var(--gold2); margin-right: 6px; }
+  .msg.u { align-self: flex-end; background: rgba(255,255,255,.08); }
+  .answer { display: flex; gap: 8px; flex-wrap: wrap; }
+  .answer input, .answer select { flex: 1 1 140px; min-width: 0; height: 42px; padding: 0 12px; border-radius: 12px;
+    border: 1px solid rgba(232,196,120,.3); background: rgba(0,0,0,.35); color: var(--paper); font: 15px var(--serif); }
+  .answer .opt, .answer .send { height: 42px; padding: 0 16px; border-radius: 12px; cursor: pointer; font: 500 15px var(--serif); }
+  .answer .opt { border: 1px solid rgba(232,196,120,.35); background: rgba(232,196,120,.08); color: var(--paper); }
+  .answer .send { border: 0; color: #22160a; background: linear-gradient(135deg, #f8e3a6, #c58f3a); }
+
+  /* 命盤 */
+  .chart { position: absolute; inset: 7% 5% auto; aspect-ratio: 1; opacity: 0; transition: opacity 1s; }
+  .chart.show { opacity: 1; }
+  .chart svg { width: 100%; height: 100%; }
+  .cell { fill: rgba(12, 8, 22, .72); stroke: rgba(240, 195, 90, .45); stroke-width: 1; transition: fill .5s; }
+  .cell.lit { fill: rgba(240, 195, 90, .32); }
+  .cell-name { fill: var(--gold2); font: 500 13px var(--serif); }
+  .cell-star { fill: var(--paper); font: 300 11px var(--serif); }
+  .center-t { fill: var(--gold1); font: 22px var(--brush); }
+  .center-s { fill: var(--muted); font: 300 11px var(--serif); }
+  .report p { font-size: 14px; font-weight: 300; line-height: 1.8; margin: 8px 0 14px; }
+
+  .restart { position: absolute; top: 10px; left: 10px; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+    border: 1px solid rgba(232,196,120,.3); background: rgba(0,0,0,.4); color: var(--muted); font: 12px var(--serif); }
+  .tap { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(0,0,0,.35); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<div class="backdrop" id="backdrop" aria-hidden="true"></div>
+<div class="stage" id="stage">
+  <img class="still on" id="still" alt="命理館入口，兩扇木門緊閉，門縫透出金光">
+  <video id="vA" playsinline preload="auto"></video>
+  <video id="vB" playsinline preload="auto"></video>
+
+  <!-- 入口 -->
+  <div class="layer" id="L-entrance">
+    <div class="brand gold">命理館</div>
+    <button class="start" id="btn-start">推門進入</button>
+  </div>
+
+  <!-- 大廳 -->
+  <div class="layer" id="L-lobby" hidden>
+    <div class="hint" id="hint">選一扇門，看看哪位老師適合你</div>
+    <section class="glass" id="card" aria-live="polite">
+      <button class="close" id="card-close" aria-label="關閉">×</button>
+      <div class="eyebrow" id="c-eyebrow"></div>
+      <div class="head"><span class="name gold" id="c-name"></span><span class="seal" id="c-seal"></span></div>
+      <p class="intro" id="c-intro"></p>
+      <div class="rule"></div>
+      <dl class="meta">
+        <dt>適合問</dt><dd class="tags" id="c-tags"></dd>
+        <dt>需　要</dt><dd id="c-need"></dd>
+      </dl>
+      <button class="btn" id="btn-enter">進入</button>
+      <div class="soon" id="c-soon" hidden>這位老師的房間即將開放</div>
+    </section>
+  </div>
+
+  <!-- 房間：字幕、對話、命盤 -->
+  <div class="layer" id="L-room" hidden>
+    <div class="sub" id="sub"></div>
+    <section class="glass chat" id="chat" style="--theme:#4B2E83">
+      <div class="log" id="log"></div>
+      <div class="answer" id="answer"></div>
+    </section>
+    <div class="chart" id="chart"></div>
+    <section class="glass report" id="report" style="--theme:#4B2E83">
+      <div class="eyebrow">紫微斗數 · 示範報告</div>
+      <p>以下為示範內容：命宮紫微天府，格局穩重，宜守成中求進；官祿宮見化祿，事業有貴人；夫妻宮宜晚婚。正式版會由老師依你的命盤逐句講解。</p>
+      <button class="btn" id="btn-again">再問一個問題</button>
+    </section>
+    <div class="tap" id="tap" hidden><button class="start" id="btn-tap">點一下繼續</button></div>
+  </div>
+
+  <button class="restart" id="btn-restart" hidden>從頭開始</button>
+</div>
+
+<script>
+  // 素材位置：本機預覽讀專案的 content/，發佈版讀同資料夾的 assets/
+  const BASE = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "../../content/" : "assets/";
+  const A = (p) => BASE + p;
+
+  const TEACHERS = [
+    { id: "ziwei", name: "天璣老人", subject: "紫微斗數", place: "觀星閣", seal: "紫", color: "#4B2E83", left: 10.7, top: 34.6,
+      intro: "觀星七十載，一張命盤，看盡你一生起落。", tags: ["一生格局", "十年大運", "流年吉凶"], need: "姓名、性別、生日、出生時辰", open: true },
+    { id: "bazi", name: "沈墨蘭先生", subject: "八字", place: "墨蘭書齋", seal: "墨", color: "#2F5D50", left: 30.0, top: 38.6,
+      intro: "一筆一畫，寫下你命中的五行；命是棋盤，運看你怎麼下。", tags: ["五行喜忌", "性格天賦", "大運流年"], need: "姓名、性別、生日、出生地" },
+    { id: "qimen", name: "司南先生", subject: "奇門遁甲", place: "九宮軍帳", seal: "奇", color: "#8A6A1F", left: 49.3, top: 39.4,
+      intro: "不問生辰，只問此刻。替你看清局勢、算準出手的時機。", tags: ["抉擇", "時機", "方位"], need: "一個具體的問題、所在城市" },
+    { id: "tarot", name: "露娜 Luna", subject: "塔羅", place: "月影帳篷", seal: "塔", color: "#3A3F8F", left: 69.3, top: 38.6,
+      intro: "不需要生辰，只要一個問題和一顆誠實的心。牌，會告訴你答案。", tags: ["感情", "抉擇", "當下指引"], need: "一個問題，不用生辰" },
+    { id: "yinyuan", name: "紅線婆婆", subject: "姻緣合盤", place: "月老庭院", seal: "緣", color: "#B23A3A", left: 88.4, top: 34.6,
+      intro: "哎唷～紅線早就綁好了啦！來，婆婆幫你看看你們合不合。", tags: ["合盤配對", "正緣桃花", "婚期"], need: "兩人的生日（單身也可以）" },
+  ];
+
+  const $ = (id) => document.getElementById(id);
+  const vids = [$("vA"), $("vB")];
+  let cur = 0, token = 0;
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  // 在「另一個」video 元素載入並播放，準備好才淡入，避免黑畫面
+  function play(src, { loop = false, muted = true } = {}) {
+    const my = ++token;
+    const next = vids[1 - cur], prev = vids[cur];
+    next.loop = loop; next.muted = muted; next.src = A(src);
+    return new Promise((resolve) => {
+      const go = async () => {
+        next.removeEventListener("canplay", go);
+        if (my !== token) return;
+        try { await next.play(); } catch (e) {
+          // 有聲影片被瀏覽器擋下：顯示「點一下繼續」
+          $("tap").hidden = false;
+          await new Promise((r) => $("btn-tap").onclick = () => { $("tap").hidden = true; r(); });
+          await next.play().catch(() => {});
+        }
+        next.classList.add("on"); prev.classList.remove("on"); $("still").classList.remove("on");
+        setTimeout(() => { if (my === token) { prev.pause(); } }, 400);
+        cur = 1 - cur;
+        if (loop) resolve(); else next.onended = () => { if (my === token) resolve(); };
+      };
+      next.addEventListener("canplay", go);
+      next.load();
+    });
+  }
+  function preload(src) { const v = document.createElement("video"); v.preload = "auto"; v.muted = true; v.src = A(src); }
+
+  function show(layerId) {
+    for (const id of ["L-entrance", "L-lobby", "L-room"]) $(id).hidden = id !== layerId;
+  }
+  const backdrop = (img) => { $("backdrop").style.backgroundImage = img ? `url("${A(img)}")` : "none"; };
+
+  // ---------- 入口 ----------
+  $("still").src = A("scenes/entrance_closed.png");
+  backdrop("scenes/entrance_closed.png");
+  preload("scenes/videos/enter_hall.mp4");
+  $("btn-start").onclick = async () => {
+    show(null);
+    await play("scenes/videos/enter_hall.mp4");
+    toLobby();
+  };
+
+  // ---------- 大廳 ----------
+  const lobby = $("L-lobby");
+  for (const t of TEACHERS) {
+    const b = document.createElement("button");
+    b.className = "plaque"; b.style.left = t.left + "%"; b.style.top = t.top + "%";
+    b.innerHTML = `<span class="gold">${t.subject}</span>`; b.dataset.id = t.id;
+    b.setAttribute("aria-label", `${t.subject}・${t.name}`);
+    b.onclick = () => openCard(t, b);
+    lobby.insertBefore(b, $("hint"));
+  }
+  async function toLobby() {
+    show("L-lobby"); backdrop("scenes/lobby_portrait.png");
+    play("scenes/videos/lobby_loop.mp4", { loop: true });
+    preload("teachers/ziwei/videos/enter.mp4");
+    const ps = [...lobby.querySelectorAll(".plaque")];
+    ps.forEach((p) => p.classList.remove("show", "sel"));
+    $("card").classList.remove("show"); $("hint").classList.remove("show");
+    await wait(700);                                  // 先讓畫面站穩
+    for (const p of ps) { p.classList.add("show"); await wait(260); }   // 牌匾由左到右浮現
+    await wait(500); $("hint").classList.add("show");
+  }
+  let picked = null;
+  function openCard(t, el) {
+    picked = t;
+    lobby.querySelectorAll(".plaque").forEach((p) => p.classList.toggle("sel", p === el));
+    $("hint").classList.remove("show");
+    const c = $("card"); c.style.setProperty("--theme", t.color);
+    $("c-eyebrow").textContent = `${t.subject}　·　${t.place}`;
+    $("c-name").textContent = t.name; $("c-seal").textContent = t.seal;
+    $("c-intro").textContent = t.intro; $("c-need").textContent = t.need;
+    $("c-tags").innerHTML = t.tags.map((x) => `<span>${x}</span>`).join("");
+    $("c-soon").hidden = true;
+    c.classList.add("show");
+  }
+  $("card-close").onclick = () => { $("card").classList.remove("show");
+    lobby.querySelectorAll(".plaque").forEach((p) => p.classList.remove("sel")); $("hint").classList.add("show"); };
+  $("btn-enter").onclick = () => {
+    if (!picked?.open) { $("c-soon").hidden = false; return; }
+    toRoom();
+  };
+
+  // ---------- 紫微房間 ----------
+  const sub = $("sub");
+  const say = (text) => { sub.textContent = text; sub.classList.add("show"); };
+  const unsay = () => sub.classList.remove("show");
+
+  async function toRoom() {
+    show("L-room"); backdrop("teachers/ziwei/images/scene.png");
+    for (const id of ["chat", "report"]) $(id).classList.remove("show");
+    $("chart").classList.remove("show"); $("log").innerHTML = ""; $("answer").innerHTML = "";
+    preload("teachers/ziwei/videos/greeting.mp4");
+    await play("teachers/ziwei/videos/enter.mp4");
+    // 開場白（有聲音，對口型）
+    const p = play("teachers/ziwei/videos/greeting.mp4", { muted: false });
+    setTimeout(() => say("你來了。老夫等你……有一陣子了。"), 300);
+    setTimeout(() => say("報上你的名字，還有你來到這世上的那一刻。"), 4700);
+    preload("teachers/ziwei/videos/listening.mp4");
+    await p; unsay();
+    collect();
+  }
+
+  // 對話式收資料
+  const QUESTIONS = [
+    { key: "name", ask: "先告訴老夫，該怎麼稱呼你？", type: "text", ph: "例如：小明" },
+    { key: "gender", ask: "{name}……是乾造，還是坤造？", type: "choice", options: ["乾造（男）", "坤造（女）"] },
+    { key: "birthday", ask: "你是哪一年、哪一月、哪一日生的？國曆、農曆都行。", type: "date" },
+    { key: "hour", ask: "是什麼時辰落地的？越準越好。", type: "select",
+      options: ["子時 23–01", "丑時 01–03", "寅時 03–05", "卯時 05–07", "辰時 07–09", "巳時 09–11",
+                "午時 11–13", "未時 13–15", "申時 15–17", "酉時 17–19", "戌時 19–21", "亥時 21–23"] },
+    { key: "topic", ask: "這次來，最想問的是什麼？", type: "choice", options: ["整體運勢", "事業", "感情", "財運", "健康"] },
+  ];
+  async function collect() {
+    play("teachers/ziwei/videos/listening.mp4", { loop: true });
+    preload("teachers/ziwei/videos/thinking.mp4");
+    $("chat").classList.add("show");
+    const ans = {};
+    for (const q of QUESTIONS) {
+      addMsg("t", q.ask.replace("{name}", ans.name || ""));
+      ans[q.key] = await askOne(q);
+      addMsg("u", ans[q.key]);
+    }
+    await wait(500); $("chat").classList.remove("show");
+    thinking();
+  }
+  function addMsg(who, text) {
+    const d = document.createElement("div"); d.className = "msg " + who;
+    d.innerHTML = who === "t" ? `<b>天璣</b>${text}` : text;
+    $("log").appendChild(d); $("log").scrollTop = 1e6;
+  }
+  function askOne(q) {
+    const box = $("answer"); box.innerHTML = "";
+    return new Promise((resolve) => {
+      const done = (v) => { if (v) { box.innerHTML = ""; resolve(v); } };
+      if (q.type === "choice") {
+        for (const o of q.options) { const b = document.createElement("button"); b.className = "opt"; b.textContent = o; b.onclick = () => done(o); box.appendChild(b); }
+        return;
+      }
+      let input;
+      if (q.type === "select") {
+        input = document.createElement("select");
+        input.innerHTML = q.options.map((o) => `<option>${o}</option>`).join("");
+      } else {
+        input = document.createElement("input"); input.type = q.type === "date" ? "date" : "text";
+        if (q.ph) input.placeholder = q.ph;
+        if (q.type === "date") input.value = "1990-06-15";
+      }
+      input.id = "ans-" + q.key;
+      const send = document.createElement("button"); send.className = "send"; send.textContent = "回答";
+      send.onclick = () => done(input.value.trim());
+      input.onkeydown = (e) => { if (e.key === "Enter") done(input.value.trim()); };
+      box.append(input, send); input.focus({ preventScroll: true });
+    });
+  }
+
+  // 排盤中
+  async function thinking() {
+    play("teachers/ziwei/videos/thinking.mp4", { loop: true });
+    preload("teachers/ziwei/videos/chart_intro.mp4");
+    say("嗯……星，不會說謊。"); await wait(2600);
+    say("莫急，讓老夫再看一眼。"); await wait(2600); unsay();
+    await play("teachers/ziwei/videos/chart_intro.mp4");
+    reading();
+  }
+
+  // 命盤（示範資料）＋只有字幕的解盤，老師不出現
+  const PALACES = [ // [地支格位, 宮名, 主星]
+    ["巳", "財帛", "武曲"], ["午", "子女", "太陽"], ["未", "夫妻", "天機"], ["申", "兄弟", "破軍"],
+    ["酉", "命宮", "紫微 天府"], ["戌", "父母", "太陰"], ["亥", "福德", "貪狼"], ["子", "田宅", "巨門"],
+    ["丑", "官祿", "天相"], ["寅", "交友", "天梁"], ["卯", "遷移", "七殺"], ["辰", "疾厄", "廉貞"],
+  ];
+  const POS = { 巳: [0, 0], 午: [1, 0], 未: [2, 0], 申: [3, 0], 酉: [3, 1], 戌: [3, 2], 亥: [3, 3],
+                子: [2, 3], 丑: [1, 3], 寅: [0, 3], 卯: [0, 2], 辰: [0, 1] };
+  function drawChart() {
+    const s = 100, cells = PALACES.map(([zhi, name, star]) => {
+      const [x, y] = POS[zhi];
+      return `<g><rect class="cell" id="p-${name}" x="${x * s + 2}" y="${y * s + 2}" width="${s - 4}" height="${s - 4}" rx="4"/>
+        <text class="cell-star" x="${x * s + 10}" y="${y * s + 28}">${star}</text>
+        <text class="cell-name" x="${x * s + 10}" y="${y * s + 86}">${name}</text>
+        <text class="cell-star" x="${x * s + 80}" y="${y * s + 86}" text-anchor="end">${zhi}</text></g>`;
+    }).join("");
+    $("chart").innerHTML = `<svg viewBox="0 0 400 400" role="img" aria-label="紫微命盤示範">${cells}
+      <text class="center-t" x="200" y="190" text-anchor="middle">紫微命盤</text>
+      <text class="center-s" x="200" y="214" text-anchor="middle">示範資料</text></svg>`;
+  }
+  const LINES = [
+    ["你的命宮坐的是紫微、天府，帝星與庫星同宮。", ["命宮"]],
+    ["這樣的人，穩重、有擔當，習慣把事情扛在自己身上。", ["命宮"]],
+    ["再看官祿宮，天相坐守，事業上容易遇到貴人提攜。", ["官祿"]],
+    ["財帛宮武曲，錢要靠自己一分一分掙，但守得住。", ["財帛"]],
+    ["夫妻宮天機，感情來得快、想得多，晚一點定下來反而好。", ["夫妻"]],
+  ];
+  async function reading() {
+    for (const v of vids) { v.classList.remove("on"); v.pause(); }
+    drawChart(); await wait(50); $("chart").classList.add("show"); await wait(900);
+    for (const [text, lit] of LINES) {
+      document.querySelectorAll(".cell").forEach((c) => c.classList.remove("lit"));
+      lit.forEach((n) => document.getElementById("p-" + n)?.classList.add("lit"));
+      say(text); await wait(3400);
+    }
+    unsay(); document.querySelectorAll(".cell").forEach((c) => c.classList.remove("lit"));
+    $("report").classList.add("show"); $("btn-restart").hidden = false;
+  }
+  $("btn-again").onclick = () => { $("report").classList.remove("show"); $("chart").classList.remove("show"); toLobby(); };
+
+  // 從頭開始
+  $("btn-restart").onclick = () => {
+    token++; for (const v of vids) { v.pause(); v.classList.remove("on"); }
+    $("still").classList.add("on"); unsay(); $("btn-restart").hidden = true;
+    $("report").classList.remove("show"); $("chart").classList.remove("show");
+    show("L-entrance"); backdrop("scenes/entrance_closed.png");
+  };
+  // 示範時可直接跳段：#lobby、#room
+  if (location.hash === "#lobby") toLobby();
+  if (location.hash === "#room") { $("btn-restart").hidden = false; toRoom(); }
+  if (location.hash) $("btn-restart").hidden = false;
+</script>

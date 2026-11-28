@@ -1,0 +1,42 @@
+[
+  {
+    "model": "fal-ai/flux-2-pro/edit",
+    "src": "entrance.png",
+    "out": "entrance_closed_seed1.png",
+    "seed": 1,
+    "prompt": "Close both wooden doors completely so they are shut tight. Only a thin sliver of warm golden light glows through the narrow gap between the two closed doors and under them. Keep everything else exactly the same: the same street, lanterns, carved doors, stone steps, fog, moonlight, camera angle, composition and colors.",
+    "generated_at": "2026-11-28T06:57:22+00:00"
+  },
+  {
+    "model": "fal-ai/flux-2-pro/edit",
+    "src": "entrance.png",
+    "out": "entrance_closed_seed2.png",
+    "seed": 2,
+    "prompt": "Close both wooden doors completely so they are shut tight. Only a thin sliver of warm golden light glows through the narrow gap between the two closed doors and under them. Keep everything else exactly the same: the same street, lanterns, carved doors, stone steps, fog, moonlight, camera angle, composition and colors.",
+    "generated_at": "2026-11-28T06:57:40+00:00"
+  },
+  {
+    "model": "fal-ai/flux-2-pro/edit",
+    "src": "entrance_closed.png",
+    "out": "entrance_pair_seed3.png",
+    "seed": 3,
+    "prompt": "Make the entrance one symmetric pair of tall carved wooden double doors: exactly two door leaves of equal width that meet in the center, each leaf with exactly one round brass ring handle near the center seam, two handles in total. Remove the extra carved door panel on the left and its handle; replace it with the red brick wall and a plain wooden pillar. No writing or characters anywhere. The doors are shut, with a thin line of warm golden light glowing through the center seam and under the doors. Keep the same narrow night street, red lanterns, tiled roof, stone steps, mist, moon, camera angle and colors.",
+    "generated_at": "2026-11-28T07:02:00+00:00"
+  },
+  {
+    "model": "fal-ai/flux-2-pro/edit",
+    "src": "entrance_closed.png",
+    "out": "entrance_pair_seed4.png",
+    "seed": 4,
+    "prompt": "Make the entrance one symmetric pair of tall carved wooden double doors: exactly two door leaves of equal width that meet in the center, each leaf with exactly one round brass ring handle near the center seam, two handles in total. Remove the extra carved door panel on the left and its handle; replace it with the red brick wall and a plain wooden pillar. No writing or characters anywhere. The doors are shut, with a thin line of warm golden light glowing through the center seam and under the doors. Keep the same narrow night street, red lanterns, tiled roof, stone steps, mist, moon, camera angle and colors.",
+    "generated_at": "2026-11-28T07:02:20+00:00"
+  },
+  {
+    "model": "fal-ai/flux-2-pro/edit",
+    "src": "entrance_closed.png",
+    "out": "entrance_pair_seed5.png",
+    "seed": 5,
+    "prompt": "Make the entrance one symmetric pair of tall carved wooden double doors: exactly two door leaves of equal width that meet in the center, each leaf with exactly one round brass ring handle near the center seam, two handles in total. Remove the extra carved door panel on the left and its handle; replace it with the red brick wall and a plain wooden pillar. No writing or characters anywhere. The doors are shut, with a thin line of warm golden light glowing through the center seam and under the doors. Keep the same narrow night street, red lanterns, tiled roof, stone steps, mist, moon, camera angle and colors.",
+    "generated_at": "2026-11-28T07:02:40+00:00"
+  }
+]
