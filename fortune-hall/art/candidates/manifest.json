@@ -1,0 +1,565 @@
+{
+  "model": "fal-ai/flux-2-pro",
+  "images": {
+    "ziwei_A_seed101.png": {
+      "code": "ziwei",
+      "variant": "A",
+      "variant_detail": {
+        "look": "round full face with rosy cheeks and smile lines, white hair in a neat topknot with a wooden hairpin, neatly trimmed white beard down to the chest with a short sparse moustache so his lips are fully visible",
+        "outfit": "deep purple wide-sleeved Taoist robe embroidered with pale gold stars, wooden prayer beads on his wrist",
+        "light": "warm golden candlelight and thin wisps of incense smoke, a starry night sky in the skylight"
+      },
+      "seed": 101,
+      "file": "candidates/ziwei/ziwei_A_seed101.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "prompt": "Medium close-up portrait photograph, framed from the mid-chest up, camera at eye level about one meter away. The face is large in the frame, positioned in the upper-middle of the frame, with the room softly visible behind. The subject is an elderly East Asian man around 70 years old, a master of Zi Wei Dou Shu astrology, with a kind, gentle grandfatherly expression and a soft closed-mouth smile, sitting behind a low dark wooden table inside an octagonal observatory loft, a bronze armillary sphere and antique star charts behind him, a large round skylight above. Appearance: round full face with rosy cheeks and smile lines, white hair in a neat topknot with a wooden hairpin, neatly trimmed white beard down to the chest with a short sparse moustache so his lips are fully visible. Clothing: deep purple wide-sleeved Taoist robe embroidered with pale gold stars, wooden prayer beads on his wrist. Lighting and mood: warm golden candlelight and thin wisps of incense smoke, a starry night sky in the skylight. cinematic photorealistic film still, shot on 50mm lens, shallow depth of field, natural skin texture, rich fabric detail, authentic costume, looking directly at the camera, face fully visible and well lit, lips clearly visible and not covered by beard or hands, mouth gently closed, centered composition, upper body visible, sitting behind a table, vertical 2:3, no text, no watermark, no logo, embroidery made of simple patterns only with no written characters or letters, a genuine documentary-style photograph of a real person in real period clothing, realistic matte skin with visible pores, anatomically correct hands with five fingers, sharp in-focus face, the entire head and hair inside the frame with space above, lips fully visible and closed, no teeth showing.",
+      "generated_at": "2026-11-28T03:40:03+00:00",
+      "returned_seed": 101,
+      "width": 1024,
+      "height": 1536
+    },
+    "ziwei_B_seed101.png": {
+      "code": "ziwei",
+      "variant": "B",
+      "variant_detail": {
+        "look": "tall and lean with a serene, immortal-like air, long silky white hair flowing over his shoulders under a small jade crown, a long thin white goatee growing only from the chin, upper lip clean-shaven",
+        "outfit": "midnight indigo robe with fine silver star embroidery over a crisp white inner collar, a white horsetail whisk resting on the table",
+        "light": "cool silver-blue moonlight pouring through the skylight, a small warm lantern lighting his face"
+      },
+      "seed": 101,
+      "file": "candidates/ziwei/ziwei_B_seed101.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "prompt": "Medium close-up portrait photograph, framed from the mid-chest up, camera at eye level about one meter away. The face is large in the frame, positioned in the upper-middle of the frame, with the room softly visible behind. The subject is an elderly East Asian man around 70 years old, a master of Zi Wei Dou Shu astrology, with a kind, gentle grandfatherly expression and a soft closed-mouth smile, sitting behind a low dark wooden table inside an octagonal observatory loft, a bronze armillary sphere and antique star charts behind him, a large round skylight above. Appearance: tall and lean with a serene, immortal-like air, long silky white hair flowing over his shoulders under a small jade crown, a long thin white goatee growing only from the chin, upper lip clean-shaven. Clothing: midnight indigo robe with fine silver star embroidery over a crisp white inner collar, a white horsetail whisk resting on the table. Lighting and mood: cool silver-blue moonlight pouring through the skylight, a small warm lantern lighting his face. cinematic photorealistic film still, shot on 50mm lens, shallow depth of field, natural skin texture, rich fabric detail, authentic costume, looking directly at the camera, face fully visible and well lit, lips clearly visible and not covered by beard or hands, mouth gently closed, centered composition, upper body visible, sitting behind a table, vertical 2:3, no text, no watermark, no logo, embroidery made of simple patterns only with no written characters or letters, a genuine documentary-style photograph of a real person in real period clothing, realistic matte skin with visible pores, anatomically correct hands with five fingers, sharp in-focus face, the entire head and hair inside the frame with space above, lips fully visible and closed, no teeth showing.",
+      "generated_at": "2026-11-28T03:40:19+00:00",
+      "returned_seed": 101,
+      "width": 1024,
+      "height": 1536
+    },
+    "ziwei_C_seed101.png": {
+      "code": "ziwei",
+      "variant": "C",
+      "variant_detail": {
+        "look": "bald head with thick bushy white eyebrows, a round jolly face with deep laugh lines, a short white beard trimmed close along the jaw, upper lip clean-shaven",
+        "outfit": "plum-colored robe layered over a white inner robe, a brown cloth sash and a round jade pendant",
+        "light": "bright soft early-morning light through the skylight, pale dawn sky, airy and fresh atmosphere"
+      },
+      "seed": 101,
+      "file": "candidates/ziwei/ziwei_C_seed101.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "prompt": "Medium close-up portrait photograph, framed from the mid-chest up, camera at eye level about one meter away. The face is large in the frame, positioned in the upper-middle of the frame, with the room softly visible behind. The subject is an elderly East Asian man around 70 years old, a master of Zi Wei Dou Shu astrology, with a kind, gentle grandfatherly expression and a soft closed-mouth smile, sitting behind a low dark wooden table inside an octagonal observatory loft, a bronze armillary sphere and antique star charts behind him, a large round skylight above. Appearance: bald head with thick bushy white eyebrows, a round jolly face with deep laugh lines, a short white beard trimmed close along the jaw, upper lip clean-shaven. Clothing: plum-colored robe layered over a white inner robe, a brown cloth sash and a round jade pendant. Lighting and mood: bright soft early-morning light through the skylight, pale dawn sky, airy and fresh atmosphere. cinematic photorealistic film still, shot on 50mm lens, shallow depth of field, natural skin texture, rich fabric detail, authentic costume, looking directly at the camera, face fully visible and well lit, lips clearly visible and not covered by beard or hands, mouth gently closed, centered composition, upper body visible, sitting behind a table, vertical 2:3, no text, no watermark, no logo, embroidery made of simple patterns only with no written characters or letters, a genuine documentary-style photograph of a real person in real period clothing, realistic matte skin with visible pores, anatomically correct hands with five fingers, sharp in-focus face, the entire head and hair inside the frame with space above, lips fully visible and closed, no teeth showing.",
+      "generated_at": "2026-11-28T03:40:37+00:00",
+      "returned_seed": 101,
+      "width": 1024,
+      "height": 1536
+    },
+    "ziwei_D_seed101.png": {
+      "code": "ziwei",
+      "variant": "D",
+      "variant_detail": {
+        "look": "a lean, weathered scholar's face with high cheekbones and wise twinkling eyes, grey-white hair in a tall topknot under a black gauze cap, clean-shaven except a short white beard on the chin",
+        "outfit": "black robe with a deep purple collar and sash, a gold embroidered Big Dipper motif on the chest",
+        "light": "dramatic low-key lighting from a single warm lamp at the side, deep shadows in the room, his eyes and lips clearly lit"
+      },
+      "seed": 101,
+      "file": "candidates/ziwei/ziwei_D_seed101.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "prompt": "Medium close-up portrait photograph, framed from the mid-chest up, camera at eye level about one meter away. The face is large in the frame, positioned in the upper-middle of the frame, with the room softly visible behind. The subject is an elderly East Asian man around 70 years old, a master of Zi Wei Dou Shu astrology, with a kind, gentle grandfatherly expression and a soft closed-mouth smile, sitting behind a low dark wooden table inside an octagonal observatory loft, a bronze armillary sphere and antique star charts behind him, a large round skylight above. Appearance: a lean, weathered scholar's face with high cheekbones and wise twinkling eyes, grey-white hair in a tall topknot under a black gauze cap, clean-shaven except a short white beard on the chin. Clothing: black robe with a deep purple collar and sash, a gold embroidered Big Dipper motif on the chest. Lighting and mood: dramatic low-key lighting from a single warm lamp at the side, deep shadows in the room, his eyes and lips clearly lit. cinematic photorealistic film still, shot on 50mm lens, shallow depth of field, natural skin texture, rich fabric detail, authentic costume, looking directly at the camera, face fully visible and well lit, lips clearly visible and not covered by beard or hands, mouth gently closed, centered composition, upper body visible, sitting behind a table, vertical 2:3, no text, no watermark, no logo, embroidery made of simple patterns only with no written characters or letters, a genuine documentary-style photograph of a real person in real period clothing, realistic matte skin with visible pores, anatomically correct hands with five fingers, sharp in-focus face, the entire head and hair inside the frame with space above, lips fully visible and closed, no teeth showing.",
+      "generated_at": "2026-11-28T03:40:58+00:00",
+      "returned_seed": 101,
+      "width": 1024,
+      "height": 1536
+    },
+    "bazi_A_seed101.png": {
+      "code": "bazi",
+      "variant": "A",
+      "variant_detail": {
+        "look": "hair in a neat low bun held by a wooden hairpin, thin round wire-framed glasses",
+        "outfit": "dark green modern qipao with a sheer long outer robe",
+        "light": "soft diffused daylight on a rainy day, rain on the bamboo outside"
+      },
+      "seed": 101,
+      "file": "candidates/bazi/bazi_A_seed101.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "prompt": "Medium close-up portrait photograph, framed from the mid-chest up, camera at eye level about one meter away. The face is large in the frame, positioned in the upper-middle of the frame, with the room softly visible behind. The subject is an elegant, scholarly East Asian woman around 45 years old, a master of Bazi (Four Pillars) destiny reading, calm intelligent eyes and a gentle composed smile with lips closed, sitting behind a large sandalwood writing desk in a traditional study with a calligraphy brush, an inkstone, rice paper and a cup of tea, shelves of thread-bound ancient Chinese books and a lattice window with bamboo behind her. Appearance: hair in a neat low bun held by a wooden hairpin, thin round wire-framed glasses. Clothing: dark green modern qipao with a sheer long outer robe. Lighting and mood: soft diffused daylight on a rainy day, rain on the bamboo outside. cinematic photorealistic film still, shot on 50mm lens, shallow depth of field, natural skin texture, rich fabric detail, authentic costume, looking directly at the camera, face fully visible and well lit, lips clearly visible and not covered by beard or hands, mouth gently closed, centered composition, upper body visible, sitting behind a table, vertical 2:3, no text, no watermark, no logo, embroidery made of simple patterns only with no written characters or letters, a genuine documentary-style photograph of a real person in real period clothing, realistic matte skin with visible pores, anatomically correct hands with five fingers, sharp in-focus face, the entire head and hair inside the frame with space above, lips fully visible and closed, no teeth showing.",
+      "generated_at": "2026-11-28T03:41:16+00:00",
+      "returned_seed": 101,
+      "width": 1024,
+      "height": 1536
+    },
+    "bazi_B_seed101.png": {
+      "code": "bazi",
+      "variant": "B",
+      "variant_detail": {
+        "look": "a short, sleek chin-length bob haircut, no glasses, small pearl earrings, refined and modern",
+        "outfit": "ink-black qipao with jade-green piping and a jade bangle",
+        "light": "warm evening lamplight from a green-shaded desk lamp, dark blue dusk outside the window"
+      },
+      "seed": 101,
+      "file": "candidates/bazi/bazi_B_seed101.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "prompt": "Medium close-up portrait photograph, framed from the mid-chest up, camera at eye level about one meter away. The face is large in the frame, positioned in the upper-middle of the frame, with the room softly visible behind. The subject is an elegant, scholarly East Asian woman around 45 years old, a master of Bazi (Four Pillars) destiny reading, calm intelligent eyes and a gentle composed smile with lips closed, sitting behind a large sandalwood writing desk in a traditional study with a calligraphy brush, an inkstone, rice paper and a cup of tea, shelves of thread-bound ancient Chinese books and a lattice window with bamboo behind her. Appearance: a short, sleek chin-length bob haircut, no glasses, small pearl earrings, refined and modern. Clothing: ink-black qipao with jade-green piping and a jade bangle. Lighting and mood: warm evening lamplight from a green-shaded desk lamp, dark blue dusk outside the window. cinematic photorealistic film still, shot on 50mm lens, shallow depth of field, natural skin texture, rich fabric detail, authentic costume, looking directly at the camera, face fully visible and well lit, lips clearly visible and not covered by beard or hands, mouth gently closed, centered composition, upper body visible, sitting behind a table, vertical 2:3, no text, no watermark, no logo, embroidery made of simple patterns only with no written characters or letters, a genuine documentary-style photograph of a real person in real period clothing, realistic matte skin with visible pores, anatomically correct hands with five fingers, sharp in-focus face, the entire head and hair inside the frame with space above, lips fully visible and closed, no teeth showing.",
+      "generated_at": "2026-11-28T03:41:31+00:00",
+      "returned_seed": 101,
+      "width": 1024,
+      "height": 1536
+    },
+    "bazi_C_seed101.png": {
+      "code": "bazi",
+      "variant": "C",
+      "variant_detail": {
+        "look": "long straight hair in a half-up style with a silver hairpin, tortoiseshell glasses, a soft friendly face",
+        "outfit": "pale celadon-green linen hanfu-style jacket with a white inner collar",
+        "light": "bright morning sunlight streaming through the lattice window, airy, clean and fresh"
+      },
+      "seed": 101,
+      "file": "candidates/bazi/bazi_C_seed101.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "prompt": "Medium close-up portrait photograph, framed from the mid-chest up, camera at eye level about one meter away. The face is large in the frame, positioned in the upper-middle of the frame, with the room softly visible behind. The subject is an elegant, scholarly East Asian woman around 45 years old, a master of Bazi (Four Pillars) destiny reading, calm intelligent eyes and a gentle composed smile with lips closed, sitting behind a large sandalwood writing desk in a traditional study with a calligraphy brush, an inkstone, rice paper and a cup of tea, shelves of thread-bound ancient Chinese books and a lattice window with bamboo behind her. Appearance: long straight hair in a half-up style with a silver hairpin, tortoiseshell glasses, a soft friendly face. Clothing: pale celadon-green linen hanfu-style jacket with a white inner collar. Lighting and mood: bright morning sunlight streaming through the lattice window, airy, clean and fresh. cinematic photorealistic film still, shot on 50mm lens, shallow depth of field, natural skin texture, rich fabric detail, authentic costume, looking directly at the camera, face fully visible and well lit, lips clearly visible and not covered by beard or hands, mouth gently closed, centered composition, upper body visible, sitting behind a table, vertical 2:3, no text, no watermark, no logo, embroidery made of simple patterns only with no written characters or letters, a genuine documentary-style photograph of a real person in real period clothing, realistic matte skin with visible pores, anatomically correct hands with five fingers, sharp in-focus face, the entire head and hair inside the frame with space above, lips fully visible and closed, no teeth showing.",
+      "generated_at": "2026-11-28T03:41:48+00:00",
+      "returned_seed": 101,
+      "width": 1024,
+      "height": 1536
+    },
+    "bazi_D_seed101.png": {
+      "code": "bazi",
+      "variant": "D",
+      "variant_detail": {
+        "look": "silver-streaked black hair in an elegant chignon, rectangular gold-rimmed glasses, a dignified and sharp presence",
+        "outfit": "deep emerald velvet qipao with a dark charcoal shawl",
+        "light": "moody chiaroscuro candlelight, deep shadows across the bookshelves, her face clearly lit"
+      },
+      "seed": 101,
+      "file": "candidates/bazi/bazi_D_seed101.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "prompt": "Medium close-up portrait photograph, framed from the mid-chest up, camera at eye level about one meter away. The face is large in the frame, positioned in the upper-middle of the frame, with the room softly visible behind. The subject is an elegant, scholarly East Asian woman around 45 years old, a master of Bazi (Four Pillars) destiny reading, calm intelligent eyes and a gentle composed smile with lips closed, sitting behind a large sandalwood writing desk in a traditional study with a calligraphy brush, an inkstone, rice paper and a cup of tea, shelves of thread-bound ancient Chinese books and a lattice window with bamboo behind her. Appearance: silver-streaked black hair in an elegant chignon, rectangular gold-rimmed glasses, a dignified and sharp presence. Clothing: deep emerald velvet qipao with a dark charcoal shawl. Lighting and mood: moody chiaroscuro candlelight, deep shadows across the bookshelves, her face clearly lit. cinematic photorealistic film still, shot on 50mm lens, shallow depth of field, natural skin texture, rich fabric detail, authentic costume, looking directly at the camera, face fully visible and well lit, lips clearly visible and not covered by beard or hands, mouth gently closed, centered composition, upper body visible, sitting behind a table, vertical 2:3, no text, no watermark, no logo, embroidery made of simple patterns only with no written characters or letters, a genuine documentary-style photograph of a real person in real period clothing, realistic matte skin with visible pores, anatomically correct hands with five fingers, sharp in-focus face, the entire head and hair inside the frame with space above, lips fully visible and closed, no teeth showing.",
+      "generated_at": "2026-11-28T03:42:03+00:00",
+      "returned_seed": 101,
+      "width": 1024,
+      "height": 1536
+    },
+    "qimen_A_seed101.png": {
+      "code": "qimen",
+      "variant": "A",
+      "variant_detail": {
+        "look": "long black hair tied up in a topknot",
+        "outfit": "black robe with gold-trimmed collar and sleeves, an antique bronze compass at his belt",
+        "light": "flickering warm candlelight and warm shadows in a dim war room"
+      },
+      "seed": 101,
+      "file": "candidates/qimen/qimen_A_seed101.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "prompt": "Medium close-up portrait photograph, framed from the mid-chest up, camera at eye level about one meter away. The face is large in the frame, positioned in the upper-middle of the frame, with the room softly visible behind. The subject is a handsome East Asian man around 32 years old, a brilliant military strategist and master of Qimen Dunjia, sharp intelligent eyes and a confident slight smile with lips closed, clean-shaven, sitting behind a heavy wooden table with a large carved stone board divided into a three-by-three grid, holding a white feather fan loosely at chest height (not covering his face), old maps and rolled bamboo scrolls of military texts behind him. Appearance: long black hair tied up in a topknot. Clothing: black robe with gold-trimmed collar and sleeves, an antique bronze compass at his belt. Lighting and mood: flickering warm candlelight and warm shadows in a dim war room. cinematic photorealistic film still, shot on 50mm lens, shallow depth of field, natural skin texture, rich fabric detail, authentic costume, looking directly at the camera, face fully visible and well lit, lips clearly visible and not covered by beard or hands, mouth gently closed, centered composition, upper body visible, sitting behind a table, vertical 2:3, no text, no watermark, no logo, embroidery made of simple patterns only with no written characters or letters, a genuine documentary-style photograph of a real person in real period clothing, realistic matte skin with visible pores, anatomically correct hands with five fingers, sharp in-focus face, the entire head and hair inside the frame with space above, lips fully visible and closed, no teeth showing.",
+      "generated_at": "2026-11-28T03:42:21+00:00",
+      "returned_seed": 101,
+      "width": 1024,
+      "height": 1536
+    },
+    "qimen_B_seed101.png": {
+      "code": "qimen",
+      "variant": "B",
+      "variant_detail": {
+        "look": "half-up long black hair with loose strands framing a slightly rugged, tanned face",
+        "outfit": "deep navy layered robe with a dark leather shoulder guard and bracers, a battle-ready strategist",
+        "light": "cold blue dusk light from a window on one side and a warm torch on the other side, lighting his face"
+      },
+      "seed": 101,
+      "file": "candidates/qimen/qimen_B_seed101.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "prompt": "Medium close-up portrait photograph, framed from the mid-chest up, camera at eye level about one meter away. The face is large in the frame, positioned in the upper-middle of the frame, with the room softly visible behind. The subject is a handsome East Asian man around 32 years old, a brilliant military strategist and master of Qimen Dunjia, sharp intelligent eyes and a confident slight smile with lips closed, clean-shaven, sitting behind a heavy wooden table with a large carved stone board divided into a three-by-three grid, holding a white feather fan loosely at chest height (not covering his face), old maps and rolled bamboo scrolls of military texts behind him. Appearance: half-up long black hair with loose strands framing a slightly rugged, tanned face. Clothing: deep navy layered robe with a dark leather shoulder guard and bracers, a battle-ready strategist. Lighting and mood: cold blue dusk light from a window on one side and a warm torch on the other side, lighting his face. cinematic photorealistic film still, shot on 50mm lens, shallow depth of field, natural skin texture, rich fabric detail, authentic costume, looking directly at the camera, face fully visible and well lit, lips clearly visible and not covered by beard or hands, mouth gently closed, centered composition, upper body visible, sitting behind a table, vertical 2:3, no text, no watermark, no logo, embroidery made of simple patterns only with no written characters or letters, a genuine documentary-style photograph of a real person in real period clothing, realistic matte skin with visible pores, anatomically correct hands with five fingers, sharp in-focus face, the entire head and hair inside the frame with space above, lips fully visible and closed, no teeth showing.",
+      "generated_at": "2026-11-28T03:42:39+00:00",
+      "returned_seed": 101,
+      "width": 1024,
+      "height": 1536
+    },
+    "qimen_C_seed101.png": {
+      "code": "qimen",
+      "variant": "C",
+      "variant_detail": {
+        "look": "a refined, gentle scholar's face, neat hair under a black scholar's gauze cap",
+        "outfit": "white and pale gold scholar's robe with a light blue sash",
+        "light": "bright daylight inside a sunlit military command tent, canvas walls glowing, airy and clear"
+      },
+      "seed": 101,
+      "file": "candidates/qimen/qimen_C_seed101.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "prompt": "Medium close-up portrait photograph, framed from the mid-chest up, camera at eye level about one meter away. The face is large in the frame, positioned in the upper-middle of the frame, with the room softly visible behind. The subject is a handsome East Asian man around 32 years old, a brilliant military strategist and master of Qimen Dunjia, sharp intelligent eyes and a confident slight smile with lips closed, clean-shaven, sitting behind a heavy wooden table with a large carved stone board divided into a three-by-three grid, holding a white feather fan loosely at chest height (not covering his face), old maps and rolled bamboo scrolls of military texts behind him. Appearance: a refined, gentle scholar's face, neat hair under a black scholar's gauze cap. Clothing: white and pale gold scholar's robe with a light blue sash. Lighting and mood: bright daylight inside a sunlit military command tent, canvas walls glowing, airy and clear. cinematic photorealistic film still, shot on 50mm lens, shallow depth of field, natural skin texture, rich fabric detail, authentic costume, looking directly at the camera, face fully visible and well lit, lips clearly visible and not covered by beard or hands, mouth gently closed, centered composition, upper body visible, sitting behind a table, vertical 2:3, no text, no watermark, no logo, embroidery made of simple patterns only with no written characters or letters, a genuine documentary-style photograph of a real person in real period clothing, realistic matte skin with visible pores, anatomically correct hands with five fingers, sharp in-focus face, the entire head and hair inside the frame with space above, lips fully visible and closed, no teeth showing.",
+      "generated_at": "2026-11-28T03:42:55+00:00",
+      "returned_seed": 101,
+      "width": 1024,
+      "height": 1536
+    },
+    "qimen_D_seed101.png": {
+      "code": "qimen",
+      "variant": "D",
+      "variant_detail": {
+        "look": "sharp angular features with an intense gaze, long black hair held by a silver hair crown",
+        "outfit": "black and deep crimson robe with silver embroidery",
+        "light": "dramatic low-key lighting from a single hanging lantern, strong shadows and faint smoke, his face clearly lit"
+      },
+      "seed": 101,
+      "file": "candidates/qimen/qimen_D_seed101.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "prompt": "Medium close-up portrait photograph, framed from the mid-chest up, camera at eye level about one meter away. The face is large in the frame, positioned in the upper-middle of the frame, with the room softly visible behind. The subject is a handsome East Asian man around 32 years old, a brilliant military strategist and master of Qimen Dunjia, sharp intelligent eyes and a confident slight smile with lips closed, clean-shaven, sitting behind a heavy wooden table with a large carved stone board divided into a three-by-three grid, holding a white feather fan loosely at chest height (not covering his face), old maps and rolled bamboo scrolls of military texts behind him. Appearance: sharp angular features with an intense gaze, long black hair held by a silver hair crown. Clothing: black and deep crimson robe with silver embroidery. Lighting and mood: dramatic low-key lighting from a single hanging lantern, strong shadows and faint smoke, his face clearly lit. cinematic photorealistic film still, shot on 50mm lens, shallow depth of field, natural skin texture, rich fabric detail, authentic costume, looking directly at the camera, face fully visible and well lit, lips clearly visible and not covered by beard or hands, mouth gently closed, centered composition, upper body visible, sitting behind a table, vertical 2:3, no text, no watermark, no logo, embroidery made of simple patterns only with no written characters or letters, a genuine documentary-style photograph of a real person in real period clothing, realistic matte skin with visible pores, anatomically correct hands with five fingers, sharp in-focus face, the entire head and hair inside the frame with space above, lips fully visible and closed, no teeth showing.",
+      "generated_at": "2026-11-28T03:43:14+00:00",
+      "returned_seed": 101,
+      "width": 1024,
+      "height": 1536
+    },
+    "tarot_A_seed101.png": {
+      "code": "tarot",
+      "variant": "A",
+      "variant_detail": {
+        "look": "long wavy black hair, deep purple eye makeup, star and crescent moon earrings, layered delicate necklaces, dark red nails",
+        "outfit": "deep blue velvet hooded cloak with the hood down so her face is fully visible, purple velvet tablecloth",
+        "light": "many lit candles, light incense haze, warm and dreamy atmosphere"
+      },
+      "seed": 101,
+      "file": "candidates/tarot/tarot_A_seed101.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "prompt": "Medium close-up portrait photograph, framed from the mid-chest up, camera at eye level about one meter away. The face is large in the frame, positioned in the upper-middle of the frame, with the room softly visible behind. The subject is a mysterious, gentle young woman around 28 years old with East Asian features, a tarot reader, with a soft knowing smile with lips closed, sitting behind a round table in a bohemian fortune-teller's tent, on the table a glowing crystal ball and a tarot deck face-down, dried flowers and dreamcatchers hanging around her. Appearance: long wavy black hair, deep purple eye makeup, star and crescent moon earrings, layered delicate necklaces, dark red nails. Clothing: deep blue velvet hooded cloak with the hood down so her face is fully visible, purple velvet tablecloth. Lighting and mood: many lit candles, light incense haze, warm and dreamy atmosphere. cinematic photorealistic film still, shot on 50mm lens, shallow depth of field, natural skin texture, rich fabric detail, authentic costume, looking directly at the camera, face fully visible and well lit, lips clearly visible and not covered by beard or hands, mouth gently closed, centered composition, upper body visible, sitting behind a table, vertical 2:3, no text, no watermark, no logo, embroidery made of simple patterns only with no written characters or letters, a genuine documentary-style photograph of a real person in real period clothing, realistic matte skin with visible pores, anatomically correct hands with five fingers, sharp in-focus face, the entire head and hair inside the frame with space above, lips fully visible and closed, no teeth showing.",
+      "generated_at": "2026-11-28T03:43:32+00:00",
+      "returned_seed": 101,
+      "width": 1024,
+      "height": 1536
+    },
+    "tarot_B_seed101.png": {
+      "code": "tarot",
+      "variant": "B",
+      "variant_detail": {
+        "look": "a sleek short black bob with straight blunt bangs, subtle smoky eye makeup, silver ear cuffs",
+        "outfit": "black lace dress with silver crescent-moon embroidery, black velvet tablecloth",
+        "light": "cool violet-blue moonlight through the tent opening and the crystal ball's glow on her face"
+      },
+      "seed": 101,
+      "file": "candidates/tarot/tarot_B_seed101.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "prompt": "Medium close-up portrait photograph, framed from the mid-chest up, camera at eye level about one meter away. The face is large in the frame, positioned in the upper-middle of the frame, with the room softly visible behind. The subject is a mysterious, gentle young woman around 28 years old with East Asian features, a tarot reader, with a soft knowing smile with lips closed, sitting behind a round table in a bohemian fortune-teller's tent, on the table a glowing crystal ball and a tarot deck face-down, dried flowers and dreamcatchers hanging around her. Appearance: a sleek short black bob with straight blunt bangs, subtle smoky eye makeup, silver ear cuffs. Clothing: black lace dress with silver crescent-moon embroidery, black velvet tablecloth. Lighting and mood: cool violet-blue moonlight through the tent opening and the crystal ball's glow on her face. cinematic photorealistic film still, shot on 50mm lens, shallow depth of field, natural skin texture, rich fabric detail, authentic costume, looking directly at the camera, face fully visible and well lit, lips clearly visible and not covered by beard or hands, mouth gently closed, centered composition, upper body visible, sitting behind a table, vertical 2:3, no text, no watermark, no logo, embroidery made of simple patterns only with no written characters or letters, a genuine documentary-style photograph of a real person in real period clothing, realistic matte skin with visible pores, anatomically correct hands with five fingers, sharp in-focus face, the entire head and hair inside the frame with space above, lips fully visible and closed, no teeth showing.",
+      "generated_at": "2026-11-28T03:43:49+00:00",
+      "returned_seed": 101,
+      "width": 1024,
+      "height": 1536
+    },
+    "tarot_C_seed101.png": {
+      "code": "tarot",
+      "variant": "C",
+      "variant_detail": {
+        "look": "long hair in a loose side braid woven with tiny dried flowers, natural fresh makeup, light freckles",
+        "outfit": "cream and dusty-lavender bohemian dress with a crocheted shawl, lavender tablecloth",
+        "light": "bright soft daylight through the pale canvas tent, airy, dreamy and light"
+      },
+      "seed": 101,
+      "file": "candidates/tarot/tarot_C_seed101.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "prompt": "Medium close-up portrait photograph, framed from the mid-chest up, camera at eye level about one meter away. The face is large in the frame, positioned in the upper-middle of the frame, with the room softly visible behind. The subject is a mysterious, gentle young woman around 28 years old with East Asian features, a tarot reader, with a soft knowing smile with lips closed, sitting behind a round table in a bohemian fortune-teller's tent, on the table a glowing crystal ball and a tarot deck face-down, dried flowers and dreamcatchers hanging around her. Appearance: long hair in a loose side braid woven with tiny dried flowers, natural fresh makeup, light freckles. Clothing: cream and dusty-lavender bohemian dress with a crocheted shawl, lavender tablecloth. Lighting and mood: bright soft daylight through the pale canvas tent, airy, dreamy and light. cinematic photorealistic film still, shot on 50mm lens, shallow depth of field, natural skin texture, rich fabric detail, authentic costume, looking directly at the camera, face fully visible and well lit, lips clearly visible and not covered by beard or hands, mouth gently closed, centered composition, upper body visible, sitting behind a table, vertical 2:3, no text, no watermark, no logo, embroidery made of simple patterns only with no written characters or letters, a genuine documentary-style photograph of a real person in real period clothing, realistic matte skin with visible pores, anatomically correct hands with five fingers, sharp in-focus face, the entire head and hair inside the frame with space above, lips fully visible and closed, no teeth showing.",
+      "generated_at": "2026-11-28T03:44:06+00:00",
+      "returned_seed": 101,
+      "width": 1024,
+      "height": 1536
+    },
+    "tarot_D_seed101.png": {
+      "code": "tarot",
+      "variant": "D",
+      "variant_detail": {
+        "look": "voluminous curly black hair with a delicate gold head chain, bold winged eyeliner",
+        "outfit": "deep burgundy velvet cloak with gold trim, dark red tablecloth",
+        "light": "dramatic low-key lighting from a single candle and the crystal ball's glow, deep shadows around her, her face clearly lit"
+      },
+      "seed": 101,
+      "file": "candidates/tarot/tarot_D_seed101.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "prompt": "Medium close-up portrait photograph, framed from the mid-chest up, camera at eye level about one meter away. The face is large in the frame, positioned in the upper-middle of the frame, with the room softly visible behind. The subject is a mysterious, gentle young woman around 28 years old with East Asian features, a tarot reader, with a soft knowing smile with lips closed, sitting behind a round table in a bohemian fortune-teller's tent, on the table a glowing crystal ball and a tarot deck face-down, dried flowers and dreamcatchers hanging around her. Appearance: voluminous curly black hair with a delicate gold head chain, bold winged eyeliner. Clothing: deep burgundy velvet cloak with gold trim, dark red tablecloth. Lighting and mood: dramatic low-key lighting from a single candle and the crystal ball's glow, deep shadows around her, her face clearly lit. cinematic photorealistic film still, shot on 50mm lens, shallow depth of field, natural skin texture, rich fabric detail, authentic costume, looking directly at the camera, face fully visible and well lit, lips clearly visible and not covered by beard or hands, mouth gently closed, centered composition, upper body visible, sitting behind a table, vertical 2:3, no text, no watermark, no logo, embroidery made of simple patterns only with no written characters or letters, a genuine documentary-style photograph of a real person in real period clothing, realistic matte skin with visible pores, anatomically correct hands with five fingers, sharp in-focus face, the entire head and hair inside the frame with space above, lips fully visible and closed, no teeth showing.",
+      "generated_at": "2026-11-28T03:44:22+00:00",
+      "returned_seed": 101,
+      "width": 1024,
+      "height": 1536
+    },
+    "yinyuan_A_seed101.png": {
+      "code": "yinyuan",
+      "variant": "A",
+      "variant_detail": {
+        "look": "round smiling face with rosy cheeks and deep laugh lines, gray-black hair in a bun decorated with a red flower",
+        "outfit": "red traditional Tang-style jacket",
+        "light": "night, many glowing red lanterns and soft moonlight"
+      },
+      "seed": 101,
+      "file": "candidates/yinyuan/yinyuan_A_seed101.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "prompt": "Medium close-up portrait photograph, framed from the mid-chest up, camera at eye level about one meter away. The face is large in the frame, positioned in the upper-middle of the frame, with the room softly visible behind. The subject is a cheerful, warm-hearted East Asian grandmother around 65 years old, a matchmaker who reads love destinies, with happy eyes and a big warm closed-mouth smile, sitting at a round stone table in a temple courtyard, a loop of red string wound around her wrist, a small fluffy white rabbit on the table beside two cups of hot tea, a large old banyan tree hung with countless red threads and small wooden wish plaques behind her. Appearance: round smiling face with rosy cheeks and deep laugh lines, gray-black hair in a bun decorated with a red flower. Clothing: red traditional Tang-style jacket. Lighting and mood: night, many glowing red lanterns and soft moonlight. cinematic photorealistic film still, shot on 50mm lens, shallow depth of field, natural skin texture, rich fabric detail, authentic costume, looking directly at the camera, face fully visible and well lit, lips clearly visible and not covered by beard or hands, mouth gently closed, centered composition, upper body visible, sitting behind a table, vertical 2:3, no text, no watermark, no logo, embroidery made of simple patterns only with no written characters or letters, a genuine documentary-style photograph of a real person in real period clothing, realistic matte skin with visible pores, anatomically correct hands with five fingers, sharp in-focus face, the entire head and hair inside the frame with space above, lips fully visible and closed, no teeth showing.",
+      "generated_at": "2026-11-28T03:44:38+00:00",
+      "returned_seed": 101,
+      "width": 1024,
+      "height": 1536
+    },
+    "yinyuan_B_seed101.png": {
+      "code": "yinyuan",
+      "variant": "B",
+      "variant_detail": {
+        "look": "a slim, elegant grandmother with short curly silver hair and small gold earrings",
+        "outfit": "rose-pink silk jacket embroidered with peonies",
+        "light": "golden-hour sunset light, warm orange sky through the banyan leaves"
+      },
+      "seed": 101,
+      "file": "candidates/yinyuan/yinyuan_B_seed101.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "prompt": "Medium close-up portrait photograph, framed from the mid-chest up, camera at eye level about one meter away. The face is large in the frame, positioned in the upper-middle of the frame, with the room softly visible behind. The subject is a cheerful, warm-hearted East Asian grandmother around 65 years old, a matchmaker who reads love destinies, with happy eyes and a big warm closed-mouth smile, sitting at a round stone table in a temple courtyard, a loop of red string wound around her wrist, a small fluffy white rabbit on the table beside two cups of hot tea, a large old banyan tree hung with countless red threads and small wooden wish plaques behind her. Appearance: a slim, elegant grandmother with short curly silver hair and small gold earrings. Clothing: rose-pink silk jacket embroidered with peonies. Lighting and mood: golden-hour sunset light, warm orange sky through the banyan leaves. cinematic photorealistic film still, shot on 50mm lens, shallow depth of field, natural skin texture, rich fabric detail, authentic costume, looking directly at the camera, face fully visible and well lit, lips clearly visible and not covered by beard or hands, mouth gently closed, centered composition, upper body visible, sitting behind a table, vertical 2:3, no text, no watermark, no logo, embroidery made of simple patterns only with no written characters or letters, a genuine documentary-style photograph of a real person in real period clothing, realistic matte skin with visible pores, anatomically correct hands with five fingers, sharp in-focus face, the entire head and hair inside the frame with space above, lips fully visible and closed, no teeth showing.",
+      "generated_at": "2026-11-28T03:44:56+00:00",
+      "returned_seed": 101,
+      "width": 1024,
+      "height": 1536
+    },
+    "yinyuan_C_seed101.png": {
+      "code": "yinyuan",
+      "variant": "C",
+      "variant_detail": {
+        "look": "a plump, jolly grandmother with white hair braided into a crown and tied with a red ribbon",
+        "outfit": "deep crimson cotton padded jacket with white frog buttons",
+        "light": "bright soft morning light in the courtyard, unlit red lanterns, fresh and airy"
+      },
+      "seed": 101,
+      "file": "candidates/yinyuan/yinyuan_C_seed101.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "prompt": "Medium close-up portrait photograph, framed from the mid-chest up, camera at eye level about one meter away. The face is large in the frame, positioned in the upper-middle of the frame, with the room softly visible behind. The subject is a cheerful, warm-hearted East Asian grandmother around 65 years old, a matchmaker who reads love destinies, with happy eyes and a big warm closed-mouth smile, sitting at a round stone table in a temple courtyard, a loop of red string wound around her wrist, a small fluffy white rabbit on the table beside two cups of hot tea, a large old banyan tree hung with countless red threads and small wooden wish plaques behind her. Appearance: a plump, jolly grandmother with white hair braided into a crown and tied with a red ribbon. Clothing: deep crimson cotton padded jacket with white frog buttons. Lighting and mood: bright soft morning light in the courtyard, unlit red lanterns, fresh and airy. cinematic photorealistic film still, shot on 50mm lens, shallow depth of field, natural skin texture, rich fabric detail, authentic costume, looking directly at the camera, face fully visible and well lit, lips clearly visible and not covered by beard or hands, mouth gently closed, centered composition, upper body visible, sitting behind a table, vertical 2:3, no text, no watermark, no logo, embroidery made of simple patterns only with no written characters or letters, a genuine documentary-style photograph of a real person in real period clothing, realistic matte skin with visible pores, anatomically correct hands with five fingers, sharp in-focus face, the entire head and hair inside the frame with space above, lips fully visible and closed, no teeth showing.",
+      "generated_at": "2026-11-28T03:45:13+00:00",
+      "returned_seed": 101,
+      "width": 1024,
+      "height": 1536
+    },
+    "yinyuan_D_seed101.png": {
+      "code": "yinyuan",
+      "variant": "D",
+      "variant_detail": {
+        "look": "a dignified grandmother with sleek silver hair in a bun held by a jade hairpin",
+        "outfit": "dark wine-red velvet jacket with gold embroidery",
+        "light": "dramatic night scene lit by a single red lantern close to her face, deep shadows, a red glow"
+      },
+      "seed": 101,
+      "file": "candidates/yinyuan/yinyuan_D_seed101.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "prompt": "Medium close-up portrait photograph, framed from the mid-chest up, camera at eye level about one meter away. The face is large in the frame, positioned in the upper-middle of the frame, with the room softly visible behind. The subject is a cheerful, warm-hearted East Asian grandmother around 65 years old, a matchmaker who reads love destinies, with happy eyes and a big warm closed-mouth smile, sitting at a round stone table in a temple courtyard, a loop of red string wound around her wrist, a small fluffy white rabbit on the table beside two cups of hot tea, a large old banyan tree hung with countless red threads and small wooden wish plaques behind her. Appearance: a dignified grandmother with sleek silver hair in a bun held by a jade hairpin. Clothing: dark wine-red velvet jacket with gold embroidery. Lighting and mood: dramatic night scene lit by a single red lantern close to her face, deep shadows, a red glow. cinematic photorealistic film still, shot on 50mm lens, shallow depth of field, natural skin texture, rich fabric detail, authentic costume, looking directly at the camera, face fully visible and well lit, lips clearly visible and not covered by beard or hands, mouth gently closed, centered composition, upper body visible, sitting behind a table, vertical 2:3, no text, no watermark, no logo, embroidery made of simple patterns only with no written characters or letters, a genuine documentary-style photograph of a real person in real period clothing, realistic matte skin with visible pores, anatomically correct hands with five fingers, sharp in-focus face, the entire head and hair inside the frame with space above, lips fully visible and closed, no teeth showing.",
+      "generated_at": "2026-11-28T03:45:32+00:00",
+      "returned_seed": 101,
+      "width": 1024,
+      "height": 1536
+    },
+    "entrance_A_seed101.png": {
+      "code": "entrance",
+      "variant": "A",
+      "variant_detail": {
+        "look": "eye-level view down the narrow street",
+        "outfit": "light mist on the ground",
+        "light": "night, warm lantern glow"
+      },
+      "seed": 101,
+      "file": "candidates/entrance/entrance_A_seed101.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "prompt": "A mysterious traditional fortune-telling house on a narrow old street in Taiwan, dark wooden doors left slightly ajar with warm golden light spilling from inside, red paper lanterns by the door, a blank wooden signboard with no characters, stone steps, inviting yet mysterious, vertical composition. eye-level view down the narrow street, light mist on the ground. Lighting and mood: night, warm lantern glow. cinematic photorealistic, a genuine photograph, realistic materials, sharp focus, no people, no text, no watermark.",
+      "generated_at": "2026-11-28T03:45:46+00:00",
+      "returned_seed": 101,
+      "width": 1024,
+      "height": 1536
+    },
+    "entrance_B_seed101.png": {
+      "code": "entrance",
+      "variant": "B",
+      "variant_detail": {
+        "look": "slightly low angle, wet cobblestones in the foreground",
+        "outfit": "puddles reflecting the red lanterns and the golden doorway",
+        "light": "rainy night, cool blue tones contrasted with the warm doorway"
+      },
+      "seed": 101,
+      "file": "candidates/entrance/entrance_B_seed101.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "prompt": "A mysterious traditional fortune-telling house on a narrow old street in Taiwan, dark wooden doors left slightly ajar with warm golden light spilling from inside, red paper lanterns by the door, a blank wooden signboard with no characters, stone steps, inviting yet mysterious, vertical composition. slightly low angle, wet cobblestones in the foreground, puddles reflecting the red lanterns and the golden doorway. Lighting and mood: rainy night, cool blue tones contrasted with the warm doorway. cinematic photorealistic, a genuine photograph, realistic materials, sharp focus, no people, no text, no watermark.",
+      "generated_at": "2026-11-28T03:46:02+00:00",
+      "returned_seed": 101,
+      "width": 1024,
+      "height": 1536
+    },
+    "entrance_C_seed101.png": {
+      "code": "entrance",
+      "variant": "C",
+      "variant_detail": {
+        "look": "old red-brick arcade street with arched walkways and potted plants",
+        "outfit": "lanterns just lit",
+        "light": "blue hour at dusk, purple and orange sky"
+      },
+      "seed": 101,
+      "file": "candidates/entrance/entrance_C_seed101.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "prompt": "A mysterious traditional fortune-telling house on a narrow old street in Taiwan, dark wooden doors left slightly ajar with warm golden light spilling from inside, red paper lanterns by the door, a blank wooden signboard with no characters, stone steps, inviting yet mysterious, vertical composition. old red-brick arcade street with arched walkways and potted plants, lanterns just lit. Lighting and mood: blue hour at dusk, purple and orange sky. cinematic photorealistic, a genuine photograph, realistic materials, sharp focus, no people, no text, no watermark.",
+      "generated_at": "2026-11-28T03:46:20+00:00",
+      "returned_seed": 101,
+      "width": 1024,
+      "height": 1536
+    },
+    "entrance_D_seed101.png": {
+      "code": "entrance",
+      "variant": "D",
+      "variant_detail": {
+        "look": "low dramatic angle, ornate carved temple-style doors with brass knockers",
+        "outfit": "heavy fog rolling over the steps",
+        "light": "moonlit night, deep shadows, strong contrast"
+      },
+      "seed": 101,
+      "file": "candidates/entrance/entrance_D_seed101.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "prompt": "A mysterious traditional fortune-telling house on a narrow old street in Taiwan, dark wooden doors left slightly ajar with warm golden light spilling from inside, red paper lanterns by the door, a blank wooden signboard with no characters, stone steps, inviting yet mysterious, vertical composition. low dramatic angle, ornate carved temple-style doors with brass knockers, heavy fog rolling over the steps. Lighting and mood: moonlit night, deep shadows, strong contrast. cinematic photorealistic, a genuine photograph, realistic materials, sharp focus, no people, no text, no watermark.",
+      "generated_at": "2026-11-28T03:46:38+00:00",
+      "returned_seed": 101,
+      "width": 1024,
+      "height": 1536
+    },
+    "lobby_A_seed101.png": {
+      "code": "lobby",
+      "variant": "A",
+      "variant_detail": {
+        "look": "high wooden ceiling, straight back wall",
+        "outfit": "polished wooden floor, thin incense smoke",
+        "light": "warm lantern light"
+      },
+      "seed": 101,
+      "file": "candidates/lobby/lobby_A_seed101.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "prompt": "The interior hall of a grand traditional Chinese fortune-telling house. Along the back wall are five distinct doorways, each glowing from within with its own atmosphere: a deep purple doorway with starry light (astrology), a dark green doorway with scrolls and books (Bazi), a black-and-gold doorway with a bronze compass motif (strategy), a deep blue doorway with a crescent moon glow (tarot), and a red doorway with lanterns and red threads (love). The center of the hall left open, wide horizontal composition. high wooden ceiling, straight back wall, polished wooden floor, thin incense smoke. Lighting and mood: warm lantern light. cinematic photorealistic, a genuine photograph, realistic materials, sharp focus, no people, no text, no watermark.",
+      "generated_at": "2026-11-28T03:46:57+00:00",
+      "returned_seed": 101,
+      "width": 1536,
+      "height": 1024
+    },
+    "lobby_B_seed101.png": {
+      "code": "lobby",
+      "variant": "B",
+      "variant_detail": {
+        "look": "circular hall with the five doorways arranged in an arc, a domed ceiling with a round skylight",
+        "outfit": "stone floor with a carved compass pattern",
+        "light": "beams of moonlight from the skylight, cool and mystical"
+      },
+      "seed": 101,
+      "file": "candidates/lobby/lobby_B_seed101.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "prompt": "The interior hall of a grand traditional Chinese fortune-telling house. Along the back wall are five distinct doorways, each glowing from within with its own atmosphere: a deep purple doorway with starry light (astrology), a dark green doorway with scrolls and books (Bazi), a black-and-gold doorway with a bronze compass motif (strategy), a deep blue doorway with a crescent moon glow (tarot), and a red doorway with lanterns and red threads (love). The center of the hall left open, wide horizontal composition. circular hall with the five doorways arranged in an arc, a domed ceiling with a round skylight, stone floor with a carved compass pattern. Lighting and mood: beams of moonlight from the skylight, cool and mystical. cinematic photorealistic, a genuine photograph, realistic materials, sharp focus, no people, no text, no watermark.",
+      "generated_at": "2026-11-28T03:47:13+00:00",
+      "returned_seed": 101,
+      "width": 1536,
+      "height": 1024
+    },
+    "lobby_C_seed101.png": {
+      "code": "lobby",
+      "variant": "C",
+      "variant_detail": {
+        "look": "bright airy hall with tall lattice windows on the sides",
+        "outfit": "pale polished stone floor, potted plants",
+        "light": "daytime, soft sunlight streaming in, clean and inviting"
+      },
+      "seed": 101,
+      "file": "candidates/lobby/lobby_C_seed101.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "prompt": "The interior hall of a grand traditional Chinese fortune-telling house. Along the back wall are five distinct doorways, each glowing from within with its own atmosphere: a deep purple doorway with starry light (astrology), a dark green doorway with scrolls and books (Bazi), a black-and-gold doorway with a bronze compass motif (strategy), a deep blue doorway with a crescent moon glow (tarot), and a red doorway with lanterns and red threads (love). The center of the hall left open, wide horizontal composition. bright airy hall with tall lattice windows on the sides, pale polished stone floor, potted plants. Lighting and mood: daytime, soft sunlight streaming in, clean and inviting. cinematic photorealistic, a genuine photograph, realistic materials, sharp focus, no people, no text, no watermark.",
+      "generated_at": "2026-11-28T03:47:29+00:00",
+      "returned_seed": 101,
+      "width": 1536,
+      "height": 1024
+    },
+    "lobby_D_seed101.png": {
+      "code": "lobby",
+      "variant": "D",
+      "variant_detail": {
+        "look": "grand dark hall with tall pillars",
+        "outfit": "reflective black floor, low mist",
+        "light": "low-key lighting, the glowing doorways are the main light source, dramatic"
+      },
+      "seed": 101,
+      "file": "candidates/lobby/lobby_D_seed101.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "prompt": "The interior hall of a grand traditional Chinese fortune-telling house. Along the back wall are five distinct doorways, each glowing from within with its own atmosphere: a deep purple doorway with starry light (astrology), a dark green doorway with scrolls and books (Bazi), a black-and-gold doorway with a bronze compass motif (strategy), a deep blue doorway with a crescent moon glow (tarot), and a red doorway with lanterns and red threads (love). The center of the hall left open, wide horizontal composition. grand dark hall with tall pillars, reflective black floor, low mist. Lighting and mood: low-key lighting, the glowing doorways are the main light source, dramatic. cinematic photorealistic, a genuine photograph, realistic materials, sharp focus, no people, no text, no watermark.",
+      "generated_at": "2026-11-28T03:47:46+00:00",
+      "returned_seed": 101,
+      "width": 1536,
+      "height": 1024
+    }
+  }
+}

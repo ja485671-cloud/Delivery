@@ -1,0 +1,12 @@
+{
+    "note":  "使用者選定的圖（第一輪：只換 seed；第二輪：A-D 變體）",
+    "picks":  {
+                  "ziwei":  "candidates/_round1/ziwei/ziwei_seed303.png",
+                  "bazi":  "candidates/_round1/bazi/bazi_seed202.png",
+                  "qimen":  "candidates/_round1/qimen/qimen_seed202.png",
+                  "tarot":  "candidates/_round1/tarot/tarot_seed303.png",
+                  "yinyuan":  "candidates/_round1/yinyuan/yinyuan_seed303.png",
+                  "entrance":  "candidates/entrance/entrance_D_seed101.png",
+                  "lobby":  "candidates/lobby/lobby_B_seed101.png"
+              }
+}
