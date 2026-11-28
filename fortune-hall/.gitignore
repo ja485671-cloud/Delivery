@@ -7,3 +7,7 @@ server/.env
 
 # AI 圖片候選圖（體積大，只留在本機；seed 與提示詞記在 manifest.json）
 art/candidates/**/*.png
+
+# AI 影片候選（體積大，只留在本機；參數記在 manifest.json）
+art/video_candidates/**/*.mp4
+art/video_candidates/**/*.mp3

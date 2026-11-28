@@ -560,6 +560,86 @@
       "returned_seed": 101,
       "width": 1536,
       "height": 1024
+    },
+    "lobby_portrait_B_seed101.png": {
+      "code": "lobby_portrait",
+      "variant": "B",
+      "variant_detail": {
+        "look": "wide-angle view from the entrance, the whole arc of doorways in frame",
+        "outfit": "thin incense smoke drifting in the moonbeam",
+        "light": "beams of moonlight from the skylight and the colored glow of the five doorways, cool and mystical"
+      },
+      "seed": 101,
+      "file": "candidates/lobby_portrait/lobby_portrait_B_seed101.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "prompt": "The interior of a grand circular hall in a traditional Chinese fortune-telling house, seen from the entrance in a tall vertical composition. A domed wooden ceiling with a round skylight at the top of the frame, a beam of moonlight falling to the center of the floor. In the lower half of the frame, five distinct doorways stand side by side in a gentle arc, all five fully visible and evenly spaced, each glowing from within with its own atmosphere, from left to right: a deep purple doorway with starry light (astrology), a dark green doorway with scrolls and books (Bazi), a black-and-gold doorway with a bronze compass motif (strategy), a deep blue doorway with a crescent moon glow (tarot), and a red doorway with lanterns and red threads (love). A stone floor with a carved compass pattern in the foreground, the center of the hall left open, vertical 2:3 composition. wide-angle view from the entrance, the whole arc of doorways in frame, thin incense smoke drifting in the moonbeam. Lighting and mood: beams of moonlight from the skylight and the colored glow of the five doorways, cool and mystical. cinematic photorealistic, a genuine photograph, realistic materials, sharp focus, no people, no text, no watermark.",
+      "generated_at": "2026-11-28T04:27:27+00:00",
+      "returned_seed": 101,
+      "width": 1024,
+      "height": 1536
+    },
+    "lobby_portrait_B_seed202.png": {
+      "code": "lobby_portrait",
+      "variant": "B",
+      "variant_detail": {
+        "look": "wide-angle view from the entrance, the whole arc of doorways in frame",
+        "outfit": "thin incense smoke drifting in the moonbeam",
+        "light": "beams of moonlight from the skylight and the colored glow of the five doorways, cool and mystical"
+      },
+      "seed": 202,
+      "file": "candidates/lobby_portrait/lobby_portrait_B_seed202.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "prompt": "The interior of a grand circular hall in a traditional Chinese fortune-telling house, seen from the entrance in a tall vertical composition. A domed wooden ceiling with a round skylight at the top of the frame, a beam of moonlight falling to the center of the floor. In the lower half of the frame, five distinct doorways stand side by side in a gentle arc, all five fully visible and evenly spaced, each glowing from within with its own atmosphere, from left to right: a deep purple doorway with starry light (astrology), a dark green doorway with scrolls and books (Bazi), a black-and-gold doorway with a bronze compass motif (strategy), a deep blue doorway with a crescent moon glow (tarot), and a red doorway with lanterns and red threads (love). A stone floor with a carved compass pattern in the foreground, the center of the hall left open, vertical 2:3 composition. wide-angle view from the entrance, the whole arc of doorways in frame, thin incense smoke drifting in the moonbeam. Lighting and mood: beams of moonlight from the skylight and the colored glow of the five doorways, cool and mystical. cinematic photorealistic, a genuine photograph, realistic materials, sharp focus, no people, no text, no watermark.",
+      "generated_at": "2026-11-28T04:27:42+00:00",
+      "returned_seed": 202,
+      "width": 1024,
+      "height": 1536
+    },
+    "lobby_portrait_B_seed303.png": {
+      "code": "lobby_portrait",
+      "variant": "B",
+      "variant_detail": {
+        "look": "wide-angle view from the entrance, the whole arc of doorways in frame",
+        "outfit": "thin incense smoke drifting in the moonbeam",
+        "light": "beams of moonlight from the skylight and the colored glow of the five doorways, cool and mystical"
+      },
+      "seed": 303,
+      "file": "candidates/lobby_portrait/lobby_portrait_B_seed303.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "prompt": "The interior of a grand circular hall in a traditional Chinese fortune-telling house, seen from the entrance in a tall vertical composition. A domed wooden ceiling with a round skylight at the top of the frame, a beam of moonlight falling to the center of the floor. In the lower half of the frame, five distinct doorways stand side by side in a gentle arc, all five fully visible and evenly spaced, each glowing from within with its own atmosphere, from left to right: a deep purple doorway with starry light (astrology), a dark green doorway with scrolls and books (Bazi), a black-and-gold doorway with a bronze compass motif (strategy), a deep blue doorway with a crescent moon glow (tarot), and a red doorway with lanterns and red threads (love). A stone floor with a carved compass pattern in the foreground, the center of the hall left open, vertical 2:3 composition. wide-angle view from the entrance, the whole arc of doorways in frame, thin incense smoke drifting in the moonbeam. Lighting and mood: beams of moonlight from the skylight and the colored glow of the five doorways, cool and mystical. cinematic photorealistic, a genuine photograph, realistic materials, sharp focus, no people, no text, no watermark.",
+      "generated_at": "2026-11-28T04:27:56+00:00",
+      "returned_seed": 303,
+      "width": 1024,
+      "height": 1536
+    },
+    "lobby_portrait_B_seed404.png": {
+      "code": "lobby_portrait",
+      "variant": "B",
+      "variant_detail": {
+        "look": "wide-angle view from the entrance, the whole arc of doorways in frame",
+        "outfit": "thin incense smoke drifting in the moonbeam",
+        "light": "beams of moonlight from the skylight and the colored glow of the five doorways, cool and mystical"
+      },
+      "seed": 404,
+      "file": "candidates/lobby_portrait/lobby_portrait_B_seed404.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "prompt": "The interior of a grand circular hall in a traditional Chinese fortune-telling house, seen from the entrance in a tall vertical composition. A domed wooden ceiling with a round skylight at the top of the frame, a beam of moonlight falling to the center of the floor. In the lower half of the frame, five distinct doorways stand side by side in a gentle arc, all five fully visible and evenly spaced, each glowing from within with its own atmosphere, from left to right: a deep purple doorway with starry light (astrology), a dark green doorway with scrolls and books (Bazi), a black-and-gold doorway with a bronze compass motif (strategy), a deep blue doorway with a crescent moon glow (tarot), and a red doorway with lanterns and red threads (love). A stone floor with a carved compass pattern in the foreground, the center of the hall left open, vertical 2:3 composition. wide-angle view from the entrance, the whole arc of doorways in frame, thin incense smoke drifting in the moonbeam. Lighting and mood: beams of moonlight from the skylight and the colored glow of the five doorways, cool and mystical. cinematic photorealistic, a genuine photograph, realistic materials, sharp focus, no people, no text, no watermark.",
+      "generated_at": "2026-11-28T04:28:13+00:00",
+      "returned_seed": 404,
+      "width": 1024,
+      "height": 1536
     }
   }
 }

@@ -1,0 +1,72 @@
+{
+  "T3_v1.mp4": {
+    "clip": "ziwei.T3",
+    "note": "聆聽（循環）",
+    "model": "fal-ai/kling-video/v2.5-turbo/pro/image-to-video",
+    "prompt": "The kind elderly master listens attentively to the viewer, nods gently once, blinks slowly, breathes calmly with a soft smile, mouth closed and still. Candle flames flicker and thin incense smoke drifts. static locked-off camera, no camera movement, photorealistic, natural subtle motion, seamless loop",
+    "start": "content/teachers/ziwei/images/scene.png",
+    "end": "content/teachers/ziwei/images/scene.png",
+    "duration": 5,
+    "say": null,
+    "voice": null,
+    "generated_at": "2026-11-28T04:34:19+00:00"
+  },
+  "T4_v1.mp4": {
+    "clip": "ziwei.T4",
+    "note": "思考（循環）",
+    "model": "fal-ai/kling-video/v2.5-turbo/pro/image-to-video",
+    "prompt": "The elderly master closes his eyes in deep thought and slowly strokes his long white beard with one hand, then lowers his hand back to the table and opens his eyes. The stars in the skylight twinkle. static locked-off camera, no camera movement, photorealistic, natural subtle motion, seamless loop",
+    "start": "content/teachers/ziwei/images/scene.png",
+    "end": "content/teachers/ziwei/images/scene.png",
+    "duration": 5,
+    "say": null,
+    "voice": null,
+    "generated_at": "2026-11-28T04:36:48+00:00"
+  },
+  "T5_v1.mp4": {
+    "clip": "ziwei.T5",
+    "note": "擺盤開場（星空旋轉 → 十二宮圓環）",
+    "model": "fal-ai/kling-video/v2.5-turbo/pro/image-to-video",
+    "prompt": "The camera slowly tilts up from the old master toward the large round skylight. The stars of the night sky begin to swirl and rotate, glowing threads of starlight connect the stars into a luminous circular ring divided into twelve segments, magical golden and violet light, cinematic, photorealistic",
+    "start": "content/teachers/ziwei/images/scene.png",
+    "end": null,
+    "duration": 5,
+    "say": null,
+    "voice": null,
+    "generated_at": "2026-11-28T04:38:30+00:00"
+  },
+  "T4_v2.mp4": {
+    "clip": "ziwei.T4",
+    "note": "思考（循環）",
+    "model": "fal-ai/kling-video/v2.5-turbo/pro/image-to-video",
+    "prompt": "The elderly master is deep in thought. He closes his eyes and tilts his head slightly. He raises his right hand from the table to his long white beard and slowly strokes it downward twice, murmuring silently with lips closed. Then he lowers his hand back onto the table exactly where it was, and opens his eyes, returning to the original pose. The stars in the skylight twinkle and incense smoke drifts. Static camera, photorealistic, clearly visible hand and eye movement",
+    "start": "content/teachers/ziwei/images/scene.png",
+    "end": "content/teachers/ziwei/images/scene.png",
+    "duration": 5,
+    "say": null,
+    "voice": null,
+    "generated_at": "2026-11-28T04:52:13+00:00"
+  },
+  "T2_v1.mp4": {
+    "clip": "ziwei.T2",
+    "note": "開場白（對口型）",
+    "model": "fal-ai/kling-video/ai-avatar/v2/standard",
+    "prompt": "A kind elderly Taoist master speaks warmly and slowly to the camera, gentle small head movements, natural blinking, hands resting on the table, candle flames flicker softly",
+    "start": "content/teachers/ziwei/images/scene.png",
+    "end": null,
+    "duration": null,
+    "say": [
+      "你來了。老夫等你……有一陣子了。",
+      "報上你的名字，還有你來到這世上的那一刻。"
+    ],
+    "voice": {
+      "provider": "minimax",
+      "model": "fal-ai/minimax/speech-2.8-hd",
+      "voice_id": "Patient_Man",
+      "speed": 0.95,
+      "pitch": -2,
+      "language_boost": "Chinese"
+    },
+    "generated_at": "2026-11-28T05:47:51+00:00"
+  }
+}

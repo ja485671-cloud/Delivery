@@ -304,6 +304,25 @@ SCENES: dict[str, tuple[str, tuple[int, int], dict[str, Variant]]] = {
                          "low-key lighting, the glowing doorways are the main light source, dramatic"),
         },
     ),
+    # 手機直式版大廳：沿用已選定的 lobby B（圓頂天窗、五扇門排成弧形）
+    "lobby_portrait": (
+        "The interior of a grand circular hall in a traditional Chinese fortune-telling house, seen from the "
+        "entrance in a tall vertical composition. A domed wooden ceiling with a round skylight at the top of the "
+        "frame, a beam of moonlight falling to the center of the floor. In the lower half of the frame, five "
+        "distinct doorways stand side by side in a gentle arc, all five fully visible and evenly spaced, each "
+        "glowing from within with its own atmosphere, from left to right: a deep purple doorway with starry light "
+        "(astrology), a dark green doorway with scrolls and books (Bazi), a black-and-gold doorway with a bronze "
+        "compass motif (strategy), a deep blue doorway with a crescent moon glow (tarot), and a red doorway with "
+        "lanterns and red threads (love). A stone floor with a carved compass pattern in the foreground, the "
+        "center of the hall left open, vertical 2:3 composition",
+        PORTRAIT,
+        {
+            "B": Variant("wide-angle view from the entrance, the whole arc of doorways in frame",
+                         "thin incense smoke drifting in the moonbeam",
+                         "beams of moonlight from the skylight and the colored glow of the five doorways, "
+                         "cool and mystical"),
+        },
+    ),
 }
 
 
@@ -324,6 +343,14 @@ def build_jobs() -> dict[str, dict[str, tuple[str, tuple[int, int], Variant]]]:
             prompt = f"{base}. {var.look}, {var.outfit}. Lighting and mood: {var.light}. {SCENE_GUARD}."
             jobs[code][v] = (prompt, size, var)
     return jobs
+
+
+def long_path(p: Path) -> Path:
+    """Windows 路徑超過 260 字元時加上 \\\\?\\ 前綴，避免存檔失敗。"""
+    s = str(p.resolve())
+    if sys.platform == "win32" and len(s) >= 240 and not s.startswith("\\\\?\\"):
+        return Path("\\\\?\\" + s)
+    return p
 
 
 # ---------------------------------------------------------------- fal 呼叫
@@ -406,7 +433,7 @@ def make_contact_sheet(codes: list[str]) -> Path | None:
     rows = []
     for code in codes:
         pat = re.compile(rf"^{re.escape(code)}_([A-Z])_seed(\d+)$")
-        found = [((m.group(1), int(m.group(2))), p) for p in (CANDIDATES_DIR / code).glob("*.png")
+        found = [((m.group(1), int(m.group(2))), p) for p in long_path(CANDIDATES_DIR / code).glob("*.png")
                  if (m := pat.match(p.stem))]
         files = [(k[0], p) for k, p in sorted(found)]
         if files:
@@ -424,7 +451,7 @@ def make_contact_sheet(codes: list[str]) -> Path | None:
         d.text((pad, y + cell_h // 2 - 14), code, fill=(240, 210, 140), font=f_row)
         x = row_label_w
         for letter, fp in files:
-            im = Image.open(fp).convert("RGB")
+            im = Image.open(long_path(fp)).convert("RGB")
             im.thumbnail((cell_w, cell_h))
             ox = x + (cell_w - im.width) // 2
             oy = y + (cell_h - im.height) // 2
@@ -463,7 +490,7 @@ def main() -> None:
                     continue
                 for seed in args.seeds:
                     out = CANDIDATES_DIR / code / f"{code}_{v}_seed{seed}.png"
-                    if out.exists() and not args.force:
+                    if long_path(out).exists() and not args.force:
                         print(f"略過（已存在）：{out.relative_to(ART_DIR)}")
                         continue
                     todo.append((code, v, seed, out))
@@ -492,8 +519,8 @@ def main() -> None:
                     print("金鑰無效或沒有權限／額度，停止。")
                     break
                 continue
-            out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_bytes(content)
+            long_path(out.parent).mkdir(parents=True, exist_ok=True)
+            long_path(out).write_bytes(content)
             manifest["images"][out.name] = {
                 "code": code,
                 "variant": v,

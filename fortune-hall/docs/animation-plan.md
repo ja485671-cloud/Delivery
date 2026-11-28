@@ -70,6 +70,34 @@
 - 費用粗估 **US$10–35**（含重做幾次）。依 fal 價格頁，圖片轉影片每秒約 US$0.015–0.14，
   對口型每秒約 US$0.06–0.16，實際依選用的模型而定；正式做之前先查官方價格。
 
+## 檔案位置與進度
+
+製作：`python fortune-hall/art/make_videos.py`（參數、版本記在 `art/video_candidates/<代號>/manifest.json`，
+選定版本記在 `art/video_selection.json`）。
+
+| 片段 | 定稿檔名 | ziwei |
+|---|---|---|
+| T1 走進房間 | `content/teachers/<id>/videos/enter.mp4` | ⬜ 等大廳定稿 |
+| T2 開場白 | `content/teachers/<id>/videos/greeting.mp4` | ✅ |
+| T3 聆聽 | `content/teachers/<id>/videos/listening.mp4` | ✅ |
+| T4 思考 | `content/teachers/<id>/videos/thinking.mp4` | ✅（第 2 版） |
+| T5 擺盤開場 | `content/teachers/<id>/videos/chart_intro.mp4` | ✅ |
+| G1 走進命理館 | `content/scenes/videos/enter_hall.mp4` | ⬜ |
+| G2 大廳待機 | `content/scenes/videos/lobby_loop.mp4` | ⬜ |
+
+使用的模型與語音（2026-11-28）：
+- 轉場／循環：fal `kling-video/v2.5-turbo/pro/image-to-video`（5 秒 US$0.35），循環＝起訖同一張圖。
+  動作要寫成明確的時間順序，否則起訖同圖時人物幾乎不動（T4 第 1 版就是這樣）。
+- 開場白：fal `kling-video/ai-avatar/v2/standard`（每秒 US$0.0562，輸出 784×1168）。
+- 語音：fal `minimax/speech-2.8-hd`，每位老師的聲音寫在 `persona.yaml` 的 `tts`，解盤也用同一組。
+  紫微＝`Patient_Man`、速度 0.95。（edge-tts 的台灣男聲 `zh-TW-YunJheNeural` 在 2026-11-28 無法使用。）
+
+## 大廳畫面（`mockups/lobby/index.html`）
+
+- 門上是直式金色毛筆牌匾（正風毛筆字體，SIL OFL 1.1），文字由網頁疊上去，不畫進圖裡。
+- 點門後下方出現介紹框：深色霧面玻璃＋細金線，名字用毛筆字，內文用 Noto Serif TC，金色「進入」按鈕。
+- 介紹框的內容來自 `persona.yaml` 的 `hall_intro`、`hall_tags`。
+
 ## 製作順序（建議）
 
 1. 先做 **ziwei 一整套**（T1–T5）＋ G1、G2，確認畫面、節奏、循環接縫都沒問題。

@@ -20,6 +20,16 @@ profile:
   voice: 低沉沙啞的老年男聲，慢速
   expressions: [idle, eyes_closed, gaze, stroke_beard, smile, frown]
 
+# 語音合成（開場白影片與解盤語音都用這組，聲音才會一致）
+# 2026-11-28 試聽後選定：Patient_Man，速度 0.95
+tts:
+  provider: minimax
+  model: fal-ai/minimax/speech-2.8-hd
+  voice_id: Patient_Man
+  speed: 0.95
+  pitch: -2
+  language_boost: Chinese
+
 script:
   greeting:
     - text: 你來了。老夫等你……有一陣子了。
