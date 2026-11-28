@@ -208,7 +208,7 @@
 </section>
 <audio id="voice" preload="auto"></audio>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="chart3d.js?v=7" charset="utf-8"></script>
+<script src="chart3d.js?v=8" charset="utf-8"></script>
 
 <script>
   // 素材位置：本機預覽讀專案的 content/，發佈版讀同資料夾的 assets/
@@ -390,16 +390,7 @@
         await wait(2200); $("chat").classList.remove("show"); return collect();
       }
       session.chart = chart;
-      // 依盤面產生的確認問題（例如十八歲前後是否離家）
-      let qs = [];
-      try { qs = await api("/api/reading/ziwei/questions", { chart, name: profile.name }); } catch { qs = []; }
-      for (const q of qs.slice(0, 3)) {
-        const text = q.ask || q.question;
-        addMsg("t", text);
-        const a = await askOne(q.options?.length ? { type: "choice", options: q.options } : { type: "text", key: q.id });
-        addMsg("u", a);
-        session.answers.push({ id: q.id, question: text, answer: a });
-      }
+      // 確認問題（排行、某幾歲是否離家…）先拿掉：填完生辰就直接解盤（2026-11-28 決定）
     }
     await wait(500); $("chat").classList.remove("show");
     thinking();
