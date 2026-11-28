@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D 命盤測試</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family: "Masa"; src: url("https://cdn.jsdelivr.net/gh/max32002/masafont@2.1/webfont/MasaFont-Regular.woff2") format("woff2"); }
+  html, body { height: 100%; margin: 0; background: #07060a; color: #ece4d4; font-family: "Noto Serif TC", serif; }
+  #c { position: absolute; inset: 0; }
+  #sub { position: absolute; left: 16px; right: 16px; bottom: 6%; text-align: center; font-size: 17px; line-height: 1.7;
+    text-shadow: 0 1px 2px #000, 0 0 12px #000; }
+  #n { position: absolute; top: 8px; left: 8px; font-size: 12px; color: #b9a27a; }
+</style></head>
+<body>
+<div id="c"></div><div id="sub"></div><div id="n"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="chart3d.js?v=2" charset="utf-8"></script>
+<script>
+  (async () => {
+    const demo = await (await fetch("demo_reading.json")).json();
+    const chart = await ZiweiChart3D.create(document.getElementById("c"), demo.chart);
+    window._chart = chart; window._lines = demo.reading.lines;
+    const i = Number(new URLSearchParams(location.search).get("line") || 0);
+    if (i > 0) { const l = demo.reading.lines[i - 1]; chart.highlight(l.highlight);
+      document.getElementById("sub").textContent = l.say; document.getElementById("n").textContent = `第 ${i} 句：${l.highlight.join("、")}`; }
+  })();
+</script>
+</body></html>

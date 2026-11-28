@@ -1,0 +1,847 @@
+{
+ "chart": {
+  "normalized_input": {
+   "calendar_type": "solar",
+   "original_birth_time": "1990-06-15 08:30",
+   "civil_solar_datetime": "1990-06-15 08:30",
+   "gender": "男",
+   "leap_month_rule": "split_15",
+   "leap_month_rule_source": "default",
+   "late_zi_rule": "next_day"
+  },
+  "calendar": {
+   "chart_solar_date": "1990-06-15",
+   "day_rollover_applied": false,
+   "lunar_year": 1990,
+   "lunar_month": 5,
+   "lunar_day": 23,
+   "is_leap_month": false,
+   "chart_month": 5,
+   "lunar_text": "庚午年五月廿三",
+   "year_ganzhi": "庚午",
+   "year_yinyang": "陽",
+   "hour_branch": "辰時"
+  },
+  "ruleset": {
+   "id": "ziwei-sanhe-v1",
+   "source": "references/calculation.md、references/sihua.md、references/stars.md",
+   "year_rule": "以農曆正月初一換年，年干支取農曆年。",
+   "late_zi_rule": "23:00 起視為次日子時，農曆日期按次日計算（calculation.md 默認口徑）",
+   "leap_month_rule": {
+    "id": "split_15",
+    "source": "default",
+    "description": "閏月十五日及以前按本月，十六日起按下月",
+    "applied": false
+   },
+   "age_rule": "大限年齡為虛歲。"
+  },
+  "chart": {
+   "ming_gong": {
+    "branch": "寅",
+    "ganzhi": "戊寅"
+   },
+   "shen_gong": {
+    "branch": "戌",
+    "palace": "財帛"
+   },
+   "wuxing_ju": {
+    "name": "土五局",
+    "number": 5
+   },
+   "ming_zhu": "祿存",
+   "shen_zhu": "火星",
+   "decadal_direction": "順行",
+   "year_sihua": [
+    {
+     "type": "化祿",
+     "star": "太陽",
+     "branch": "巳",
+     "palace": "田宅"
+    },
+    {
+     "type": "化權",
+     "star": "武曲",
+     "branch": "辰",
+     "palace": "福德"
+    },
+    {
+     "type": "化科",
+     "star": "太陰",
+     "branch": "酉",
+     "palace": "疾厄"
+    },
+    {
+     "type": "化忌",
+     "star": "天同",
+     "branch": "卯",
+     "palace": "父母"
+    }
+   ],
+   "star_index": {
+    "紫微": "申",
+    "天機": "未",
+    "太陽": "巳",
+    "武曲": "辰",
+    "天同": "卯",
+    "廉貞": "子",
+    "天府": "申",
+    "太陰": "酉",
+    "貪狼": "戌",
+    "巨門": "亥",
+    "天相": "子",
+    "天梁": "丑",
+    "七殺": "寅",
+    "破軍": "午",
+    "文昌": "午",
+    "文曲": "申",
+    "左輔": "申",
+    "右弼": "午",
+    "天魁": "丑",
+    "天鉞": "未",
+    "祿存": "申",
+    "擎羊": "酉",
+    "陀羅": "未",
+    "火星": "巳",
+    "鈴星": "未",
+    "地空": "未",
+    "地劫": "卯",
+    "天馬": "申",
+    "天刑": "丑",
+    "天姚": "巳",
+    "紅鸞": "酉",
+    "天喜": "卯",
+    "天哭": "子",
+    "天虛": "子"
+   },
+   "palaces": [
+    {
+     "name": "命宮",
+     "branch": "寅",
+     "stem": "戊",
+     "ganzhi": "戊寅",
+     "is_shen_gong": false,
+     "major_stars": [
+      {
+       "name": "七殺",
+       "brightness": "廟",
+       "sihua": null
+      }
+     ],
+     "minor_stars": [],
+     "adjective_stars": [],
+     "decadal": {
+      "start_age": 5,
+      "end_age": 14
+     }
+    },
+    {
+     "name": "兄弟",
+     "branch": "丑",
+     "stem": "己",
+     "ganzhi": "己丑",
+     "is_shen_gong": false,
+     "major_stars": [
+      {
+       "name": "天梁",
+       "brightness": "旺",
+       "sihua": null
+      }
+     ],
+     "minor_stars": [
+      {
+       "name": "天魁",
+       "sihua": null
+      }
+     ],
+     "adjective_stars": [
+      "天刑"
+     ],
+     "decadal": {
+      "start_age": 115,
+      "end_age": 124
+     }
+    },
+    {
+     "name": "夫妻",
+     "branch": "子",
+     "stem": "戊",
+     "ganzhi": "戊子",
+     "is_shen_gong": false,
+     "major_stars": [
+      {
+       "name": "廉貞",
+       "brightness": "平",
+       "sihua": null
+      },
+      {
+       "name": "天相",
+       "brightness": "廟",
+       "sihua": null
+      }
+     ],
+     "minor_stars": [],
+     "adjective_stars": [
+      "天哭",
+      "天虛"
+     ],
+     "decadal": {
+      "start_age": 105,
+      "end_age": 114
+     }
+    },
+    {
+     "name": "子女",
+     "branch": "亥",
+     "stem": "丁",
+     "ganzhi": "丁亥",
+     "is_shen_gong": false,
+     "major_stars": [
+      {
+       "name": "巨門",
+       "brightness": "旺",
+       "sihua": null
+      }
+     ],
+     "minor_stars": [],
+     "adjective_stars": [],
+     "decadal": {
+      "start_age": 95,
+      "end_age": 104
+     }
+    },
+    {
+     "name": "財帛",
+     "branch": "戌",
+     "stem": "丙",
+     "ganzhi": "丙戌",
+     "is_shen_gong": true,
+     "major_stars": [
+      {
+       "name": "貪狼",
+       "brightness": "廟",
+       "sihua": null
+      }
+     ],
+     "minor_stars": [],
+     "adjective_stars": [],
+     "decadal": {
+      "start_age": 85,
+      "end_age": 94
+     }
+    },
+    {
+     "name": "疾厄",
+     "branch": "酉",
+     "stem": "乙",
+     "ganzhi": "乙酉",
+     "is_shen_gong": false,
+     "major_stars": [
+      {
+       "name": "太陰",
+       "brightness": "旺",
+       "sihua": "化科"
+      }
+     ],
+     "minor_stars": [
+      {
+       "name": "擎羊",
+       "sihua": null
+      }
+     ],
+     "adjective_stars": [
+      "紅鸞"
+     ],
+     "decadal": {
+      "start_age": 75,
+      "end_age": 84
+     }
+    },
+    {
+     "name": "遷移",
+     "branch": "申",
+     "stem": "甲",
+     "ganzhi": "甲申",
+     "is_shen_gong": false,
+     "major_stars": [
+      {
+       "name": "紫微",
+       "brightness": "旺",
+       "sihua": null
+      },
+      {
+       "name": "天府",
+       "brightness": "得地",
+       "sihua": null
+      }
+     ],
+     "minor_stars": [
+      {
+       "name": "文曲",
+       "sihua": null
+      },
+      {
+       "name": "左輔",
+       "sihua": null
+      },
+      {
+       "name": "祿存",
+       "sihua": null
+      },
+      {
+       "name": "天馬",
+       "sihua": null
+      }
+     ],
+     "adjective_stars": [],
+     "decadal": {
+      "start_age": 65,
+      "end_age": 74
+     }
+    },
+    {
+     "name": "交友",
+     "branch": "未",
+     "stem": "癸",
+     "ganzhi": "癸未",
+     "is_shen_gong": false,
+     "major_stars": [
+      {
+       "name": "天機",
+       "brightness": "落陷",
+       "sihua": null
+      }
+     ],
+     "minor_stars": [
+      {
+       "name": "天鉞",
+       "sihua": null
+      },
+      {
+       "name": "陀羅",
+       "sihua": null
+      },
+      {
+       "name": "鈴星",
+       "sihua": null
+      },
+      {
+       "name": "地空",
+       "sihua": null
+      }
+     ],
+     "adjective_stars": [],
+     "decadal": {
+      "start_age": 55,
+      "end_age": 64
+     }
+    },
+    {
+     "name": "官祿",
+     "branch": "午",
+     "stem": "壬",
+     "ganzhi": "壬午",
+     "is_shen_gong": false,
+     "major_stars": [
+      {
+       "name": "破軍",
+       "brightness": "廟",
+       "sihua": null
+      }
+     ],
+     "minor_stars": [
+      {
+       "name": "文昌",
+       "sihua": null
+      },
+      {
+       "name": "右弼",
+       "sihua": null
+      }
+     ],
+     "adjective_stars": [],
+     "decadal": {
+      "start_age": 45,
+      "end_age": 54
+     }
+    },
+    {
+     "name": "田宅",
+     "branch": "巳",
+     "stem": "辛",
+     "ganzhi": "辛巳",
+     "is_shen_gong": false,
+     "major_stars": [
+      {
+       "name": "太陽",
+       "brightness": "旺",
+       "sihua": "化祿"
+      }
+     ],
+     "minor_stars": [
+      {
+       "name": "火星",
+       "sihua": null
+      }
+     ],
+     "adjective_stars": [
+      "天姚"
+     ],
+     "decadal": {
+      "start_age": 35,
+      "end_age": 44
+     }
+    },
+    {
+     "name": "福德",
+     "branch": "辰",
+     "stem": "庚",
+     "ganzhi": "庚辰",
+     "is_shen_gong": false,
+     "major_stars": [
+      {
+       "name": "武曲",
+       "brightness": "廟",
+       "sihua": "化權"
+      }
+     ],
+     "minor_stars": [],
+     "adjective_stars": [],
+     "decadal": {
+      "start_age": 25,
+      "end_age": 34
+     }
+    },
+    {
+     "name": "父母",
+     "branch": "卯",
+     "stem": "己",
+     "ganzhi": "己卯",
+     "is_shen_gong": false,
+     "major_stars": [
+      {
+       "name": "天同",
+       "brightness": "平",
+       "sihua": "化忌"
+      }
+     ],
+     "minor_stars": [
+      {
+       "name": "地劫",
+       "sihua": null
+      }
+     ],
+     "adjective_stars": [
+      "天喜"
+     ],
+     "decadal": {
+      "start_age": 15,
+      "end_age": 24
+     }
+    }
+   ],
+   "self_check": {
+    "major_star_count": 14,
+    "ziwei_branch": "申",
+    "ziwei_partner": "天府",
+    "passed": true
+   }
+  },
+  "warnings": [],
+  "horoscope": {
+   "query_lunar_year": 2026,
+   "nominal_age": 37,
+   "yearly": {
+    "ganzhi": "丙午",
+    "ming_branch": "午",
+    "ming_on_natal_palace": "官祿",
+    "palaces": [
+     {
+      "name": "命宮",
+      "branch": "午",
+      "natal_palace": "官祿"
+     },
+     {
+      "name": "兄弟",
+      "branch": "巳",
+      "natal_palace": "田宅"
+     },
+     {
+      "name": "夫妻",
+      "branch": "辰",
+      "natal_palace": "福德"
+     },
+     {
+      "name": "子女",
+      "branch": "卯",
+      "natal_palace": "父母"
+     },
+     {
+      "name": "財帛",
+      "branch": "寅",
+      "natal_palace": "命宮"
+     },
+     {
+      "name": "疾厄",
+      "branch": "丑",
+      "natal_palace": "兄弟"
+     },
+     {
+      "name": "遷移",
+      "branch": "子",
+      "natal_palace": "夫妻"
+     },
+     {
+      "name": "交友",
+      "branch": "亥",
+      "natal_palace": "子女"
+     },
+     {
+      "name": "官祿",
+      "branch": "戌",
+      "natal_palace": "財帛"
+     },
+     {
+      "name": "田宅",
+      "branch": "酉",
+      "natal_palace": "疾厄"
+     },
+     {
+      "name": "福德",
+      "branch": "申",
+      "natal_palace": "遷移"
+     },
+     {
+      "name": "父母",
+      "branch": "未",
+      "natal_palace": "交友"
+     }
+    ],
+    "sihua": [
+     {
+      "type": "化祿",
+      "star": "天同",
+      "branch": "卯",
+      "palace": "父母"
+     },
+     {
+      "type": "化權",
+      "star": "天機",
+      "branch": "未",
+      "palace": "交友"
+     },
+     {
+      "type": "化科",
+      "star": "文昌",
+      "branch": "午",
+      "palace": "官祿"
+     },
+     {
+      "type": "化忌",
+      "star": "廉貞",
+      "branch": "子",
+      "palace": "夫妻"
+     }
+    ]
+   },
+   "decadal": {
+    "branch": "巳",
+    "ganzhi": "辛巳",
+    "natal_palace": "田宅",
+    "start_age": 35,
+    "end_age": 44,
+    "sihua": [
+     {
+      "type": "化祿",
+      "star": "巨門",
+      "branch": "亥",
+      "palace": "子女"
+     },
+     {
+      "type": "化權",
+      "star": "太陽",
+      "branch": "巳",
+      "palace": "田宅"
+     },
+     {
+      "type": "化科",
+      "star": "文曲",
+      "branch": "申",
+      "palace": "遷移"
+     },
+     {
+      "type": "化忌",
+      "star": "文昌",
+      "branch": "午",
+      "palace": "官祿"
+     }
+    ]
+   }
+  }
+ },
+ "answers": [
+  {
+   "id": "sibling_rank",
+   "question": "你在家中排行第幾？",
+   "answer": "老大"
+  },
+  {
+   "id": "past_event",
+   "question": "15 到 24 歲那段時間，大約是 2004 到 2013 年，你是不是離開了家，或人生有一次大轉折？",
+   "answer": "是"
+  },
+  {
+   "id": "focus",
+   "question": "這次來，最想問的是什麼？",
+   "answer": "事業"
+  }
+ ],
+ "reading": {
+  "lines": [
+   {
+    "say": "小明，你說你是家裡的老大，這回最想問事業。排第幾，老夫不從盤上猜，咱們先看看你怎麼扛事。",
+    "highlight": [
+     "palace:兄弟"
+    ],
+    "expression": "stroke_beard"
+   },
+   {
+    "say": "先看這故事的主角。你命宮的七殺在廟位，像夜路上一盞亮燈，越是沒人敢拿主意，你越能看清下一步。",
+    "highlight": [
+     "palace:命宮",
+     "star:七殺"
+    ],
+    "expression": "gaze"
+   },
+   {
+    "say": "旁人看你果斷，卻未必知道，你有時不是不想商量，只是等不到有人拍板。慢半拍問一句，反而能少走回頭路。",
+    "highlight": [
+     "palace:命宮",
+     "star:七殺"
+    ],
+    "expression": "eyes_closed"
+   },
+   {
+    "say": "再看你一路走來，把力氣放在哪裡。身宮落在財帛，意思是你會越來越在意，做過的事能留下什麼。",
+    "highlight": [
+     "palace:財帛"
+    ],
+    "expression": "stroke_beard"
+   },
+   {
+    "say": "這裡的貪狼讓你容易看見不同的路，但不必每條都走。挑一兩項能累積經驗、也能換到合理報酬的本事。",
+    "highlight": [
+     "palace:財帛",
+     "star:貪狼"
+    ],
+    "expression": "gaze"
+   },
+   {
+    "say": "現在把三方四正連起來看。這四處合起來，說的是你怎麼做決定、怎麼工作，又在哪裡找到資源。",
+    "highlight": [
+     "link:三方四正",
+     "palace:命宮",
+     "palace:財帛",
+     "palace:官祿",
+     "palace:遷移"
+    ],
+    "expression": "stroke_beard"
+   },
+   {
+    "say": "官祿宮的破軍，最能在舊做法卡住時派上用場。譬如專案延誤，你能重新排先後，把散掉的進度拉回來。",
+    "highlight": [
+     "link:三方四正",
+     "palace:官祿",
+     "star:破軍"
+    ],
+    "expression": "gaze"
+   },
+   {
+    "say": "同宮的文昌和右弼提醒你，改革不是一個人埋頭做。把改法寫成一頁，再找實際要接手的人談，才推得下去。",
+    "highlight": [
+     "link:三方四正",
+     "palace:官祿",
+     "star:文昌",
+     "star:右弼"
+    ],
+    "expression": "idle"
+   },
+   {
+    "say": "遷移宮有紫微和天府，換個團隊或接觸外部客戶，可能碰到更成熟的分工。先問對方能給什麼資源，別只看頭銜。",
+    "highlight": [
+     "link:三方四正",
+     "palace:遷移",
+     "star:紫微",
+     "star:天府"
+    ],
+    "expression": "gaze"
+   },
+   {
+    "say": "接下來看盤裡的禮物。田宅宮的太陽化祿，像家裡留著一盞燈，有個能安頓下來的地方，你在外做事才有底氣。",
+    "highlight": [
+     "palace:田宅",
+     "star:太陽",
+     "sihua:化祿"
+    ],
+    "expression": "smile"
+   },
+   {
+    "say": "福德宮的武曲化權，是你心裡那股靠自己把事做成的力氣。只是下班了還在盤算進度，就得替自己留一個收工的時間。",
+    "highlight": [
+     "palace:福德",
+     "star:武曲",
+     "sihua:化權"
+    ],
+    "expression": "stroke_beard"
+   },
+   {
+    "say": "疾厄宮的太陰化科，提醒你，照顧自己靠的是細心和方法。把作息顧好，有疑問就找專業的人問，不必自己猜。",
+    "highlight": [
+     "palace:疾厄",
+     "star:太陰",
+     "sihua:化科"
+    ],
+    "expression": "smile"
+   },
+   {
+    "say": "父母宮的天同化忌，是和家人或長輩相處時，容易因為在意而把話吞回去。比起悶著扛，早一點把難處講清楚更有用。",
+    "highlight": [
+     "palace:父母",
+     "star:天同",
+     "sihua:化忌"
+    ],
+    "expression": "frown"
+   },
+   {
+    "say": "你說十五到二十四歲有過轉折，那段正走到父母宮。家裡的安排和自己的方向，可能從那時起就需要重新協調。",
+    "highlight": [
+     "palace:父母"
+    ],
+    "expression": "eyes_closed"
+   },
+   {
+    "say": "如今是虛歲三十五到四十四的大限，這十年走田宅宮。重點是把工作和生活的根扎穩，不是為了安穩就不敢換。",
+    "highlight": [
+     "palace:田宅"
+    ],
+    "expression": "stroke_beard"
+   },
+   {
+    "say": "這十年，田宅宮的太陽又化權。原本能給你底氣的地方，也需要你花心思維持，選工作時要把通勤和生活時間一起算進去。",
+    "highlight": [
+     "palace:田宅",
+     "star:太陽",
+     "sihua:化權"
+    ],
+    "expression": "gaze"
+   },
+   {
+    "say": "但老夫得提醒你，這十年官祿宮的文昌化忌。最怕的不是你做不出來，而是做到一半，才發現大家認定的成果不一樣。",
+    "highlight": [
+     "palace:官祿",
+     "star:文昌",
+     "sihua:化忌"
+    ],
+    "expression": "frown"
+   },
+   {
+    "say": "再看二零二六年，流年命宮落在本命官祿宮。這一年的主題放在工作上，像是你接什麼任務，又能對哪些事做主。",
+    "highlight": [
+     "palace:官祿"
+    ],
+    "expression": "gaze"
+   },
+   {
+    "say": "偏偏今年同一顆文昌又化科。同一份文件，既可能替你說明貢獻，也可能漏掉最要緊的承諾，就看你怎麼寫。",
+    "highlight": [
+     "palace:官祿",
+     "star:文昌",
+     "sihua:化科",
+     "sihua:化忌"
+    ],
+    "expression": "stroke_beard"
+   },
+   {
+    "say": "所以到年底談考核或新職務，帶上兩三項可核對的成果。對方若要你接新責任，就問清楚誰拍板、誰支援、做到哪裡算完成。",
+    "highlight": [
+     "palace:官祿",
+     "star:文昌"
+    ],
+    "expression": "gaze"
+   },
+   {
+    "say": "今年交友宮的天機化權，團隊裡可能有人主動改方向。遇到這種場面，別只在會議上點頭，散會後把分工再確認一次。",
+    "highlight": [
+     "palace:交友",
+     "star:天機",
+     "sihua:化權"
+    ],
+    "expression": "idle"
+   },
+   {
+    "say": "夫妻宮今年見廉貞化忌，若工作一忙就把私下的約定往後挪，容易累積誤會。有牽涉到伴侶的安排，早一點談。",
+    "highlight": [
+     "palace:夫妻",
+     "star:廉貞",
+     "sihua:化忌"
+    ],
+    "expression": "stroke_beard"
+   },
+   {
+    "say": "至於二零二七年，眼前沒有那一年的排盤結果。老夫不替你猜哪月升遷，只沿用這十年仍在走的主題。",
+    "highlight": [
+     "palace:田宅"
+    ],
+    "expression": "eyes_closed"
+   },
+   {
+    "say": "若明年想換跑道，先用今年整理好的成果去談。看看新位置是不是真能讓你做主，也給得起人手和時間。",
+    "highlight": [
+     "palace:官祿",
+     "palace:田宅"
+    ],
+    "expression": "gaze"
+   },
+   {
+    "say": "小明，挑個讓你能改事、也有人一起扛的位置。星光能照一段路，命理是參考，怎麼走還是由你。",
+    "highlight": [
+     "palace:官祿"
+    ],
+    "expression": "smile"
+   }
+  ],
+  "report_markdown": "# 小明｜紫微斗數事業解盤\n\n**老夫先說結論：你值得找的，不只是更高的頭銜，而是能讓你改善現況，又給你相應權限、人手與時間的職位。** 你擅長在局面卡住時找出下一步；要讓這份本事成為可累積的職涯成果，關鍵是把分工、決策和驗收標準談清楚。\n\n本次沿用你提供的三合派盤面：國曆 1990 年 6 月 15 日上午 8 時 30 分，排盤列為庚午年五月廿三、辰時；大限採虛歲，流年以農曆正月初一換年。\n\n## 一、命宮與身宮：從敢扛事，到懂得挑事\n\n命宮在寅，**七殺入廟**，表示這顆星所象徵的果斷與開拓力，在盤上較容易發揮。別人可能先看見你敢拍板，卻沒看見你是等了一輪，發現沒人定方向才接過來。這份能力能救急，但若每次都默默接手，旁人容易把你的補位當成理所當然。遇到權責不明的任務，先問誰決策，再決定自己要扛多少。\n\n你說自己是家中老大。兄弟宮的天梁旺，帶有照應與維持秩序的意味，可以拿來對照你在家中是否常被期待先出面，但**不能據此判定排行**。身宮落在財帛宮，貪狼入廟，則把後天重心帶向更實際的問題：這份工作能否留下技能、信任與合理報酬？你可以試不同路線，但最好留下能延續到下一份工作的專長，而不是每次都從頭來過。\n\n## 二、事業舞台：你適合改流程，不必永遠當救火隊\n\n| 本命宮位 | 盤面結構 | 放在職場怎麼看 |\n|---|---|---|\n| 命宮 | 七殺入廟 | 遇到混亂時敢定優先順序；做得越快，越要確認團隊跟得上。 |\n| 財帛宮 | 貪狼入廟，身宮同在 | 可把創意、協調或跨領域經驗變成可交付的服務。別只比較收入上限，也要算時間成本與成長空間。 |\n| 官祿宮 | 破軍入廟，有文昌、右弼 | 適合評估流程重整、轉型專案或跨部門改善等任務。把做法寫清楚，再找能推動和接手的人，比只靠個人衝刺有效。 |\n| 遷移宮 | 紫微旺、天府得地，另有左輔、文曲、祿存、天馬 | 跨部門、外部客戶或不同平台，值得當成拓展舞台的選項。外部機會仍要用實際分工、主管支持與資源來驗證。 |\n\n這四宮帶有「殺破狼」的開創特質，說的是擅長在變動裡做出新成果，不是非得頻繁換工作。就你提供的四宮而言，官祿與遷移都有輔星，這四宮也未列六煞或生年化忌，不必把「變動」直接讀成凶。真正要分辨的是：對方要你有權限地改善制度，還是只請你替一個長期缺人、缺資源的地方救火？\n\n## 三、生年四化：底氣、推力與容易放不下的事\n\n- **太陽化祿在田宅宮：** 安穩的生活基地，是你向外發展的資源。這可以是住得安定、家人願意分擔，或有個能好好休息與工作的空間，並不等於預告置產。\n- **武曲化權在福德宮：** 武曲入廟，做事的標準與續航力是長處；用過頭時，容易下班了還在心裡排進度。除了給工作設交付期限，也可以給自己定收工時間。\n- **太陰化科在疾厄宮：** 自我照顧宜靠有條理的觀察與可信的專業協助。先顧睡眠和休息的規律；有身體上的疑問就向專業人員確認，不以星曜判讀病症。\n- **天同化忌在父母宮：** 越在意家人、長輩或師長的感受，越容易把自己的難處往後放。與其答應了再勉強承擔，不如先說明你能答應到哪裡。\n\n你確認虛歲十五至二十四歲那段有過轉折，盤上那十年正走父母宮，與家庭、師長或原有安排需要重新協調的主題相呼應。你的回答沒有區分是離家還是其他轉折，老夫不把離家當成已確認的事。\n\n## 四、目前大限｜虛歲三十五至四十四：先把底盤搭起來\n\n這十年走**辛巳田宅大限**。重點不只在住處，而是有沒有一套能長久支持你工作的生活安排。田宅宮的太陽本命化祿、大限再化權：生活基地能給你支持，也更需要你主動協調。評估工作機會時，除薪資和職稱，也把通勤、工時、照顧責任和休息時間算進去。\n\n事業上最值得留意的是**文昌在官祿宮走大限化忌**，而大限的**文曲化科在遷移宮**。前者提醒你防範文件、交接或承諾寫得不清楚；後者則適合把做過的改變整理成外部看得懂的案例。大限另有**巨門化祿在子女宮**，若你手上有作品或帶教成果，可以練習說清楚你解決了什麼問題、別人如何使用這份成果。\n\n## 五、二零二六與二零二七：先整理成果，再用成果談條件\n\n### 二零二六年｜工作成果要能被辨認，也能被核對\n\n流年命宮落在本命官祿宮，流年官祿落在本命財帛宮。除了做出成績，今年也適合問：**我的貢獻能否換到相稱的授權、資源或報酬？**\n\n- **文昌流年化科在官祿宮，與大限化忌疊在同一顆星。** 兩者不是互相抵銷。成果寫得清楚，能幫別人看見你的貢獻；承諾寫得含糊，也可能在交接或驗收時暴露。年底考核、談升遷或接新案前，準備兩三項可核對的成果，附上你負責的範圍、衡量方式和下一步所需的資源。\n- **天機化權在交友宮。** 跨部門會議若臨時改方向，散會後用簡短紀錄確認決定、負責人與期限，避免口頭同意被理解成你要全部接下來。\n- **天同流年化祿在父母宮，與本命化忌同星。** 原本不好開口的事，仍有機會談成具體支援。與主管、師長或家人溝通時，可以先提出一項對方做得到的請求，不必一次把所有問題說完。\n- **廉貞化忌在夫妻宮。** 本命夫妻宮有廉貞、天相，關係裡容易重視承諾與公平。若新職務會改變晚間、週末或外地工作的安排，提早說明，比到了當天才改約更能減少摩擦。\n\n### 二零二七年｜延續十年方向，不用缺少的盤面猜時間\n\n這次資料只附二零二六年的流年結果，二零二七年仍可參考同一個田宅大限，但不能據此判定升遷、轉職的月份，或明年的流年四化。若你明年想換工作，先用今年整理好的實績試談三件事：**你能決定什麼、可用哪些資源、對方如何認定做得好。** 如果這三件事談不清楚，高一階的頭銜未必代表更好的舞台。\n\n小明，能扛事是你的長處，不必把什麼都扛下來才算有本事。命盤是參考；選在哪裡出力、怎麼談條件，仍由你作主。",
+  "source": "openai",
+  "usage": {
+   "model": "gpt-6.2-sol",
+   "input_tokens": 17803,
+   "output_tokens": 4551
+  }
+ },
+ "audio": [
+  "demo_audio/01.mp3",
+  "demo_audio/02.mp3",
+  "demo_audio/03.mp3",
+  "demo_audio/04.mp3",
+  "demo_audio/05.mp3",
+  "demo_audio/06.mp3",
+  "demo_audio/07.mp3",
+  "demo_audio/08.mp3",
+  "demo_audio/09.mp3",
+  "demo_audio/10.mp3",
+  "demo_audio/11.mp3",
+  "demo_audio/12.mp3",
+  "demo_audio/13.mp3",
+  "demo_audio/14.mp3",
+  "demo_audio/15.mp3",
+  "demo_audio/16.mp3",
+  "demo_audio/17.mp3",
+  "demo_audio/18.mp3",
+  "demo_audio/19.mp3",
+  "demo_audio/20.mp3",
+  "demo_audio/21.mp3",
+  "demo_audio/22.mp3",
+  "demo_audio/23.mp3",
+  "demo_audio/24.mp3",
+  "demo_audio/25.mp3"
+ ]
+}

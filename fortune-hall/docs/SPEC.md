@@ -35,8 +35,9 @@
 | 裝置 | 手機、電腦都要 | 手機直式優先設計，電腦版置中加寬 |
 | 動畫 | 全部是事先做好的固定影片（走進命理館、大廳、走進房間、開場白、聆聽、思考、擺盤） | 清單見 `docs/animation-plan.md` |
 | 口型 | 只有開場白對口型（固定影片）；解盤只有語音，老師不出現，不需要即時對口型 | 取代原本的「2D 立繪＋嘴型切換」 |
-| 聲音 | 要有。先用 edge-tts（免費），之後可換 Azure 語音 | 解盤不對口型，所以不需要嘴型時間點 |
-| AI | 先用 OpenAI API；程式可切換供應商（`AI_PROVIDER`） | 開發期用 `mock` 假資料模式，不花錢 |
+| 聲音 | MiniMax Speech 2.8 HD（經 fal.ai），每位老師的聲音寫在 `persona.yaml` 的 `tts`；開場白影片與解盤共用 | 紫微：`Patient_Man`、速度 0.95；edge-tts 的台灣男聲 2026-11-28 無法使用 |
+| AI | OpenAI `gpt-6.2-sol`（`server/.env` 的 `OPENAI_MODEL`）；程式可切換供應商（`AI_PROVIDER`） | 開發期可用 `mock`；一次紫微解盤約 1.8 萬輸入＋4.5 千輸出 token，約 US$0.08、60–70 秒 |
+| 金鑰 | `OPENAI_API_KEY`、`FAL_KEY` 放 Windows「使用者環境變數」，或雲端平台的環境變數；不寫進任何檔案 | 後端啟動時自動讀取 |
 | 執行環境 | 先在自己電腦跑 | 之後後端上 Railway 或 Google Cloud Run，前端上 Vercel／Cloudflare Pages |
 | 維護方式 | 使用者只需改文字（YAML、Markdown）和換圖 | |
 | 收費、會員、紀錄 | 之後再設計 | 架構先預留 |
@@ -56,11 +57,11 @@
 | # | 模組 | 位置 | 狀態 |
 |---|---|---|---|
 | ⑤ | 排盤引擎 API | `server/app/engines/` | ✅ 完成 |
-| ⑥ | AI 解讀 | `server/app/reading/`、`content/teachers/*/prompt.md` | ✅ 完成（mock＋OpenAI；30 項測試通過） |
+| ⑥ | AI 解讀 | `server/app/reading/`、`content/teachers/*/prompt.md` | ✅ 完成（mock＋OpenAI 實測；紫微改為「說故事」口吻） |
 | ③ | 對話互動 | `web/src/dialogue/` | ⬜ 下一步 |
-| ④ | 盤面視覺 | `web/src/charts/` | ⬜ 先做紫微 |
+| ④ | 盤面視覺 | 原型：`mockups/flow/chart3d.js`（three.js r128） | 🟡 紫微 3D 命盤原型完成：十二宮環、星曜依真實盤面落宮、四化光環、三方四正連線、四化光弧、講到哪裡亮到哪裡 |
 | ② | 角色系統 | `web/src/character/` | ⬜ 先用暫代圖 |
-| ⑦ | 語音 | `server/app/tts/`、`web/src/voice/` | ⬜ |
+| ⑦ | 語音 | `server/app/tts.py`（`POST /api/tts/{teacher}`） | 🟡 後端完成（逐句、8 句並行）；前端原型每 4 句一批請求，先好先播 |
 | ① | 場景動畫 | `web/src/scenes/` | ⬜ 等美術定稿 |
 | ⑧ | 營運 | — | ⬜ 之後 |
 
@@ -82,7 +83,7 @@ AI 不直接輸出一大段文字，而是輸出「台詞腳本」。前端依�
 }
 ```
 
-- `highlight` 的代號由各盤面元件定義，例如紫微：`palace:<宮名>`、`star:<星名>`、`sihua:<化祿/化權/化科/化忌>`；八字：`pillar:<year/month/day/hour>`、`dayun:<干支>`；奇門：`palace:<1-9>`、`door:<門名>`；塔羅：`card:<位置序號>`；姻緣：`relation:<序號>`。
+- `highlight` 的代號由各盤面元件定義，例如紫微：`palace:<宮名>`、`star:<星名>`、`sihua:<化祿/化權/化科/化忌>`、`link:三方四正`（浮出命、財、官、遷的連線）；八字：`pillar:<year/month/day/hour>`、`dayun:<干支>`；奇門：`palace:<1-9>`、`door:<門名>`；塔羅：`card:<位置序號>`；姻緣：`relation:<序號>`。
 - `expression` 只能用該老師 `persona.yaml` 裡 `expressions` 列出的值。
 - 後端會檢查格式，不合法的 `highlight` 直接忽略，不讓前端出錯。
 
@@ -109,7 +110,8 @@ AI 不直接輸出一大段文字，而是輸出「台詞腳本」。前端依�
 | GET | `/api/teachers` | 大廳用：五位老師的名字、介紹、標籤、主題色 |
 | GET | `/api/teachers/{id}` | 房間用：完整人設與台詞 |
 | POST | `/api/reading/{id}/questions` | 排盤後的確認問題（最多 3 題，依盤面自動產生，不花 AI 費用） |
-| POST | `/api/reading/{id}` | AI 解盤，回傳台詞腳本；帶 `followup` 就是追問 |
+| POST | `/api/reading/{id}` | AI 解盤，回傳台詞腳本；帶 `followup` 就是追問；回傳附 `usage`（token 用量） |
+| POST | `/api/tts/{id}` | 台詞轉語音：`{texts: [...]}` → `{audio: [網址或 null]}`；沒設定聲音的老師全部 null |
 
 已知問題與處理：
 - 八字腳本的農曆換算會把 1998 年閏五月當成閏六月，所以「農曆顯示」和「農曆輸入換算」都改用 lunar_python（紫微、奇門腳本本來就用它）。四柱本身不受影響。

@@ -14,6 +14,28 @@ from dotenv import load_dotenv
 
 load_dotenv(Path(__file__).resolve().parents[1] / ".env")  # 金鑰等設定放 server/.env（不進 git）
 
+
+def _windows_user_env(name: str) -> None:
+    """Windows 上金鑰也可以放在「使用者環境變數」（不用寫進任何檔案）；程式啟動後才設定的也讀得到。"""
+    import os
+    import sys
+
+    if os.environ.get(name) or sys.platform != "win32":
+        return
+    import winreg
+
+    try:
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, "Environment") as k:
+            value, _ = winreg.QueryValueEx(k, name)
+    except OSError:
+        return
+    if value:
+        os.environ[name] = str(value).strip()
+
+
+_windows_user_env("OPENAI_API_KEY")
+_windows_user_env("FAL_KEY")  # 語音合成（fal.ai）
+
 from fastapi import FastAPI, HTTPException, Request  # noqa: E402
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
@@ -22,12 +44,14 @@ from pydantic import BaseModel, Field, field_validator
 from . import content  # noqa: E402
 from .common import ChartError  # noqa: E402
 from .engines import bazi, qimen, tarot, yinyuan, ziwei  # noqa: E402
+from . import tts  # noqa: E402
 from .reading import providers, questions, service  # noqa: E402
 
 app = FastAPI(title="命理館 API", version="0.1.0")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],  # 前端開發伺服器
+    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173",   # 前端開發伺服器
+                   "http://localhost:8765", "http://127.0.0.1:8765"],  # mockups 靜態預覽
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -197,3 +221,27 @@ def reading(teacher: str, req: ReadingReq) -> dict:
                             answers=[a.model_dump() for a in req.answers], followup=req.followup)
     except (KeyError, TypeError) as exc:
         raise HTTPException(422, f"盤面資料不完整：{exc}") from exc
+
+
+# ---------- 語音 ----------
+
+class TTSReq(BaseModel):
+    texts: list[str] = Field(max_length=80, description="要念的台詞，一句一個")
+
+    @field_validator("texts")
+    @classmethod
+    def _short(cls, v: list[str]) -> list[str]:
+        if any(len(t) > 300 for t in v):
+            raise ValueError("每句最多 300 字")
+        return v
+
+
+@app.post("/api/tts/{teacher}")
+def speech(teacher: str, req: TTSReq) -> dict:
+    """把台詞逐句轉成語音，回傳 {audio: [網址或 null, ...]}，順序與 texts 相同。
+    這位老師沒有設定聲音時全部回 null（前端只顯示字幕）。"""
+    _teacher_or_404(teacher)
+    try:
+        return {"audio": tts.synthesize(teacher, req.texts)}
+    except tts.TTSError as exc:
+        raise HTTPException(503, str(exc)) from exc

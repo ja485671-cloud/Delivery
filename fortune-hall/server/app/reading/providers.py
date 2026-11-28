@@ -40,6 +40,10 @@ class OpenAIProvider:
             response_format={"type": "json_schema",
                              "json_schema": {"name": "reading_script", "strict": True, "schema": schema}},
         )
+        usage = getattr(resp, "usage", None)  # 記下用量，方便估算每次解盤的費用
+        self.last_usage = {"model": self.model,
+                           "input_tokens": getattr(usage, "prompt_tokens", None),
+                           "output_tokens": getattr(usage, "completion_tokens", None)} if usage else None
         msg = resp.choices[0].message
         if getattr(msg, "refusal", None):
             raise ProviderError(f"AI 拒絕回答：{msg.refusal}")

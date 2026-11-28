@@ -99,3 +99,14 @@ def test_bazi_lunar_leap_month():
     bad = client.post("/api/chart/bazi", json={**ME, "calendar": "lunar", "birth_date": "1998-06-01",
                                                "is_leap_month": True})
     assert bad.status_code == 422
+
+
+def test_tts_endpoint(monkeypatch):
+    from app import tts
+    monkeypatch.setenv("FAL_KEY", "test")
+    monkeypatch.setattr(tts, "_one", lambda cfg, text: f"https://example.test/{len(text)}.mp3")
+    r = client.post("/api/tts/ziwei", json={"texts": ["你來了。", "星，不會說謊。"]})
+    assert r.status_code == 200 and r.json() == {"audio": ["https://example.test/4.mp3", "https://example.test/7.mp3"]}
+    # 沒有設定聲音的老師：全部 null，前端只顯示字幕
+    assert client.post("/api/tts/tarot", json={"texts": ["嗨"]}).json() == {"audio": [None]}
+    assert client.post("/api/tts/ziwei", json={"texts": ["長" * 301]}).status_code == 422

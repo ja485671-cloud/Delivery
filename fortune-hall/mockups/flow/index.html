@@ -121,17 +121,29 @@
   .answer .opt { border: 1px solid rgba(232,196,120,.35); background: rgba(232,196,120,.08); color: var(--paper); }
   .answer .send { border: 0; color: #22160a; background: linear-gradient(135deg, #f8e3a6, #c58f3a); }
 
-  /* 命盤 */
-  .chart { position: absolute; inset: 7% 5% auto; aspect-ratio: 1; opacity: 0; transition: opacity 1s; }
-  .chart.show { opacity: 1; }
-  .chart svg { width: 100%; height: 100%; }
-  .cell { fill: rgba(12, 8, 22, .72); stroke: rgba(240, 195, 90, .45); stroke-width: 1; transition: fill .5s; }
-  .cell.lit { fill: rgba(240, 195, 90, .32); }
-  .cell-name { fill: var(--gold2); font: 500 13px var(--serif); }
-  .cell-star { fill: var(--paper); font: 300 11px var(--serif); }
-  .center-t { fill: var(--gold1); font: 22px var(--brush); }
-  .center-s { fill: var(--muted); font: 300 11px var(--serif); }
-  .report p { font-size: 14px; font-weight: 300; line-height: 1.8; margin: 8px 0 14px; }
+  /* 3D 命盤：解盤時鋪滿整個螢幕（老師不出現） */
+  .chart3d { position: fixed; inset: 0; z-index: 2; opacity: 0; transition: opacity 1.2s; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 45%, #140d26 0%, #07060a 70%); }
+  .chart3d.show { opacity: 1; pointer-events: auto; }
+  .chart3d canvas { display: block; }
+  .reading-sub { position: fixed; z-index: 3; left: 50%; transform: translateX(-50%); bottom: max(28px, env(safe-area-inset-bottom, 0px));
+    width: min(calc(100vw - 32px), 560px); text-align: center; font-size: 17px; line-height: 1.75; letter-spacing: .04em;
+    text-shadow: 0 1px 2px #000, 0 0 14px #000; opacity: 0; transition: opacity .35s; pointer-events: none; }
+  .reading-sub.show { opacity: 1; }
+  .progress { position: fixed; z-index: 3; top: max(14px, env(safe-area-inset-top, 0px)); right: 16px; font-size: 12px;
+    color: var(--muted); letter-spacing: .1em; }
+  .report { max-height: 78vh; display: flex; flex-direction: column; z-index: 6; }
+  .report .body { overflow-y: auto; min-height: 0; margin: 8px 0 14px; padding-right: 4px; }
+  .report .body h1, .report .body h2, .report .body h3 { font-family: var(--brush); font-weight: normal; color: var(--gold2);
+    margin: 18px 0 6px; line-height: 1.3; }
+  .report .body h1 { font-size: 22px; } .report .body h2 { font-size: 18px; } .report .body h3 { font-size: 16px; }
+  .report .body p, .report .body li { font-size: 14px; font-weight: 300; line-height: 1.85; }
+  .report .body strong { color: var(--gold1); font-weight: 500; }
+  .report .body table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 8px 0; }
+  .report .body td, .report .body th { border-bottom: 1px solid rgba(232,196,120,.2); padding: 6px 4px; text-align: left; vertical-align: top; }
+  .report .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .btn.ghost { color: var(--paper); background: rgba(232,196,120,.08); border: 1px solid rgba(232,196,120,.35); box-shadow: none; }
+  .err { color: #ffb4a8; }
 
   .restart { position: absolute; top: 10px; left: 10px; padding: 6px 12px; border-radius: 999px; cursor: pointer;
     border: 1px solid rgba(232,196,120,.3); background: rgba(0,0,0,.4); color: var(--muted); font: 12px var(--serif); }
@@ -176,17 +188,27 @@
       <div class="log" id="log"></div>
       <div class="answer" id="answer"></div>
     </section>
-    <div class="chart" id="chart"></div>
-    <section class="glass report" id="report" style="--theme:#4B2E83">
-      <div class="eyebrow">紫微斗數 · 示範報告</div>
-      <p>以下為示範內容：命宮紫微天府，格局穩重，宜守成中求進；官祿宮見化祿，事業有貴人；夫妻宮宜晚婚。正式版會由老師依你的命盤逐句講解。</p>
-      <button class="btn" id="btn-again">再問一個問題</button>
-    </section>
     <div class="tap" id="tap" hidden><button class="start" id="btn-tap">點一下繼續</button></div>
   </div>
 
   <button class="restart" id="btn-restart" hidden>從頭開始</button>
 </div>
+
+<!-- 解盤：3D 命盤＋字幕＋語音（老師不出現） -->
+<div class="chart3d" id="chart3d" aria-label="紫微 3D 命盤"></div>
+<div class="reading-sub" id="rsub" aria-live="polite"></div>
+<div class="progress" id="progress"></div>
+<section class="glass report" id="report" style="--theme:#4B2E83">
+  <div class="eyebrow" id="report-eyebrow">紫微斗數 · 完整報告</div>
+  <div class="body" id="report-body"></div>
+  <div class="btns">
+    <button class="btn ghost" id="btn-replay">再聽一次</button>
+    <button class="btn" id="btn-again">回到大廳</button>
+  </div>
+</section>
+<audio id="voice" preload="auto"></audio>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="chart3d.js?v=7" charset="utf-8"></script>
 
 <script>
   // 素材位置：本機預覽讀專案的 content/，發佈版讀同資料夾的 assets/
@@ -294,14 +316,32 @@
   };
 
   // ---------- 紫微房間 ----------
+  // 後端：本機預覽連 localhost:8000（真實排盤＋AI＋語音）；連不到或發佈版就用示範資料
+  const API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "http://localhost:8000" : null;
+  const DEMO_URL = "demo_reading.json";
   const sub = $("sub");
   const say = (text) => { sub.textContent = text; sub.classList.add("show"); };
   const unsay = () => sub.classList.remove("show");
 
+  async function api(path, body) {
+    const r = await fetch(API + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(data.error || data.detail?.[0]?.msg || `伺服器回應 ${r.status}`);
+    return data;
+  }
+  let apiOK = null;
+  async function hasApi() {
+    if (apiOK !== null) return apiOK;
+    if (!API) return (apiOK = false);
+    try { const r = await fetch(API + "/api/health", { signal: AbortSignal.timeout(2500) }); apiOK = r.ok; }
+    catch { apiOK = false; }
+    return apiOK;
+  }
+
   async function toRoom() {
     show("L-room"); backdrop("teachers/ziwei/images/scene.png");
-    for (const id of ["chat", "report"]) $(id).classList.remove("show");
-    $("chart").classList.remove("show"); $("log").innerHTML = ""; $("answer").innerHTML = "";
+    $("chat").classList.remove("show"); $("log").innerHTML = ""; $("answer").innerHTML = "";
+    hasApi();
     preload("teachers/ziwei/videos/greeting.mp4");
     await play("teachers/ziwei/videos/enter.mp4");
     // 開場白（有聲音，對口型）
@@ -313,16 +353,18 @@
     collect();
   }
 
-  // 對話式收資料
+  // 對話式收資料（基本資料）
+  const HOURS = [["子時 23–01", "00:30"], ["丑時 01–03", "02:00"], ["寅時 03–05", "04:00"], ["卯時 05–07", "06:00"],
+                 ["辰時 07–09", "08:00"], ["巳時 09–11", "10:00"], ["午時 11–13", "12:00"], ["未時 13–15", "14:00"],
+                 ["申時 15–17", "16:00"], ["酉時 17–19", "18:00"], ["戌時 19–21", "20:00"], ["亥時 21–23", "22:00"]];
   const QUESTIONS = [
     { key: "name", ask: "先告訴老夫，該怎麼稱呼你？", type: "text", ph: "例如：小明" },
     { key: "gender", ask: "{name}……是乾造，還是坤造？", type: "choice", options: ["乾造（男）", "坤造（女）"] },
-    { key: "birthday", ask: "你是哪一年、哪一月、哪一日生的？國曆、農曆都行。", type: "date" },
-    { key: "hour", ask: "是什麼時辰落地的？越準越好。", type: "select",
-      options: ["子時 23–01", "丑時 01–03", "寅時 03–05", "卯時 05–07", "辰時 07–09", "巳時 09–11",
-                "午時 11–13", "未時 13–15", "申時 15–17", "酉時 17–19", "戌時 19–21", "亥時 21–23"] },
-    { key: "topic", ask: "這次來，最想問的是什麼？", type: "choice", options: ["整體運勢", "事業", "感情", "財運", "健康"] },
+    { key: "birthday", ask: "你是哪一年、哪一月、哪一日生的？（國曆）", type: "date" },
+    { key: "hour", ask: "是什麼時辰落地的？越準越好。", type: "select", options: HOURS.map((h) => h[0]) },
   ];
+  let session = null;   // {profile, chart, answers, reading, audio}
+
   async function collect() {
     play("teachers/ziwei/videos/listening.mp4", { loop: true });
     preload("teachers/ziwei/videos/thinking.mp4");
@@ -333,14 +375,41 @@
       ans[q.key] = await askOne(q);
       addMsg("u", ans[q.key]);
     }
+    const profile = { name: ans.name, gender: ans.gender.includes("男") ? "男" : "女",
+                      birth_date: ans.birthday, birth_time: HOURS.find((h) => h[0] === ans.hour)[1] };
+    session = { profile, answers: [] };
+
+    if (await hasApi()) {
+      // 真實排盤
+      let chart;
+      try {
+        chart = await api("/api/chart/ziwei", { calendar: "solar", birth_date: profile.birth_date,
+                                                birth_time: profile.birth_time, gender: profile.gender });
+      } catch (e) {
+        addMsg("t", `<span class="err">嗯……這個生辰，老夫排不出來：${e.message}</span>`);
+        await wait(2200); $("chat").classList.remove("show"); return collect();
+      }
+      session.chart = chart;
+      // 依盤面產生的確認問題（例如十八歲前後是否離家）
+      let qs = [];
+      try { qs = await api("/api/reading/ziwei/questions", { chart, name: profile.name }); } catch { qs = []; }
+      for (const q of qs.slice(0, 3)) {
+        const text = q.ask || q.question;
+        addMsg("t", text);
+        const a = await askOne(q.options?.length ? { type: "choice", options: q.options } : { type: "text", key: q.id });
+        addMsg("u", a);
+        session.answers.push({ id: q.id, question: text, answer: a });
+      }
+    }
     await wait(500); $("chat").classList.remove("show");
     thinking();
   }
-  function addMsg(who, text) {
+  function addMsg(who, html) {
     const d = document.createElement("div"); d.className = "msg " + who;
-    d.innerHTML = who === "t" ? `<b>天璣</b>${text}` : text;
+    d.innerHTML = who === "t" ? `<b>天璣</b>${html}` : escapeHtml(html);
     $("log").appendChild(d); $("log").scrollTop = 1e6;
   }
+  function escapeHtml(s) { return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
   function askOne(q) {
     const box = $("answer"); box.innerHTML = "";
     return new Promise((resolve) => {
@@ -356,9 +425,9 @@
       } else {
         input = document.createElement("input"); input.type = q.type === "date" ? "date" : "text";
         if (q.ph) input.placeholder = q.ph;
-        if (q.type === "date") input.value = "1990-06-15";
+        if (q.type === "date") { input.value = "1990-06-15"; input.max = new Date().toISOString().slice(0, 10); }
       }
-      input.id = "ans-" + q.key;
+      input.id = "ans-" + (q.key || "x");
       const send = document.createElement("button"); send.className = "send"; send.textContent = "回答";
       send.onclick = () => done(input.value.trim());
       input.onkeydown = (e) => { if (e.key === "Enter") done(input.value.trim()); };
@@ -366,65 +435,135 @@
     });
   }
 
-  // 排盤中
+  // 排盤中：等 AI 寫解盤的同時，老師在思考
+  const THINKING = ["嗯……星，不會說謊。", "莫急，讓老夫再看一眼。", "天上的星，正一顆一顆歸位……",
+                    "你這張盤……有幾處，很有意思。", "老夫再對照一下，你這十年走的是哪一宮……"];
   async function thinking() {
     play("teachers/ziwei/videos/thinking.mp4", { loop: true });
     preload("teachers/ziwei/videos/chart_intro.mp4");
-    say("嗯……星，不會說謊。"); await wait(2600);
-    say("莫急，讓老夫再看一眼。"); await wait(2600); unsay();
+    let i = 0, waiting = true;
+    (async () => { while (waiting) { say(THINKING[i++ % THINKING.length]); await wait(3800); } })();
+    try {
+      if (session.chart) {
+        session.reading = await api("/api/reading/ziwei", { chart: session.chart,
+          profile: { name: session.profile.name, gender: session.profile.gender,
+                     birth: `${session.profile.birth_date} ${session.profile.birth_time}` },
+          answers: session.answers });
+        session.audio = requestVoices(session.reading.lines);
+      } else {
+        const demo = await (await fetch(DEMO_URL)).json();
+        Object.assign(session, { chart: demo.chart, reading: demo.reading, demo: true,
+          audio: demo.reading.lines.map((l, k) => Promise.resolve(demo.audio?.[k] ? A0(demo.audio[k]) : null)) });
+        await wait(3000);
+      }
+    } catch (e) {
+      waiting = false;
+      say("老夫今日……有些看不清。請稍後再來。（" + e.message + "）");
+      $("btn-restart").hidden = false; return;
+    }
+    waiting = false; unsay();
     await play("teachers/ziwei/videos/chart_intro.mp4");
     reading();
   }
+  const A0 = (p) => p;   // 示範音檔路徑（相對於本頁）
 
-  // 命盤（示範資料）＋只有字幕的解盤，老師不出現
-  const PALACES = [ // [地支格位, 宮名, 主星]
-    ["巳", "財帛", "武曲"], ["午", "子女", "太陽"], ["未", "夫妻", "天機"], ["申", "兄弟", "破軍"],
-    ["酉", "命宮", "紫微 天府"], ["戌", "父母", "太陰"], ["亥", "福德", "貪狼"], ["子", "田宅", "巨門"],
-    ["丑", "官祿", "天相"], ["寅", "交友", "天梁"], ["卯", "遷移", "七殺"], ["辰", "疾厄", "廉貞"],
-  ];
-  const POS = { 巳: [0, 0], 午: [1, 0], 未: [2, 0], 申: [3, 0], 酉: [3, 1], 戌: [3, 2], 亥: [3, 3],
-                子: [2, 3], 丑: [1, 3], 寅: [0, 3], 卯: [0, 2], 辰: [0, 1] };
-  function drawChart() {
-    const s = 100, cells = PALACES.map(([zhi, name, star]) => {
-      const [x, y] = POS[zhi];
-      return `<g><rect class="cell" id="p-${name}" x="${x * s + 2}" y="${y * s + 2}" width="${s - 4}" height="${s - 4}" rx="4"/>
-        <text class="cell-star" x="${x * s + 10}" y="${y * s + 28}">${star}</text>
-        <text class="cell-name" x="${x * s + 10}" y="${y * s + 86}">${name}</text>
-        <text class="cell-star" x="${x * s + 80}" y="${y * s + 86}" text-anchor="end">${zhi}</text></g>`;
-    }).join("");
-    $("chart").innerHTML = `<svg viewBox="0 0 400 400" role="img" aria-label="紫微命盤示範">${cells}
-      <text class="center-t" x="200" y="190" text-anchor="middle">紫微命盤</text>
-      <text class="center-s" x="200" y="214" text-anchor="middle">示範資料</text></svg>`;
-  }
-  const LINES = [
-    ["你的命宮坐的是紫微、天府，帝星與庫星同宮。", ["命宮"]],
-    ["這樣的人，穩重、有擔當，習慣把事情扛在自己身上。", ["命宮"]],
-    ["再看官祿宮，天相坐守，事業上容易遇到貴人提攜。", ["官祿"]],
-    ["財帛宮武曲，錢要靠自己一分一分掙，但守得住。", ["財帛"]],
-    ["夫妻宮天機，感情來得快、想得多，晚一點定下來反而好。", ["夫妻"]],
-  ];
-  async function reading() {
-    for (const v of vids) { v.classList.remove("on"); v.pause(); }
-    drawChart(); await wait(50); $("chart").classList.add("show"); await wait(900);
-    for (const [text, lit] of LINES) {
-      document.querySelectorAll(".cell").forEach((c) => c.classList.remove("lit"));
-      lit.forEach((n) => document.getElementById("p-" + n)?.classList.add("lit"));
-      say(text); await wait(3400);
+  // 語音：每 4 句一批同時送出，前面的先好就先播，不用等全部
+  function requestVoices(lines) {
+    const out = lines.map(() => { let r; const p = new Promise((res) => (r = res)); p.resolve = r; return p; });
+    for (let s = 0; s < lines.length; s += 4) {
+      const idx = [...Array(Math.min(4, lines.length - s)).keys()].map((k) => s + k);
+      api("/api/tts/ziwei", { texts: idx.map((k) => lines[k].say) })
+        .then((r) => idx.forEach((k, j) => out[k].resolve(r.audio?.[j] || null)))
+        .catch(() => idx.forEach((k) => out[k].resolve(null)));
     }
-    unsay(); document.querySelectorAll(".cell").forEach((c) => c.classList.remove("lit"));
-    $("report").classList.add("show"); $("btn-restart").hidden = false;
+    return out;
   }
-  $("btn-again").onclick = () => { $("report").classList.remove("show"); $("chart").classList.remove("show"); toLobby(); };
+
+  // ---------- 解盤：3D 命盤＋字幕＋語音 ----------
+  let chart3d = null, playing = 0, skip = null;
+  const rsub = $("rsub"), voice = $("voice");
+  async function reading() {
+    const my = ++playing;
+    for (const v of vids) { v.classList.remove("on"); v.pause(); }
+    show(null); $("btn-restart").hidden = true;
+    if (chart3d) chart3d.dispose();
+    chart3d = await ZiweiChart3D.create($("chart3d"), session.chart);
+    $("chart3d").classList.add("show"); await wait(1400);
+    const lines = session.reading.lines;
+    for (let i = 0; i < lines.length && my === playing; i++) {
+      const line = lines[i];
+      chart3d.highlight(line.highlight);
+      rsub.textContent = line.say; rsub.classList.add("show");
+      $("progress").textContent = `${i + 1} / ${lines.length}`;
+      const url = await Promise.race([session.audio[i], wait(9000).then(() => null)]);
+      await speak(url, line.say);
+      if (my !== playing) return;
+      rsub.classList.remove("show"); await wait(250);
+    }
+    if (my !== playing) return;
+    chart3d.idle(); rsub.classList.remove("show"); $("progress").textContent = "";
+    $("report-body").innerHTML = markdown(session.reading.report_markdown || "");
+    $("report-eyebrow").textContent = `紫微斗數 · ${session.profile.name} 的完整報告` + (session.demo ? "（示範）" : "");
+    $("report").classList.add("show");
+  }
+  // 念一句：有音檔就播完為止，沒有就依字數停留；點一下畫面可跳下一句
+  function speak(url, text) {
+    return new Promise((resolve) => {
+      let done = false;
+      const finish = () => { if (!done) { done = true; voice.onended = null; skip = null; resolve(); } };
+      skip = () => { voice.pause(); finish(); };
+      if (url) {
+        voice.src = url; voice.onended = finish;
+        voice.play().catch(() => setTimeout(finish, Math.max(3200, text.length * 230)));
+      } else setTimeout(finish, Math.max(3200, text.length * 230));
+    });
+  }
+  $("chart3d").addEventListener("click", () => skip && skip());
+
+  // 報告：簡單的 Markdown（標題、粗體、條列、表格、段落）
+  function markdown(md) {
+    const inline = (s) => escapeHtml(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+    const out = []; let list = false, table = [];
+    const flushTable = () => { if (!table.length) return;
+      const rows = table.filter((r) => !/^\|?\s*:?-{2,}/.test(r)).map((r) => r.replace(/^\||\|$/g, "").split("|").map((c) => c.trim()));
+      out.push("<table>" + rows.map((r, i) => "<tr>" + r.map((c) => i ? `<td>${inline(c)}</td>` : `<th>${inline(c)}</th>`).join("") + "</tr>").join("") + "</table>");
+      table = []; };
+    for (const raw of md.split(/\r?\n/)) {
+      const l = raw.trim();
+      if (l.startsWith("|")) { table.push(l); continue; } else flushTable();
+      if (/^[-*] /.test(l)) { if (!list) { out.push("<ul>"); list = true; } out.push(`<li>${inline(l.slice(2))}</li>`); continue; }
+      if (list) { out.push("</ul>"); list = false; }
+      const h = l.match(/^(#{1,3})\s+(.*)$/);
+      if (h) out.push(`<h${h[1].length}>${inline(h[2])}</h${h[1].length}>`);
+      else if (l) out.push(`<p>${inline(l)}</p>`);
+    }
+    flushTable(); if (list) out.push("</ul>");
+    return out.join("");
+  }
+
+  function closeReading() {
+    playing++; voice.pause(); skip = null;
+    $("report").classList.remove("show"); $("chart3d").classList.remove("show"); rsub.classList.remove("show");
+    $("progress").textContent = "";
+    setTimeout(() => { if (chart3d) { chart3d.dispose(); chart3d = null; } }, 1300);
+  }
+  $("btn-replay").onclick = () => { $("report").classList.remove("show"); reading(); };
+  $("btn-again").onclick = () => { closeReading(); toLobby(); };
 
   // 從頭開始
   $("btn-restart").onclick = () => {
-    token++; for (const v of vids) { v.pause(); v.classList.remove("on"); }
-    $("still").classList.add("on"); unsay(); $("btn-restart").hidden = true;
-    $("report").classList.remove("show"); $("chart").classList.remove("show");
+    token++; closeReading(); for (const v of vids) { v.pause(); v.classList.remove("on"); }
+    $("still").classList.add("on"); unsay(); $("btn-restart").hidden = true; $("chat").classList.remove("show");
     show("L-entrance"); backdrop("scenes/entrance_closed.png");
   };
-  // 示範時可直接跳段：#lobby、#room
+  // 測試時可直接跳段：#lobby、#room、#reading（示範資料直接看 3D 解盤）
   if (location.hash === "#lobby") toLobby();
-  if (location.hash === "#room") { $("btn-restart").hidden = false; toRoom(); }
+  if (location.hash === "#room") toRoom();
+  if (location.hash === "#reading") (async () => {
+    const demo = await (await fetch(DEMO_URL)).json();
+    session = { profile: { name: "示範" }, chart: demo.chart, reading: demo.reading, demo: true,
+                audio: demo.reading.lines.map((l, k) => Promise.resolve(demo.audio?.[k] || null)) };
+    reading();
+  })();
   if (location.hash) $("btn-restart").hidden = false;
 </script>

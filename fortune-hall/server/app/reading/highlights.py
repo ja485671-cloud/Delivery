@@ -15,6 +15,8 @@ def _ziwei(chart: dict[str, Any], prefix: str = "") -> list[str]:
             # 主星、輔星是 {"name": ...}；乙級星（adjective_stars）是純字串
             codes += [f"{prefix}star:{s['name'] if isinstance(s, dict) else s}" for s in p.get(group, [])]
     codes += [f"{prefix}sihua:{t}" for t in ("化祿", "化權", "化科", "化忌")]
+    # 連線：命宮與財帛、官祿、遷移（三方四正），3D 盤面會浮出連線
+    codes.append(f"{prefix}link:三方四正")
     return codes
 
 

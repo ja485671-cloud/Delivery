@@ -30,4 +30,7 @@ def read(teacher: str, *, chart: dict[str, Any], profile: dict[str, Any],
             schema=schema.json_schema(codes, exprs),
         )
         source = provider.name
-    return {**schema.clean(raw, codes, exprs), "source": source}
+    out = {**schema.clean(raw, codes, exprs), "source": source}
+    if not use_mock and getattr(provider, "last_usage", None):
+        out["usage"] = provider.last_usage
+    return out
