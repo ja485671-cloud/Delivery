@@ -18,6 +18,16 @@ profile:
   voice: 溫暖帶笑意的老年女聲
   expressions: [idle, laugh, squint_smile, surprised, sigh, kind]
 
+# 語音合成（開場白影片與解盤語音都用這組，聲音才會一致）
+# 2026-11-29 選定：溫暖的年長女聲；想換聲音改 voice_id（可用：Wise_Woman、Calm_Woman、Sweet_Girl_2、Lovely_Girl、Young_Knight、Determined_Man…），再重做開場白影片
+tts:
+  provider: minimax
+  model: fal-ai/minimax/speech-2.8-hd
+  voice_id: Wise_Woman
+  speed: 0.95
+  pitch: -2
+  language_boost: Chinese
+
 script:
   greeting:
     - text: 來來來，坐坐坐！
@@ -94,8 +104,8 @@ script:
 
 reading:
   order:
-    couple: [兩人個性互補, 合的地方, 沖的地方, 相處建議, 婚期窗口, 婆婆的叮嚀]
-    single: [你的感情模式, 正緣特徵, 桃花年份, 增加桃花的方法, 婆婆的叮嚀]
+    couple: [總論, 兩人個性互補, 合的地方, 沖的地方, 相處建議, 婚期窗口, 婆婆的叮嚀]
+    single: [總論, 你的感情模式, 正緣特徵, 桃花年份, 增加桃花的方法, 婆婆的叮嚀]
   chart_animation: 兩人命盤從左右飄入 → 紅線從婆婆手中飛出，連起兩盤「合」處（紅光）、「沖」處（線打結抖動）→ 中間打成同心結 → 顯示契合度
 
   # AI 解讀時附上的技能知識（.claude/skills 底下的檔案；#後面是只取那一節）

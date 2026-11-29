@@ -1,0 +1,1737 @@
+{
+ "chart": {
+  "mode": "couple",
+  "a": {
+   "name": "小明",
+   "bazi": {
+    "solar": "1990-06-15 08:00",
+    "lunar": "庚午年五月廿三",
+    "shichen": "辰 / 08:00",
+    "hour_unknown": false,
+    "gender": "男",
+    "place": null,
+    "jieqi": "芒種",
+    "day_master": "辛",
+    "pillars": [
+     {
+      "key": "year",
+      "label": "年柱",
+      "gan": "庚",
+      "zhi": "午",
+      "shishen": "劫財",
+      "canggan": [
+       "丁火",
+       "己土"
+      ]
+     },
+     {
+      "key": "month",
+      "label": "月柱",
+      "gan": "壬",
+      "zhi": "午",
+      "shishen": "傷官",
+      "canggan": [
+       "丁火",
+       "己土"
+      ]
+     },
+     {
+      "key": "day",
+      "label": "日柱",
+      "gan": "辛",
+      "zhi": "亥",
+      "shishen": "—",
+      "canggan": [
+       "壬水",
+       "甲木"
+      ]
+     },
+     {
+      "key": "hour",
+      "label": "時柱",
+      "gan": "壬",
+      "zhi": "辰",
+      "shishen": "傷官",
+      "canggan": [
+       "戊土",
+       "乙木",
+       "癸水"
+      ]
+     }
+    ],
+    "dayun_forward": true,
+    "qiyun": "7歲6個月",
+    "dayun": [
+     {
+      "step": "起運前",
+      "ages": "0歲-7歲6個月",
+      "ganzhi": "壬午（小運）"
+     },
+     {
+      "step": "1",
+      "ages": "7-16歲",
+      "ganzhi": "癸未"
+     },
+     {
+      "step": "2",
+      "ages": "17-26歲",
+      "ganzhi": "甲申"
+     },
+     {
+      "step": "3",
+      "ages": "27-36歲",
+      "ganzhi": "乙酉"
+     },
+     {
+      "step": "4",
+      "ages": "37-46歲",
+      "ganzhi": "丙戌"
+     },
+     {
+      "step": "5",
+      "ages": "47-56歲",
+      "ganzhi": "丁亥"
+     },
+     {
+      "step": "6",
+      "ages": "57-66歲",
+      "ganzhi": "戊子"
+     },
+     {
+      "step": "7",
+      "ages": "67-76歲",
+      "ganzhi": "己丑"
+     },
+     {
+      "step": "8",
+      "ages": "77-86歲",
+      "ganzhi": "庚寅"
+     }
+    ],
+    "current_year": {
+     "year": 2026,
+     "ganzhi": "丙午"
+    },
+    "shensha": [
+     {
+      "name": "天乙貴人",
+      "where": "年支、月支"
+     },
+     {
+      "name": "天德",
+      "where": "日支"
+     },
+     {
+      "name": "文昌",
+      "where": "日支"
+     },
+     {
+      "name": "將星",
+      "where": "年支、月支"
+     },
+     {
+      "name": "金輿",
+      "where": "日支"
+     },
+     {
+      "name": "劫煞",
+      "where": "日支"
+     },
+     {
+      "name": "寡宿",
+      "where": "時支"
+     }
+    ],
+    "warnings": []
+   },
+   "ziwei": {
+    "normalized_input": {
+     "calendar_type": "solar",
+     "original_birth_time": "1990-06-15 08:00",
+     "civil_solar_datetime": "1990-06-15 08:00",
+     "gender": "男",
+     "leap_month_rule": "split_15",
+     "leap_month_rule_source": "default",
+     "late_zi_rule": "next_day"
+    },
+    "calendar": {
+     "chart_solar_date": "1990-06-15",
+     "day_rollover_applied": false,
+     "lunar_year": 1990,
+     "lunar_month": 5,
+     "lunar_day": 23,
+     "is_leap_month": false,
+     "chart_month": 5,
+     "lunar_text": "庚午年五月廿三",
+     "year_ganzhi": "庚午",
+     "year_yinyang": "陽",
+     "hour_branch": "辰時"
+    },
+    "ruleset": {
+     "id": "ziwei-sanhe-v1",
+     "source": "references/calculation.md、references/sihua.md、references/stars.md",
+     "year_rule": "以農曆正月初一換年，年干支取農曆年。",
+     "late_zi_rule": "23:00 起視為次日子時，農曆日期按次日計算（calculation.md 默認口徑）",
+     "leap_month_rule": {
+      "id": "split_15",
+      "source": "default",
+      "description": "閏月十五日及以前按本月，十六日起按下月",
+      "applied": false
+     },
+     "age_rule": "大限年齡為虛歲。"
+    },
+    "chart": {
+     "ming_gong": {
+      "branch": "寅",
+      "ganzhi": "戊寅"
+     },
+     "shen_gong": {
+      "branch": "戌",
+      "palace": "財帛"
+     },
+     "wuxing_ju": {
+      "name": "土五局",
+      "number": 5
+     },
+     "ming_zhu": "祿存",
+     "shen_zhu": "火星",
+     "decadal_direction": "順行",
+     "year_sihua": [
+      {
+       "type": "化祿",
+       "star": "太陽",
+       "branch": "巳",
+       "palace": "田宅"
+      },
+      {
+       "type": "化權",
+       "star": "武曲",
+       "branch": "辰",
+       "palace": "福德"
+      },
+      {
+       "type": "化科",
+       "star": "太陰",
+       "branch": "酉",
+       "palace": "疾厄"
+      },
+      {
+       "type": "化忌",
+       "star": "天同",
+       "branch": "卯",
+       "palace": "父母"
+      }
+     ],
+     "star_index": {
+      "紫微": "申",
+      "天機": "未",
+      "太陽": "巳",
+      "武曲": "辰",
+      "天同": "卯",
+      "廉貞": "子",
+      "天府": "申",
+      "太陰": "酉",
+      "貪狼": "戌",
+      "巨門": "亥",
+      "天相": "子",
+      "天梁": "丑",
+      "七殺": "寅",
+      "破軍": "午",
+      "文昌": "午",
+      "文曲": "申",
+      "左輔": "申",
+      "右弼": "午",
+      "天魁": "丑",
+      "天鉞": "未",
+      "祿存": "申",
+      "擎羊": "酉",
+      "陀羅": "未",
+      "火星": "巳",
+      "鈴星": "未",
+      "地空": "未",
+      "地劫": "卯",
+      "天馬": "申",
+      "天刑": "丑",
+      "天姚": "巳",
+      "紅鸞": "酉",
+      "天喜": "卯",
+      "天哭": "子",
+      "天虛": "子"
+     },
+     "palaces": [
+      {
+       "name": "命宮",
+       "branch": "寅",
+       "stem": "戊",
+       "ganzhi": "戊寅",
+       "is_shen_gong": false,
+       "major_stars": [
+        {
+         "name": "七殺",
+         "brightness": "廟",
+         "sihua": null
+        }
+       ],
+       "minor_stars": [],
+       "adjective_stars": [],
+       "decadal": {
+        "start_age": 5,
+        "end_age": 14
+       }
+      },
+      {
+       "name": "兄弟",
+       "branch": "丑",
+       "stem": "己",
+       "ganzhi": "己丑",
+       "is_shen_gong": false,
+       "major_stars": [
+        {
+         "name": "天梁",
+         "brightness": "旺",
+         "sihua": null
+        }
+       ],
+       "minor_stars": [
+        {
+         "name": "天魁",
+         "sihua": null
+        }
+       ],
+       "adjective_stars": [
+        "天刑"
+       ],
+       "decadal": {
+        "start_age": 115,
+        "end_age": 124
+       }
+      },
+      {
+       "name": "夫妻",
+       "branch": "子",
+       "stem": "戊",
+       "ganzhi": "戊子",
+       "is_shen_gong": false,
+       "major_stars": [
+        {
+         "name": "廉貞",
+         "brightness": "平",
+         "sihua": null
+        },
+        {
+         "name": "天相",
+         "brightness": "廟",
+         "sihua": null
+        }
+       ],
+       "minor_stars": [],
+       "adjective_stars": [
+        "天哭",
+        "天虛"
+       ],
+       "decadal": {
+        "start_age": 105,
+        "end_age": 114
+       }
+      },
+      {
+       "name": "子女",
+       "branch": "亥",
+       "stem": "丁",
+       "ganzhi": "丁亥",
+       "is_shen_gong": false,
+       "major_stars": [
+        {
+         "name": "巨門",
+         "brightness": "旺",
+         "sihua": null
+        }
+       ],
+       "minor_stars": [],
+       "adjective_stars": [],
+       "decadal": {
+        "start_age": 95,
+        "end_age": 104
+       }
+      },
+      {
+       "name": "財帛",
+       "branch": "戌",
+       "stem": "丙",
+       "ganzhi": "丙戌",
+       "is_shen_gong": true,
+       "major_stars": [
+        {
+         "name": "貪狼",
+         "brightness": "廟",
+         "sihua": null
+        }
+       ],
+       "minor_stars": [],
+       "adjective_stars": [],
+       "decadal": {
+        "start_age": 85,
+        "end_age": 94
+       }
+      },
+      {
+       "name": "疾厄",
+       "branch": "酉",
+       "stem": "乙",
+       "ganzhi": "乙酉",
+       "is_shen_gong": false,
+       "major_stars": [
+        {
+         "name": "太陰",
+         "brightness": "旺",
+         "sihua": "化科"
+        }
+       ],
+       "minor_stars": [
+        {
+         "name": "擎羊",
+         "sihua": null
+        }
+       ],
+       "adjective_stars": [
+        "紅鸞"
+       ],
+       "decadal": {
+        "start_age": 75,
+        "end_age": 84
+       }
+      },
+      {
+       "name": "遷移",
+       "branch": "申",
+       "stem": "甲",
+       "ganzhi": "甲申",
+       "is_shen_gong": false,
+       "major_stars": [
+        {
+         "name": "紫微",
+         "brightness": "旺",
+         "sihua": null
+        },
+        {
+         "name": "天府",
+         "brightness": "得地",
+         "sihua": null
+        }
+       ],
+       "minor_stars": [
+        {
+         "name": "文曲",
+         "sihua": null
+        },
+        {
+         "name": "左輔",
+         "sihua": null
+        },
+        {
+         "name": "祿存",
+         "sihua": null
+        },
+        {
+         "name": "天馬",
+         "sihua": null
+        }
+       ],
+       "adjective_stars": [],
+       "decadal": {
+        "start_age": 65,
+        "end_age": 74
+       }
+      },
+      {
+       "name": "交友",
+       "branch": "未",
+       "stem": "癸",
+       "ganzhi": "癸未",
+       "is_shen_gong": false,
+       "major_stars": [
+        {
+         "name": "天機",
+         "brightness": "落陷",
+         "sihua": null
+        }
+       ],
+       "minor_stars": [
+        {
+         "name": "天鉞",
+         "sihua": null
+        },
+        {
+         "name": "陀羅",
+         "sihua": null
+        },
+        {
+         "name": "鈴星",
+         "sihua": null
+        },
+        {
+         "name": "地空",
+         "sihua": null
+        }
+       ],
+       "adjective_stars": [],
+       "decadal": {
+        "start_age": 55,
+        "end_age": 64
+       }
+      },
+      {
+       "name": "官祿",
+       "branch": "午",
+       "stem": "壬",
+       "ganzhi": "壬午",
+       "is_shen_gong": false,
+       "major_stars": [
+        {
+         "name": "破軍",
+         "brightness": "廟",
+         "sihua": null
+        }
+       ],
+       "minor_stars": [
+        {
+         "name": "文昌",
+         "sihua": null
+        },
+        {
+         "name": "右弼",
+         "sihua": null
+        }
+       ],
+       "adjective_stars": [],
+       "decadal": {
+        "start_age": 45,
+        "end_age": 54
+       }
+      },
+      {
+       "name": "田宅",
+       "branch": "巳",
+       "stem": "辛",
+       "ganzhi": "辛巳",
+       "is_shen_gong": false,
+       "major_stars": [
+        {
+         "name": "太陽",
+         "brightness": "旺",
+         "sihua": "化祿"
+        }
+       ],
+       "minor_stars": [
+        {
+         "name": "火星",
+         "sihua": null
+        }
+       ],
+       "adjective_stars": [
+        "天姚"
+       ],
+       "decadal": {
+        "start_age": 35,
+        "end_age": 44
+       }
+      },
+      {
+       "name": "福德",
+       "branch": "辰",
+       "stem": "庚",
+       "ganzhi": "庚辰",
+       "is_shen_gong": false,
+       "major_stars": [
+        {
+         "name": "武曲",
+         "brightness": "廟",
+         "sihua": "化權"
+        }
+       ],
+       "minor_stars": [],
+       "adjective_stars": [],
+       "decadal": {
+        "start_age": 25,
+        "end_age": 34
+       }
+      },
+      {
+       "name": "父母",
+       "branch": "卯",
+       "stem": "己",
+       "ganzhi": "己卯",
+       "is_shen_gong": false,
+       "major_stars": [
+        {
+         "name": "天同",
+         "brightness": "平",
+         "sihua": "化忌"
+        }
+       ],
+       "minor_stars": [
+        {
+         "name": "地劫",
+         "sihua": null
+        }
+       ],
+       "adjective_stars": [
+        "天喜"
+       ],
+       "decadal": {
+        "start_age": 15,
+        "end_age": 24
+       }
+      }
+     ],
+     "self_check": {
+      "major_star_count": 14,
+      "ziwei_branch": "申",
+      "ziwei_partner": "天府",
+      "passed": true
+     }
+    },
+    "warnings": [],
+    "horoscope": {
+     "query_lunar_year": 2026,
+     "nominal_age": 37,
+     "yearly": {
+      "ganzhi": "丙午",
+      "ming_branch": "午",
+      "ming_on_natal_palace": "官祿",
+      "palaces": [
+       {
+        "name": "命宮",
+        "branch": "午",
+        "natal_palace": "官祿"
+       },
+       {
+        "name": "兄弟",
+        "branch": "巳",
+        "natal_palace": "田宅"
+       },
+       {
+        "name": "夫妻",
+        "branch": "辰",
+        "natal_palace": "福德"
+       },
+       {
+        "name": "子女",
+        "branch": "卯",
+        "natal_palace": "父母"
+       },
+       {
+        "name": "財帛",
+        "branch": "寅",
+        "natal_palace": "命宮"
+       },
+       {
+        "name": "疾厄",
+        "branch": "丑",
+        "natal_palace": "兄弟"
+       },
+       {
+        "name": "遷移",
+        "branch": "子",
+        "natal_palace": "夫妻"
+       },
+       {
+        "name": "交友",
+        "branch": "亥",
+        "natal_palace": "子女"
+       },
+       {
+        "name": "官祿",
+        "branch": "戌",
+        "natal_palace": "財帛"
+       },
+       {
+        "name": "田宅",
+        "branch": "酉",
+        "natal_palace": "疾厄"
+       },
+       {
+        "name": "福德",
+        "branch": "申",
+        "natal_palace": "遷移"
+       },
+       {
+        "name": "父母",
+        "branch": "未",
+        "natal_palace": "交友"
+       }
+      ],
+      "sihua": [
+       {
+        "type": "化祿",
+        "star": "天同",
+        "branch": "卯",
+        "palace": "父母"
+       },
+       {
+        "type": "化權",
+        "star": "天機",
+        "branch": "未",
+        "palace": "交友"
+       },
+       {
+        "type": "化科",
+        "star": "文昌",
+        "branch": "午",
+        "palace": "官祿"
+       },
+       {
+        "type": "化忌",
+        "star": "廉貞",
+        "branch": "子",
+        "palace": "夫妻"
+       }
+      ]
+     },
+     "decadal": {
+      "branch": "巳",
+      "ganzhi": "辛巳",
+      "natal_palace": "田宅",
+      "start_age": 35,
+      "end_age": 44,
+      "sihua": [
+       {
+        "type": "化祿",
+        "star": "巨門",
+        "branch": "亥",
+        "palace": "子女"
+       },
+       {
+        "type": "化權",
+        "star": "太陽",
+        "branch": "巳",
+        "palace": "田宅"
+       },
+       {
+        "type": "化科",
+        "star": "文曲",
+        "branch": "申",
+        "palace": "遷移"
+       },
+       {
+        "type": "化忌",
+        "star": "文昌",
+        "branch": "午",
+        "palace": "官祿"
+       }
+      ]
+     }
+    }
+   },
+   "zodiac": "馬"
+  },
+  "b": {
+   "name": "小美",
+   "bazi": {
+    "solar": "1992-03-10 14:00",
+    "lunar": "壬申年二月初七",
+    "shichen": "未 / 14:00",
+    "hour_unknown": false,
+    "gender": "女",
+    "place": null,
+    "jieqi": "驚蟄",
+    "day_master": "乙",
+    "pillars": [
+     {
+      "key": "year",
+      "label": "年柱",
+      "gan": "壬",
+      "zhi": "申",
+      "shishen": "正印",
+      "canggan": [
+       "庚金",
+       "壬水",
+       "戊土"
+      ]
+     },
+     {
+      "key": "month",
+      "label": "月柱",
+      "gan": "癸",
+      "zhi": "卯",
+      "shishen": "偏印",
+      "canggan": [
+       "乙木"
+      ]
+     },
+     {
+      "key": "day",
+      "label": "日柱",
+      "gan": "乙",
+      "zhi": "酉",
+      "shishen": "—",
+      "canggan": [
+       "辛金"
+      ]
+     },
+     {
+      "key": "hour",
+      "label": "時柱",
+      "gan": "癸",
+      "zhi": "未",
+      "shishen": "偏印",
+      "canggan": [
+       "己土",
+       "丁火",
+       "乙木"
+      ]
+     }
+    ],
+    "dayun_forward": false,
+    "qiyun": "1歲8個月",
+    "dayun": [
+     {
+      "step": "起運前",
+      "ages": "0歲-1歲8個月",
+      "ganzhi": "癸卯（小運）"
+     },
+     {
+      "step": "1",
+      "ages": "1-10歲",
+      "ganzhi": "壬寅"
+     },
+     {
+      "step": "2",
+      "ages": "11-20歲",
+      "ganzhi": "辛丑"
+     },
+     {
+      "step": "3",
+      "ages": "21-30歲",
+      "ganzhi": "庚子"
+     },
+     {
+      "step": "4",
+      "ages": "31-40歲",
+      "ganzhi": "己亥"
+     },
+     {
+      "step": "5",
+      "ages": "41-50歲",
+      "ganzhi": "戊戌"
+     },
+     {
+      "step": "6",
+      "ages": "51-60歲",
+      "ganzhi": "丁酉"
+     },
+     {
+      "step": "7",
+      "ages": "61-70歲",
+      "ganzhi": "丙申"
+     },
+     {
+      "step": "8",
+      "ages": "71-80歲",
+      "ganzhi": "乙未"
+     }
+    ],
+    "current_year": {
+     "year": 2026,
+     "ganzhi": "丙午"
+    },
+    "shensha": [
+     {
+      "name": "天乙貴人",
+      "where": "年支、月支"
+     },
+     {
+      "name": "天德",
+      "where": "年支"
+     },
+     {
+      "name": "詞館",
+      "where": "月支"
+     },
+     {
+      "name": "將星",
+      "where": "日支"
+     },
+     {
+      "name": "祿神",
+      "where": "月支"
+     },
+     {
+      "name": "災煞",
+      "where": "月支"
+     },
+     {
+      "name": "亡神",
+      "where": "年支"
+     },
+     {
+      "name": "桃花/咸池",
+      "where": "日支"
+     },
+     {
+      "name": "寡宿",
+      "where": "時支"
+     },
+     {
+      "name": "空亡/旬空",
+      "where": "時支"
+     },
+     {
+      "name": "血刃",
+      "where": "時支"
+     }
+    ],
+    "warnings": []
+   },
+   "ziwei": {
+    "normalized_input": {
+     "calendar_type": "solar",
+     "original_birth_time": "1992-03-10 14:00",
+     "civil_solar_datetime": "1992-03-10 14:00",
+     "gender": "女",
+     "leap_month_rule": "split_15",
+     "leap_month_rule_source": "default",
+     "late_zi_rule": "next_day"
+    },
+    "calendar": {
+     "chart_solar_date": "1992-03-10",
+     "day_rollover_applied": false,
+     "lunar_year": 1992,
+     "lunar_month": 2,
+     "lunar_day": 7,
+     "is_leap_month": false,
+     "chart_month": 2,
+     "lunar_text": "壬申年二月初七",
+     "year_ganzhi": "壬申",
+     "year_yinyang": "陽",
+     "hour_branch": "未時"
+    },
+    "ruleset": {
+     "id": "ziwei-sanhe-v1",
+     "source": "references/calculation.md、references/sihua.md、references/stars.md",
+     "year_rule": "以農曆正月初一換年，年干支取農曆年。",
+     "late_zi_rule": "23:00 起視為次日子時，農曆日期按次日計算（calculation.md 默認口徑）",
+     "leap_month_rule": {
+      "id": "split_15",
+      "source": "default",
+      "description": "閏月十五日及以前按本月，十六日起按下月",
+      "applied": false
+     },
+     "age_rule": "大限年齡為虛歲。"
+    },
+    "chart": {
+     "ming_gong": {
+      "branch": "申",
+      "ganzhi": "戊申"
+     },
+     "shen_gong": {
+      "branch": "戌",
+      "palace": "福德"
+     },
+     "wuxing_ju": {
+      "name": "土五局",
+      "number": 5
+     },
+     "ming_zhu": "廉貞",
+     "shen_zhu": "天梁",
+     "decadal_direction": "逆行",
+     "year_sihua": [
+      {
+       "type": "化祿",
+       "star": "天梁",
+       "branch": "酉",
+       "palace": "父母"
+      },
+      {
+       "type": "化權",
+       "star": "紫微",
+       "branch": "子",
+       "palace": "官祿"
+      },
+      {
+       "type": "化科",
+       "star": "左輔",
+       "branch": "巳",
+       "palace": "子女"
+      },
+      {
+       "type": "化忌",
+       "star": "武曲",
+       "branch": "申",
+       "palace": "命宮"
+      }
+     ],
+     "star_index": {
+      "紫微": "子",
+      "天機": "亥",
+      "太陽": "酉",
+      "武曲": "申",
+      "天同": "未",
+      "廉貞": "辰",
+      "天府": "辰",
+      "太陰": "巳",
+      "貪狼": "午",
+      "巨門": "未",
+      "天相": "申",
+      "天梁": "酉",
+      "七殺": "戌",
+      "破軍": "寅",
+      "文昌": "卯",
+      "文曲": "亥",
+      "左輔": "巳",
+      "右弼": "酉",
+      "天魁": "卯",
+      "天鉞": "巳",
+      "祿存": "亥",
+      "擎羊": "子",
+      "陀羅": "戌",
+      "火星": "酉",
+      "鈴星": "巳",
+      "地空": "辰",
+      "地劫": "午",
+      "天馬": "寅",
+      "天刑": "戌",
+      "天姚": "寅",
+      "紅鸞": "未",
+      "天喜": "丑",
+      "天哭": "戌",
+      "天虛": "寅"
+     },
+     "palaces": [
+      {
+       "name": "命宮",
+       "branch": "申",
+       "stem": "戊",
+       "ganzhi": "戊申",
+       "is_shen_gong": false,
+       "major_stars": [
+        {
+         "name": "武曲",
+         "brightness": "得地",
+         "sihua": "化忌"
+        },
+        {
+         "name": "天相",
+         "brightness": "廟",
+         "sihua": null
+        }
+       ],
+       "minor_stars": [],
+       "adjective_stars": [],
+       "decadal": {
+        "start_age": 5,
+        "end_age": 14
+       }
+      },
+      {
+       "name": "兄弟",
+       "branch": "未",
+       "stem": "丁",
+       "ganzhi": "丁未",
+       "is_shen_gong": false,
+       "major_stars": [
+        {
+         "name": "天同",
+         "brightness": "不得地",
+         "sihua": null
+        },
+        {
+         "name": "巨門",
+         "brightness": "不得地",
+         "sihua": null
+        }
+       ],
+       "minor_stars": [],
+       "adjective_stars": [
+        "紅鸞"
+       ],
+       "decadal": {
+        "start_age": 15,
+        "end_age": 24
+       }
+      },
+      {
+       "name": "夫妻",
+       "branch": "午",
+       "stem": "丙",
+       "ganzhi": "丙午",
+       "is_shen_gong": false,
+       "major_stars": [
+        {
+         "name": "貪狼",
+         "brightness": "旺",
+         "sihua": null
+        }
+       ],
+       "minor_stars": [
+        {
+         "name": "地劫",
+         "sihua": null
+        }
+       ],
+       "adjective_stars": [],
+       "decadal": {
+        "start_age": 25,
+        "end_age": 34
+       }
+      },
+      {
+       "name": "子女",
+       "branch": "巳",
+       "stem": "乙",
+       "ganzhi": "乙巳",
+       "is_shen_gong": false,
+       "major_stars": [
+        {
+         "name": "太陰",
+         "brightness": "落陷",
+         "sihua": null
+        }
+       ],
+       "minor_stars": [
+        {
+         "name": "左輔",
+         "sihua": "化科"
+        },
+        {
+         "name": "天鉞",
+         "sihua": null
+        },
+        {
+         "name": "鈴星",
+         "sihua": null
+        }
+       ],
+       "adjective_stars": [],
+       "decadal": {
+        "start_age": 35,
+        "end_age": 44
+       }
+      },
+      {
+       "name": "財帛",
+       "branch": "辰",
+       "stem": "甲",
+       "ganzhi": "甲辰",
+       "is_shen_gong": false,
+       "major_stars": [
+        {
+         "name": "廉貞",
+         "brightness": "利",
+         "sihua": null
+        },
+        {
+         "name": "天府",
+         "brightness": "廟",
+         "sihua": null
+        }
+       ],
+       "minor_stars": [
+        {
+         "name": "地空",
+         "sihua": null
+        }
+       ],
+       "adjective_stars": [],
+       "decadal": {
+        "start_age": 45,
+        "end_age": 54
+       }
+      },
+      {
+       "name": "疾厄",
+       "branch": "卯",
+       "stem": "癸",
+       "ganzhi": "癸卯",
+       "is_shen_gong": false,
+       "major_stars": [],
+       "minor_stars": [
+        {
+         "name": "文昌",
+         "sihua": null
+        },
+        {
+         "name": "天魁",
+         "sihua": null
+        }
+       ],
+       "adjective_stars": [],
+       "decadal": {
+        "start_age": 55,
+        "end_age": 64
+       }
+      },
+      {
+       "name": "遷移",
+       "branch": "寅",
+       "stem": "壬",
+       "ganzhi": "壬寅",
+       "is_shen_gong": false,
+       "major_stars": [
+        {
+         "name": "破軍",
+         "brightness": "得地",
+         "sihua": null
+        }
+       ],
+       "minor_stars": [
+        {
+         "name": "天馬",
+         "sihua": null
+        }
+       ],
+       "adjective_stars": [
+        "天姚",
+        "天虛"
+       ],
+       "decadal": {
+        "start_age": 65,
+        "end_age": 74
+       }
+      },
+      {
+       "name": "交友",
+       "branch": "丑",
+       "stem": "癸",
+       "ganzhi": "癸丑",
+       "is_shen_gong": false,
+       "major_stars": [],
+       "minor_stars": [],
+       "adjective_stars": [
+        "天喜"
+       ],
+       "decadal": {
+        "start_age": 75,
+        "end_age": 84
+       }
+      },
+      {
+       "name": "官祿",
+       "branch": "子",
+       "stem": "壬",
+       "ganzhi": "壬子",
+       "is_shen_gong": false,
+       "major_stars": [
+        {
+         "name": "紫微",
+         "brightness": "平",
+         "sihua": "化權"
+        }
+       ],
+       "minor_stars": [
+        {
+         "name": "擎羊",
+         "sihua": null
+        }
+       ],
+       "adjective_stars": [],
+       "decadal": {
+        "start_age": 85,
+        "end_age": 94
+       }
+      },
+      {
+       "name": "田宅",
+       "branch": "亥",
+       "stem": "辛",
+       "ganzhi": "辛亥",
+       "is_shen_gong": false,
+       "major_stars": [
+        {
+         "name": "天機",
+         "brightness": "平",
+         "sihua": null
+        }
+       ],
+       "minor_stars": [
+        {
+         "name": "文曲",
+         "sihua": null
+        },
+        {
+         "name": "祿存",
+         "sihua": null
+        }
+       ],
+       "adjective_stars": [],
+       "decadal": {
+        "start_age": 95,
+        "end_age": 104
+       }
+      },
+      {
+       "name": "福德",
+       "branch": "戌",
+       "stem": "庚",
+       "ganzhi": "庚戌",
+       "is_shen_gong": true,
+       "major_stars": [
+        {
+         "name": "七殺",
+         "brightness": "廟",
+         "sihua": null
+        }
+       ],
+       "minor_stars": [
+        {
+         "name": "陀羅",
+         "sihua": null
+        }
+       ],
+       "adjective_stars": [
+        "天刑",
+        "天哭"
+       ],
+       "decadal": {
+        "start_age": 105,
+        "end_age": 114
+       }
+      },
+      {
+       "name": "父母",
+       "branch": "酉",
+       "stem": "己",
+       "ganzhi": "己酉",
+       "is_shen_gong": false,
+       "major_stars": [
+        {
+         "name": "太陽",
+         "brightness": "平",
+         "sihua": null
+        },
+        {
+         "name": "天梁",
+         "brightness": "得地",
+         "sihua": "化祿"
+        }
+       ],
+       "minor_stars": [
+        {
+         "name": "右弼",
+         "sihua": null
+        },
+        {
+         "name": "火星",
+         "sihua": null
+        }
+       ],
+       "adjective_stars": [],
+       "decadal": {
+        "start_age": 115,
+        "end_age": 124
+       }
+      }
+     ],
+     "self_check": {
+      "major_star_count": 14,
+      "ziwei_branch": "子",
+      "ziwei_partner": null,
+      "passed": true
+     }
+    },
+    "warnings": [],
+    "horoscope": {
+     "query_lunar_year": 2026,
+     "nominal_age": 35,
+     "yearly": {
+      "ganzhi": "丙午",
+      "ming_branch": "午",
+      "ming_on_natal_palace": "夫妻",
+      "palaces": [
+       {
+        "name": "命宮",
+        "branch": "午",
+        "natal_palace": "夫妻"
+       },
+       {
+        "name": "兄弟",
+        "branch": "巳",
+        "natal_palace": "子女"
+       },
+       {
+        "name": "夫妻",
+        "branch": "辰",
+        "natal_palace": "財帛"
+       },
+       {
+        "name": "子女",
+        "branch": "卯",
+        "natal_palace": "疾厄"
+       },
+       {
+        "name": "財帛",
+        "branch": "寅",
+        "natal_palace": "遷移"
+       },
+       {
+        "name": "疾厄",
+        "branch": "丑",
+        "natal_palace": "交友"
+       },
+       {
+        "name": "遷移",
+        "branch": "子",
+        "natal_palace": "官祿"
+       },
+       {
+        "name": "交友",
+        "branch": "亥",
+        "natal_palace": "田宅"
+       },
+       {
+        "name": "官祿",
+        "branch": "戌",
+        "natal_palace": "福德"
+       },
+       {
+        "name": "田宅",
+        "branch": "酉",
+        "natal_palace": "父母"
+       },
+       {
+        "name": "福德",
+        "branch": "申",
+        "natal_palace": "命宮"
+       },
+       {
+        "name": "父母",
+        "branch": "未",
+        "natal_palace": "兄弟"
+       }
+      ],
+      "sihua": [
+       {
+        "type": "化祿",
+        "star": "天同",
+        "branch": "未",
+        "palace": "兄弟"
+       },
+       {
+        "type": "化權",
+        "star": "天機",
+        "branch": "亥",
+        "palace": "田宅"
+       },
+       {
+        "type": "化科",
+        "star": "文昌",
+        "branch": "卯",
+        "palace": "疾厄"
+       },
+       {
+        "type": "化忌",
+        "star": "廉貞",
+        "branch": "辰",
+        "palace": "財帛"
+       }
+      ]
+     },
+     "decadal": {
+      "branch": "巳",
+      "ganzhi": "乙巳",
+      "natal_palace": "子女",
+      "start_age": 35,
+      "end_age": 44,
+      "sihua": [
+       {
+        "type": "化祿",
+        "star": "天機",
+        "branch": "亥",
+        "palace": "田宅"
+       },
+       {
+        "type": "化權",
+        "star": "天梁",
+        "branch": "酉",
+        "palace": "父母"
+       },
+       {
+        "type": "化科",
+        "star": "紫微",
+        "branch": "子",
+        "palace": "官祿"
+       },
+       {
+        "type": "化忌",
+        "star": "太陰",
+        "branch": "巳",
+        "palace": "子女"
+       }
+      ]
+     }
+    }
+   },
+   "zodiac": "猴"
+  },
+  "relations": [
+   {
+    "position": "日柱",
+    "kind": "天干沖",
+    "detail": "乙辛沖",
+    "tone": "沖",
+    "weight": -2
+   }
+  ],
+  "raw_score": -2,
+  "same_gender": false
+ },
+ "profile": {
+  "name": "小明"
+ },
+ "answers": [
+  {
+   "id": "status",
+   "question": "兩人現在的關係",
+   "answer": "交往中"
+  }
+ ],
+ "reading": {
+  "lines": [
+   {
+    "say": "哎唷，小明跟小美這段是「相剋相吸」的緣分！你們彼此就是對方命中那顆異性星，吸引力強、黏得緊，可是話一衝就容易起火花。",
+    "highlight": [
+     "person:a",
+     "person:b"
+    ],
+    "expression": "laugh"
+   },
+   {
+    "say": "日主就是生日那天的天干，代表本人。小明是辛金、小美是乙木，乙木是男命的妻星，辛金是女命的夫星，只是以乙辛沖相連，感情濃、碰撞也大。",
+    "highlight": [
+     "a.pillar:day",
+     "b.pillar:day"
+    ],
+    "expression": "squint_smile"
+   },
+   {
+    "say": "再來小明火多缺木、小美木旺缺火，剛好補上對方；小明正走乙酉大運，2026年小美流年又進夫妻宮，你們現在交往中，完全對得上啦！",
+    "highlight": [
+     "a.dayun:乙酉",
+     "b.palace:夫妻"
+    ],
+    "expression": "kind"
+   },
+   {
+    "say": "小明是夏天被火淬煉的辛金珠寶，外表亮、骨子硬；盤上兩個傷官，傷官就是才華口才，也代表講話直、不愛被管，命宮七殺更是自己拿主意的行動派。",
+    "highlight": [
+     "person:a",
+     "a.pillar:day",
+     "a.pillar:month",
+     "a.pillar:hour",
+     "a.palace:命宮"
+    ],
+    "expression": "squint_smile"
+   },
+   {
+    "say": "小美是春天最旺的乙木，像藤蔓看起來軟、其實很有韌性；三個印星讓她心思細、想得多，很需要被接住，命宮武曲天相務實有分寸，日支還帶桃花，人緣好又有魅力喔。",
+    "highlight": [
+     "person:b",
+     "b.pillar:day",
+     "b.pillar:month",
+     "b.palace:命宮",
+     "b.shensha:桃花/咸池"
+    ],
+    "expression": "kind"
+   },
+   {
+    "say": "哎唷，你們是他衝她穩、他先說她先想！小明的火讓小美放得開、敢說，小美的木讓小明的日子落地，有家的感覺。",
+    "highlight": [
+     "person:a",
+     "person:b"
+    ],
+    "expression": "laugh"
+   },
+   {
+    "say": "兩人水都重，腦袋停不下來，很聊得來；時支又都帶寡宿，都需要自己的空間，對方安靜下來，不代表不愛了，孩子要記得。",
+    "highlight": [
+     "a.shensha:寡宿",
+     "b.shensha:寡宿",
+     "a.pillar:hour",
+     "b.pillar:hour"
+    ],
+    "expression": "kind"
+   },
+   {
+    "say": "日支就是配偶宮，代表伴侶的樣子。小美日支酉金裡藏的正是辛金，就是小明本人，她心裡留給伴侶的位置，早就對準你了啦！",
+    "highlight": [
+     "b.pillar:day",
+     "person:a"
+    ],
+    "expression": "laugh"
+   },
+   {
+    "say": "反過來看，小明夫妻宮有天相，想要懂協調、有分寸的伴侶；小美命宮剛好也坐天相，你要的樣子她本身就有。",
+    "highlight": [
+     "a.palace:夫妻",
+     "b.palace:命宮"
+    ],
+    "expression": "squint_smile"
+   },
+   {
+    "say": "小美夫妻宮的三方四正，就是夫妻宮加對宮和兩個三合宮，坐滿殺破狼，愛有衝勁、有趣多才的人；小明命宮七殺、官祿破軍、財帛貪狼，根本照著她的口味長的嘛！",
+    "highlight": [
+     "b.palace:夫妻",
+     "a.palace:命宮",
+     "a.palace:官祿",
+     "a.palace:財帛"
+    ],
+    "expression": "laugh"
+   },
+   {
+    "say": "小明感情格局有左輔右弼照進來，日支又帶天德、金輿，伴侶會帶福氣、幫上實際的忙；乙酉大運本是你的桃花運，偏偏在這時遇見日柱乙酉的她，緣分啦！",
+    "highlight": [
+     "a.palace:遷移",
+     "a.shensha:天德",
+     "a.shensha:金輿",
+     "a.dayun:乙酉",
+     "b.pillar:day"
+    ],
+    "expression": "kind"
+   },
+   {
+    "say": "不過阿嬤跟你講，最大的摩擦就在日柱乙辛沖，天干沖就是兩個天干對立相剋，金像剪刀、木像枝葉，小明就事論事，小美卻聽成你在否定我。",
+    "highlight": [
+     "relation:0",
+     "a.pillar:day",
+     "b.pillar:day"
+    ],
+    "expression": "sigh"
+   },
+   {
+    "say": "吵完小明很快沒事，小美還在心裡繞，所以要先顧情緒再講道理；小明先說我懂你為什麼不舒服，小美不爽就當下講，不要存起來喔。",
+    "highlight": [
+     "person:a",
+     "person:b",
+     "b.palace:福德"
+    ],
+    "expression": "kind"
+   },
+   {
+    "say": "小明夫妻宮有廉貞，占有欲偏強，還會悶著不說；小美有咸池、人緣好，就主動讓他參與朋友圈，他有疙瘩也要直接講，不要用冷淡查勤代替溝通。",
+    "highlight": [
+     "a.palace:夫妻",
+     "b.shensha:桃花/咸池"
+    ],
+    "expression": "squint_smile"
+   },
+   {
+    "say": "小美夫妻宮有地劫，熱戀褪去會有點空，別拿想像去比眼前人；兩人又都是七殺性格，吵起來很激烈，先分好誰管什麼，冷戰也不要帶著氣過夜啦。",
+    "highlight": [
+     "b.palace:夫妻",
+     "a.palace:命宮"
+    ],
+    "expression": "laugh"
+   },
+   {
+    "say": "小明啊，講話先給溫度，把「你這樣不對」換成「我們試試這樣」；小美不舒服就用「我覺得」開頭當天說，乙辛沖的火力馬上少一大半。",
+    "highlight": [
+     "person:a",
+     "person:b",
+     "relation:0"
+    ],
+    "expression": "squint_smile"
+   },
+   {
+    "say": "錢的事要早點攤開！小明福德宮武曲化權、小美命宮武曲化忌，兩個都很在意錢，先訂好共同存錢目標和帳戶規則，就少一個吵架引信啦。",
+    "highlight": [
+     "a.palace:福德",
+     "b.palace:命宮"
+    ],
+    "expression": "kind"
+   },
+   {
+    "say": "約會小明帶她去運動、旅行、看展，小美來排生活節奏；每週各留點自己的時間，氣頭上不做大決定，冷靜了再談，感情才會越走越穩喔。",
+    "highlight": [
+     "person:a",
+     "person:b",
+     "a.shensha:寡宿",
+     "b.shensha:寡宿"
+    ],
+    "expression": "laugh"
+   },
+   {
+    "say": "2026丙午年是你們認真談未來的一年，也是壓力測試年！小美流年命宮走進夫妻宮，今年滿腦子都在想這段感情；可是流年廉貞化忌落在她財帛宮，錢、住哪裡、婚禮細節最容易吵。",
+    "highlight": [
+     "person:b",
+     "b.palace:夫妻",
+     "b.palace:財帛"
+    ],
+    "expression": "squint_smile"
+   },
+   {
+    "say": "小明啊，丙火和你的辛金相合，叫丙辛合，就是被責任牽著走，你今年會冒出想定下來的念頭；但化忌也落在你夫妻宮，又是本命年，心情起伏大，她的情緒你要多接著。",
+    "highlight": [
+     "person:a",
+     "a.pillar:day",
+     "a.palace:夫妻",
+     "a.pillar:year",
+     "a.pillar:month"
+    ],
+    "expression": "laugh"
+   },
+   {
+    "say": "今年很適合談規劃、見家長、一起存錢，但真要拍板時多給彼此一點緩衝，吵架或壓力大時不要衝動做決定喔。",
+    "highlight": [
+     "person:a",
+     "person:b"
+    ],
+    "expression": "kind"
+   },
+   {
+    "say": "這十年小明大限走田宅宮，太陽化祿又化權，三十七歲換丙戌大運再逢丙辛合；小美大限進子女宮，太陰化忌會為孩子操心，小明要主動分擔，婚期最可能就落在這段啦！",
+    "highlight": [
+     "a.palace:田宅",
+     "a.dayun:丙戌",
+     "b.palace:子女",
+     "b.dayun:己亥"
+    ],
+    "expression": "surprised"
+   },
+   {
+    "say": "孩子，你們真正要練的只有日柱乙辛沖這一題，小明先接住情緒、小美把感受說出口，這份沖就會從吵架的來源，變成讓彼此成長的力量。",
+    "highlight": [
+     "a.pillar:day",
+     "b.pillar:day",
+     "relation:0"
+    ],
+    "expression": "kind"
+   },
+   {
+    "say": "二〇二六年好好談未來，接下來十年一起成家；緣分給方向，經營在你們手上，命理是參考，選擇在自己手上。哎唷～紅線早就綁好了啦！",
+    "highlight": [
+     "person:a",
+     "person:b"
+    ],
+    "expression": "laugh"
+   }
+  ],
+  "report_markdown": "# 小明 × 小美 姻緣合盤\n\n## 總論\n\n**這是「相剋相吸」型的緣分：彼此就是對方命中的那顆異性星，吸引力強、黏得緊，但講話一衝就容易起火花。**\n\n主要依據有三點：\n\n1. **兩人的日主互為異性星**：日主是生日那天的天干，代表本人。小明是辛金，小美是乙木，辛金剋乙木。對小明來說，乙木是「偏財」，也就是男命的妻星；對小美來說，辛金是「七殺」，也就是女命的夫星。你們正是對方命裡等著的那個人。不過這層連結是以「乙辛沖」的方式呈現，所以感情濃，碰撞的力道也大。\n2. **五行互補明顯**：小明的盤火多、缺木，小美的盤木旺、缺火，兩人剛好補上對方缺的那一塊。\n3. **時機對上了**：小明現在走的「乙酉」大運，和小美的日柱一模一樣。2026 年小美的流年命宮又走進本命夫妻宮，兩人的盤都把感情與成家推上檯面。\n\n你們說目前是**交往中**，和盤面相符：這段關係正處在被「點亮」的階段，接下來要練的是怎麼把吸引力變成長久的相處。\n\n## 兩人的盤\n\n| 項目 | 小明（男） | 小美（女） |\n|---|---|---|\n| 出生 | 1990-06-15 08:00（辰時） | 1992-03-10 14:00（未時） |\n| 農曆 | 庚午年五月廿三 | 壬申年二月初七 |\n| 四柱（年・月・日・時） | 庚午・壬午・辛亥・壬辰 | 壬申・癸卯・乙酉・癸未 |\n| 日主 | 辛金（陰金） | 乙木（陰木） |\n| 生肖 | 馬 | 猴 |\n| 紫微命宮 | 寅宮：七殺（廟） | 申宮：武曲（化忌）、天相 |\n| 夫妻宮主星 | 子宮：**廉貞、天相**（另有天哭、天虛） | 午宮：**貪狼**（另有地劫） |\n| 目前大運 | 乙酉（27–36 歲） | 己亥（31–40 歲） |\n\n名詞說明：\n- **四柱**：出生的年、月、日、時，各用一組天干地支表示，是八字的骨架。\n- **大運**：每十年換一次的運勢主題。\n- **夫妻宮**：紫微斗數裡看婚姻與伴侶的宮位。\n- **化忌**：紫微四化之一，代表那個領域容易卡關、需要多費心經營。\n\n生肖馬和猴之間沒有合也沒有沖，屬於普通配對。所以這段緣分的重點不在生肖，而在八字日柱與紫微的對應，這也是下面要細看的地方。\n\n## 兩人個性與互補\n\n**小明：直接、有主見的行動派**\n- 辛金生在午月，像夏天被火淬煉的珠寶，外表有光澤，骨子裡很硬。\n- 月干和時干各有一個壬水「傷官」。傷官是日主所生、陰陽不同的十神，代表才華、口才與表達欲，同時也代表說話直、不太服人管。小明反應快、點子多，講話常常一針見血。\n- 紫微命宮坐七殺（廟），個性獨立、有衝勁，習慣自己拿主意。福德宮武曲化權，代表內心務實，喜歡把事情掌握在自己手裡。\n\n**小美：外柔內有主見，心思細的人**\n- 乙木生在卯月，正是春天木最旺的時候，像花草藤蔓，看起來柔軟，其實很有韌性。\n- 天干有壬、癸、癸三個「印星」（生我的十神，代表被照顧、安全感與思考）。她心思細、想得多，很需要被理解、被接住。\n- 紫微命宮武曲加天相，做事務實、有分寸、有責任感。武曲化忌讓她對自己要求高，在錢和現實安排上容易給自己壓力。\n- 身宮落在福德宮，坐七殺加陀羅，內心其實很有主見，只是事情容易在心裡反覆繞。\n- 日支帶「桃花／咸池」，本身人緣好、有魅力。\n\n**兩人怎麼互補**\n- **五行互補**：小明的四柱金、水、火都有，木沒有透出來，只藏在亥、辰裡。小美木有乙、卯，火卻只藏在未裡。\n  - 小明帶來的火，對乙木來說是「食傷」，代表表達與玩樂。跟小明在一起，小美會比較放得開、敢說，生活也比較有趣。\n  - 小美帶來的木，對辛金來說是「財」，男命以財為妻星，也代表踏實的生活經營。小美讓小明的日子落地，有家的感覺。\n- **節奏互補**：他衝、她穩；他先說，她先想。一個負責往前推，一個負責把方向想清楚。\n- **共同點**：兩人的盤水都很重，都是腦袋停不下來的人，聊天聊得起來。兩人時支都帶「寡宿」，都需要一點自己的時間和空間。對方安靜下來，不代表不愛了。\n\n## 合的地方\n\n1. **互為命中的異性星**：前面提到，乙木是小明的妻星，辛金是小美的夫星。這種緣分一見面就有感覺，彼此會被對方身上那股「就是這個人」的氣質吸住。\n\n2. **她的配偶宮裡藏著的就是他**：日支是配偶宮，代表伴侶的樣子。小美日支酉金，裡面藏的正是辛金，也就是小明的日主。小明本人和小美心裡留給伴侶的那個位置是對得上的。\n\n3. **他盤上的理想伴侶，就是她的本命樣貌**：小明的夫妻宮主星有天相，代表伴侶注重形象、懂協調、做事有分寸。小美的命宮也坐天相，這些特質她本身就有。\n\n4. **她要的伴侶類型，正是他的命格**：小美夫妻宮的三方四正坐滿七殺、破軍、貪狼這組「殺破狼」，代表她會被有衝勁、有個性、生活有變化的人吸引。三方四正是指夫妻宮加上對宮與兩個三合宮位，一起看感情全貌。而小明本人的命宮七殺、官祿破軍、財帛貪狼，正好就是殺破狼格局。小美夫妻宮主星貪狼，也代表她喜歡多才、有趣的伴侶，這和小明傷官透出的才華與表達力相符。\n\n5. **小明的感情格局有貴人扶持**：小明夫妻宮的三方四正裡，遷移宮有紫微、天府、左輔、文曲、祿存，官祿宮有破軍、文昌、右弼，左輔右弼同時照進感情格局。他的日支（配偶宮）又帶天德、金輿，代表伴侶會帶福氣進他的生活，在實際的事情上也幫得上忙。\n\n6. **在對的運裡遇見對的人**：小明 27–36 歲走乙酉大運。乙是他的妻星，這十年本來就是他感情被點亮的運，而這步運的干支剛好和小美的日柱「乙酉」相同。在這段期間遇到她、和她交往，時機是對上的。\n\n## 沖的地方\n\n1. **日柱乙辛沖：最核心的摩擦點**\n   - 天干沖是指兩個天干彼此對立相剋。乙辛沖是陰金剋陰木，金像剪刀，木像枝葉。\n   - 實際的樣子是：小明傷官重，講話直、愛講道理；小美乙木柔、印星多，話聽進去會放大。最容易擦槍走火的情境是，小明覺得「我只是就事論事」，小美聽到的卻是「你在否定我」。\n   - 吵完之後，小明很快就沒事了，小美卻還在心裡繞（福德宮陀羅）。辛金對小美來說是七殺，他一強硬，她感受到的壓力會比他以為的大很多。\n   - **因應**：先處理情緒，再談道理。小明先說「我懂你為什麼不舒服」，再講解決方法；小美不舒服就當下說，不要存起來。\n\n2. **吃醋與安全感**\n   - 小明夫妻宮有廉貞，代表他在感情裡很在意、占有欲偏強。小美日支帶咸池、夫妻宮貪狼，人緣好、社交活躍。\n   - 這個組合容易出現的是：她只是正常和朋友互動，他心裡已經悶悶的。小明夫妻宮還有天哭、天虛，代表他不開心時傾向悶著不說，讓情緒自己發酵。\n   - **因應**：小美主動讓小明參與自己的朋友圈，行程透明；小明有疙瘩就直接講出來，不要用冷淡或查勤代替溝通。\n\n3. **理想與現實的落差**\n   - 小美夫妻宮有地劫，代表心中對感情的想像和日常相處之間容易有落差，熱戀感褪去時會有一點空掉的感覺。\n   - **因應**：不要拿想像中的完美伴侶來比較眼前這個人。平淡期就主動創造一點新鮮感，這也正好是殺破狼格局最需要的養分。\n\n4. **兩個都要做主**\n   - 小明命宮七殺，小美福德宮七殺、配偶宮也是七殺，兩人骨子裡都有主見。小美夫妻宮三方四正裡還有擎羊、陀羅，代表吵起來會很激烈，冷戰也容易拖。\n   - **因應**：事先分好「誰管什麼」，不要兩個人搶同一個方向盤。冷戰要訂停損點，例如不帶著氣過夜。\n\n## 相處建議\n\n- **講話先給溫度**：小明把「你這樣不對」換成「我們試試這樣」，同樣的內容換個口吻，乙辛沖的火力會少一大半。\n- **不舒服當天說**：小美練習用「我覺得……」開頭說出感受，不要等累積到受不了才爆發。\n- **錢的事攤開談**：小明福德宮武曲化權，小美命宮武曲化忌，兩人對錢都很有自己的想法，也都很在意。建議早點建立共同的存錢目標或帳戶規則，把錢的事談清楚，就少了一個吵架的引信。\n- **約會分工**：小明負責帶小美去做有活力的事，例如運動、旅行、看展，把火帶給她；小美負責規劃生活的節奏，把木帶給他。這就是五行互補用在日常裡。\n- **保留各自的空間**：兩人都帶寡宿，每週留一點各自的時間，不用事事綁在一起，關係反而更穩。\n- **大事不在情緒上頭時決定**：擎羊、陀羅加上乙辛沖，代表兩人氣頭上講的話都很衝，重要決定一定要冷靜下來再談。\n\n## 時間點\n\n**2026 丙午年：認真談未來的一年，也是關係的壓力測試年**\n\n- **小美**：\n  - 流年命宮走進本命夫妻宮，感情是她今年的主軸，對這段關係和未來會想得特別認真。\n  - 流年夫妻宮落在本命財帛宮，流年廉貞化忌又正好落在這裡，感情會和錢、居住、婚禮安排這些現實問題綁在一起談，也容易為了細節起爭執。\n- **小明**：\n  - 流年天干丙火和辛日主相合（丙辛合），他今年會被責任與承諾牽動，冒出想定下來的念頭。\n  - 流年廉貞化忌直接落在他的本命夫妻宮，伴侶的情緒、兩人之間的壓力會浮到檯面上。\n  - 今年是他的本命年，流年午和他的年支、月支都是午，心情起伏比較大。\n- **建議**：今年很適合談清楚未來的規劃、見家長、一起存錢。真正拍板時多給彼此一點緩衝，不要在吵架或壓力大時衝動做決定。\n\n**接下來這十年：兩人的成家主題同時展開**\n\n- **小明**：\n  - 紫微大限（虛歲 35–44）走在田宅宮。田宅宮本命就有太陽化祿，大限又讓太陽化權，安家、置產、成家是這十年的主旋律。大限是紫微斗數裡每十年一換的運勢階段。\n  - 八字到了 37–46 歲換成丙戌大運，丙火再次和辛日主相合，代表承擔與安定。\n- **小美**：\n  - 紫微大限從今年（虛歲 35）起走進子女宮，家庭與孩子的主題開始浮現。\n  - 大限太陰化忌落在子女宮，她在家庭、孩子相關的事情上會比較操心，這時特別需要小明主動分擔。\n  - 八字目前走 31–40 歲的己亥大運。\n\n兩人的盤都把「成家」放在接下來這十年，而且從 2026 年開始逐步成形。婚期最可能落在這個階段。\n\n## 總結\n\n小明和小美是互為命中異性星的一對。她的配偶宮藏著他的日主，她要的殺破狼型伴侶正是他的命格，他盤上期待的天相型伴侶也正是她的樣子，五行又剛好互補，這是很實在的緣分底子。\n\n真正的課題只有一個：**日柱乙辛沖**。他說話直，她想得多；他強勢，她容易受傷又悶著。只要小明學會先接住情緒、小美學會把感受說出口，這份「沖」就會從吵架的來源，變成讓彼此成長的力量。\n\n2026 年是你們認真談未來的關鍵年，接下來十年是兩人一起成家的時期，好好把握。\n\n緣分給的是方向，經營在兩個人手上；命理是參考，選擇在自己手上。",
+  "source": "claude"
+ },
+ "audio": [
+  "demo/yinyuan/01.mp3",
+  "demo/yinyuan/02.mp3",
+  "demo/yinyuan/03.mp3",
+  "demo/yinyuan/04.mp3",
+  "demo/yinyuan/05.mp3",
+  "demo/yinyuan/06.mp3",
+  "demo/yinyuan/07.mp3",
+  "demo/yinyuan/08.mp3",
+  "demo/yinyuan/09.mp3",
+  "demo/yinyuan/10.mp3",
+  "demo/yinyuan/11.mp3",
+  "demo/yinyuan/12.mp3",
+  "demo/yinyuan/13.mp3",
+  "demo/yinyuan/14.mp3",
+  "demo/yinyuan/15.mp3",
+  "demo/yinyuan/16.mp3",
+  "demo/yinyuan/17.mp3",
+  "demo/yinyuan/18.mp3",
+  "demo/yinyuan/19.mp3",
+  "demo/yinyuan/20.mp3",
+  "demo/yinyuan/21.mp3",
+  "demo/yinyuan/22.mp3",
+  "demo/yinyuan/23.mp3",
+  "demo/yinyuan/24.mp3"
+ ]
+}

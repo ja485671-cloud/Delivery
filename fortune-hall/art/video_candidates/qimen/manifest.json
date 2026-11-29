@@ -1,0 +1,72 @@
+{
+  "T1_v1.mp4": {
+    "clip": "qimen.T1",
+    "note": "走進房間（大廳 → 房間）",
+    "model": "fal-ai/kling-video/v2.5-turbo/pro/image-to-video",
+    "prompt": "First-person point of view: from the center of the circular hall the camera turns toward the golden doorway with a large bronze compass in the center and walks slowly forward through it, and arrives in a dim candle-lit war room with old maps on the wall, where a sharp young Chinese strategist in a black robe with gold trim, holding a white feather fan, sits behind a carved stone board divided into a grid, smiling confidently at the camera. Smooth continuous camera movement, no hands, no arms, cinematic, photorealistic",
+    "start": "content/scenes/lobby_portrait.png",
+    "end": "content/teachers/qimen/images/scene.png",
+    "duration": 5,
+    "say": null,
+    "voice": null,
+    "generated_at": "2026-11-29T05:44:55+00:00"
+  },
+  "T2_v1.mp4": {
+    "clip": "qimen.T2",
+    "note": "開場白（對口型）",
+    "model": "fal-ai/kling-video/ai-avatar/v2/standard",
+    "prompt": "The sharp young chinese strategist in a black and gold robe holding a white feather fan speaks warmly to the camera, natural small head movements and blinking, hands resting on the table. Candle flames flicker and dust floats in the warm light",
+    "start": "content/teachers/qimen/images/scene.png",
+    "end": null,
+    "duration": null,
+    "say": [
+      "奇門不問你生在何時，只問你此刻心中何事。",
+      "說吧，你要我替你破哪一局？"
+    ],
+    "voice": {
+      "provider": "minimax",
+      "model": "fal-ai/minimax/speech-2.8-hd",
+      "voice_id": "Young_Knight",
+      "speed": 1.05,
+      "pitch": 0,
+      "language_boost": "Chinese"
+    },
+    "generated_at": "2026-11-29T05:48:09+00:00"
+  },
+  "T3_v1.mp4": {
+    "clip": "qimen.T3",
+    "note": "聆聽（循環）",
+    "model": "fal-ai/kling-video/v2.5-turbo/pro/image-to-video",
+    "prompt": "The sharp young chinese strategist in a black and gold robe holding a white feather fan listens attentively to the viewer, nods gently once, blinks slowly, breathes calmly with a soft smile, mouth closed and still. Candle flames flicker and dust floats in the warm light. static locked-off camera, no camera movement, photorealistic, natural subtle motion, seamless loop",
+    "start": "content/teachers/qimen/images/scene.png",
+    "end": "content/teachers/qimen/images/scene.png",
+    "duration": 5,
+    "say": null,
+    "voice": null,
+    "generated_at": "2026-11-29T05:50:33+00:00"
+  },
+  "T4_v1.mp4": {
+    "clip": "qimen.T4",
+    "note": "思考（循環）",
+    "model": "fal-ai/kling-video/v2.5-turbo/pro/image-to-video",
+    "prompt": "The sharp young chinese strategist in a black and gold robe holding a white feather fan is deep in thought. He narrows his eyes, slowly waves the white feather fan twice in front of his chest, glances down at the stone board and taps it lightly with the fan, then raises his eyes and returns exactly to the original pose. Candle flames flicker and dust floats in the warm light. Static camera, photorealistic, clearly visible hand and eye movement",
+    "start": "content/teachers/qimen/images/scene.png",
+    "end": "content/teachers/qimen/images/scene.png",
+    "duration": 5,
+    "say": null,
+    "voice": null,
+    "generated_at": "2026-11-29T05:52:57+00:00"
+  },
+  "T5_v1.mp4": {
+    "clip": "qimen.T5",
+    "note": "擺盤／抽卡開場",
+    "model": "fal-ai/kling-video/v2.5-turbo/pro/image-to-video",
+    "prompt": "The camera slowly moves down and pushes in toward the carved stone grid board on the table. The grooves of the stone tiles light up with glowing golden lines one by one, the nine squares glow, and faint golden symbols of light rotate slowly above the board like a spinning compass. No readable text. Cinematic, magical, photorealistic",
+    "start": "content/teachers/qimen/images/scene.png",
+    "end": null,
+    "duration": 5,
+    "say": null,
+    "voice": null,
+    "generated_at": "2026-11-29T05:54:35+00:00"
+  }
+}

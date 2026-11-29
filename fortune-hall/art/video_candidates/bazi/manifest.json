@@ -1,0 +1,84 @@
+{
+  "T1_v1.mp4": {
+    "clip": "bazi.T1",
+    "note": "走進房間（大廳 → 房間）",
+    "model": "fal-ai/kling-video/v2.5-turbo/pro/image-to-video",
+    "prompt": "First-person point of view: from the center of the circular hall the camera turns toward the green doorway filled with bookshelves, second from the left and walks slowly forward through it, and arrives in a quiet Chinese study with tall bookshelves, a bamboo window with soft rain, where an elegant middle-aged scholar woman in a green qipao and round glasses sits at a wooden desk with rice paper and an ink stone, smiling warmly at the camera. Smooth continuous camera movement, no hands, no arms, cinematic, photorealistic",
+    "start": "content/scenes/lobby_portrait.png",
+    "end": "content/teachers/bazi/images/scene.png",
+    "duration": 5,
+    "say": null,
+    "voice": null,
+    "generated_at": "2026-11-29T05:45:04+00:00"
+  },
+  "T2_v1.mp4": {
+    "clip": "bazi.T2",
+    "note": "開場白（對口型）",
+    "model": "fal-ai/kling-video/ai-avatar/v2/standard",
+    "prompt": "The elegant middle-aged chinese scholar woman with round glasses and a green qipao speaks warmly to the camera, natural small head movements and blinking, hands resting on the table. Soft rain falls on the bamboo outside the window and steam rises gently from the teacup",
+    "start": "content/teachers/bazi/images/scene.png",
+    "end": null,
+    "duration": null,
+    "say": [
+      "請坐。茶剛泡好。",
+      "把你的生辰告訴我，我替你把這一生的五行，寫在紙上。"
+    ],
+    "voice": {
+      "provider": "minimax",
+      "model": "fal-ai/minimax/speech-2.8-hd",
+      "voice_id": "Calm_Woman",
+      "speed": 1.0,
+      "pitch": 0,
+      "language_boost": "Chinese"
+    },
+    "generated_at": "2026-11-29T05:48:19+00:00"
+  },
+  "T3_v1.mp4": {
+    "clip": "bazi.T3",
+    "note": "聆聽（循環）",
+    "model": "fal-ai/kling-video/v2.5-turbo/pro/image-to-video",
+    "prompt": "The elegant middle-aged chinese scholar woman with round glasses and a green qipao listens attentively to the viewer, nods gently once, blinks slowly, breathes calmly with a soft smile, mouth closed and still. Soft rain falls on the bamboo outside the window and steam rises gently from the teacup. static locked-off camera, no camera movement, photorealistic, natural subtle motion, seamless loop",
+    "start": "content/teachers/bazi/images/scene.png",
+    "end": "content/teachers/bazi/images/scene.png",
+    "duration": 5,
+    "say": null,
+    "voice": null,
+    "generated_at": "2026-11-29T05:51:00+00:00"
+  },
+  "T4_v1.mp4": {
+    "clip": "bazi.T4",
+    "note": "思考（循環）",
+    "model": "fal-ai/kling-video/v2.5-turbo/pro/image-to-video",
+    "prompt": "The elegant middle-aged chinese scholar woman with round glasses and a green qipao is deep in thought. She looks down at the rice paper, picks up the calligraphy brush from the desk, writes a few slow strokes in the air above the paper while thinking, pushes her glasses up with one finger, then puts the brush back down exactly where it was and returns to the original pose. Soft rain falls on the bamboo outside the window and steam rises gently from the teacup. Static camera, photorealistic, clearly visible hand and eye movement",
+    "start": "content/teachers/bazi/images/scene.png",
+    "end": "content/teachers/bazi/images/scene.png",
+    "duration": 5,
+    "say": null,
+    "voice": null,
+    "generated_at": "2026-11-29T05:53:27+00:00"
+  },
+  "T5_v1.mp4": {
+    "clip": "bazi.T5",
+    "note": "擺盤／抽卡開場",
+    "model": "fal-ai/kling-video/v2.5-turbo/pro/image-to-video",
+    "prompt": "The camera slowly moves down and pushes in toward the blank rice paper on the desk. Drops of black ink fall onto the paper and bloom outward in slow motion, the ink glowing softly in green, red, gold, white and deep blue colors, spreading like smoke across the paper. No letters, no text. Cinematic, magical, photorealistic",
+    "start": "content/teachers/bazi/images/scene.png",
+    "end": null,
+    "duration": 5,
+    "say": null,
+    "voice": null,
+    "generated_at": "2026-11-29T05:55:04+00:00"
+  },
+  "T1_v2.mp4": {
+    "clip": "bazi.T1",
+    "note": "走進房間（對準那扇門的大廳特寫 → 房間）",
+    "model": "fal-ai/kling-video/v3/pro/image-to-video",
+    "prompt": "First-person point of view walking slowly straight toward the green doorway filled with bookshelves in the center of the frame. The camera moves forward through that doorway and arrives in a quiet Chinese study with tall bookshelves, a bamboo window with soft rain, where an elegant middle-aged scholar woman in a green qipao and round glasses sits at a wooden desk with rice paper and an ink stone, smiling warmly at the camera. The camera never goes through any other door. Smooth continuous forward movement, no hands, no arms, cinematic, photorealistic",
+    "start": "content/scenes/door_bazi.png",
+    "end": "content/teachers/bazi/images/scene.png",
+    "duration": 5,
+    "say": null,
+    "voice": null,
+    "generated_at": "2026-11-29T06:01:40+00:00"
+  }
+}

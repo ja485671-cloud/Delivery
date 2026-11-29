@@ -199,6 +199,118 @@ add(Clip(
 ))
 
 
+# ---------------------------------------------------------------- 其他四位老師（2026-11-29）
+# 每位：T1 走進房間（大廳 → 房間）、T2 開場白對口型、T3 聆聽（循環）、T4 思考（循環）、T5 擺盤／抽卡開場
+# 大廳五扇門由左到右：紫（紫微）、綠書櫃（八字）、金色羅盤（奇門）、藍色新月（塔羅）、紅燈籠（姻緣）
+
+def walk_in(door: str, room: str) -> str:
+    return (f"First-person point of view: from the center of the circular hall the camera turns toward {door} and "
+            f"walks slowly forward through it, and arrives in {room}. Smooth continuous camera movement, no hands, "
+            "no arms, cinematic, photorealistic")
+
+
+OTHERS = {
+    "bazi": dict(
+        who="the elegant middle-aged Chinese scholar woman with round glasses and a green qipao",
+        door="the green doorway filled with bookshelves, second from the left",
+        room="a quiet Chinese study with tall bookshelves, a bamboo window with soft rain, where an elegant "
+             "middle-aged scholar woman in a green qipao and round glasses sits at a wooden desk with rice paper "
+             "and an ink stone, smiling warmly at the camera",
+        ambience="Soft rain falls on the bamboo outside the window and steam rises gently from the teacup",
+        think="She looks down at the rice paper, picks up the calligraphy brush from the desk, writes a few slow "
+              "strokes in the air above the paper while thinking, pushes her glasses up with one finger, then "
+              "puts the brush back down exactly where it was and returns to the original pose",
+        intro="The camera slowly moves down and pushes in toward the blank rice paper on the desk. Drops of black "
+              "ink fall onto the paper and bloom outward in slow motion, the ink glowing softly in green, red, "
+              "gold, white and deep blue colors, spreading like smoke across the paper. No letters, no text",
+    ),
+    "qimen": dict(
+        who="the sharp young Chinese strategist in a black and gold robe holding a white feather fan",
+        door="the golden doorway with a large bronze compass in the center",
+        room="a dim candle-lit war room with old maps on the wall, where a sharp young Chinese strategist in a "
+             "black robe with gold trim, holding a white feather fan, sits behind a carved stone board divided "
+             "into a grid, smiling confidently at the camera",
+        ambience="Candle flames flicker and dust floats in the warm light",
+        think="He narrows his eyes, slowly waves the white feather fan twice in front of his chest, glances down "
+              "at the stone board and taps it lightly with the fan, then raises his eyes and returns exactly to "
+              "the original pose",
+        intro="The camera slowly moves down and pushes in toward the carved stone grid board on the table. The "
+              "grooves of the stone tiles light up with glowing golden lines one by one, the nine squares glow, "
+              "and faint golden symbols of light rotate slowly above the board like a spinning compass. No "
+              "readable text",
+    ),
+    "tarot": dict(
+        who="the mysterious young woman with long black curly hair in a dark blue velvet hooded cloak",
+        door="the blue doorway with a glowing crescent moon, second from the right",
+        room="a bohemian candle-lit tent with dried flowers and dreamcatchers, where a mysterious young woman "
+             "with long black curly hair in a dark blue velvet hooded cloak sits at a purple velvet table with a "
+             "glowing crystal ball and a deck of tarot cards, smiling softly at the camera",
+        ambience="Candle flames flicker, incense smoke curls slowly and the crystal ball glows with a soft "
+                 "violet light",
+        think="She closes her eyes, hovers both hands over the crystal ball, which glows brighter with swirling "
+              "violet mist, tilts her head slightly as if listening, then opens her eyes and returns her hands "
+              "to the original pose on the table",
+        intro="The camera slowly pushes in toward the crystal ball on the purple velvet table. Violet and silver "
+              "mist swirls inside the ball, the ball glows brighter and brighter, and tiny glowing stars rise "
+              "from it and drift over the deck of cards. No readable text",
+    ),
+    "yinyuan": dict(
+        who="the cheerful elderly Chinese grandmother in a red Chinese jacket with a red flower in her hair "
+            "and a white rabbit beside her",
+        door="the red doorway full of glowing red lanterns on the far right",
+        room="a moonlit temple courtyard full of red lanterns and a big banyan tree tied with red strings, where a "
+             "cheerful elderly Chinese grandmother in a red jacket sits at a round stone table with two cups of "
+             "tea and a white rabbit, laughing warmly at the camera",
+        ambience="The red lanterns sway gently in the night breeze and the white rabbit twitches its nose",
+        think="She squints and smiles, lifts a thin red thread from the table with both hands, gently untangles "
+              "it between her fingers while nodding, then lays it back down and returns her hands to the "
+              "original pose on the table",
+        intro="The camera slowly pushes in past the grandmother toward the two cups of tea on the stone table. "
+              "Thin glowing red threads rise from the table, float in the air and weave between the two cups, "
+              "tying themselves into a soft glowing knot, while the red lanterns glow brighter. No readable text",
+    ),
+}
+
+# v1 的八字、塔羅、姻緣都直直走進中間的金色羅盤門（那是奇門的門）
+# → v2 起始畫面改用「大廳對準那扇門的特寫」（content/scenes/door_<代號>.png，網頁先把大廳推近到同樣的位置再接影片），
+#   並改用指示遵循較好的 Kling 3.0 Pro
+DOOR_START = {
+    "bazi": "the green doorway filled with bookshelves in the center of the frame",
+    "tarot": "the dark blue doorway with the glowing crescent moon in the center of the frame",
+    "yinyuan": "the red doorway full of glowing red lanterns on the right side of the frame, turning slightly right",
+}
+
+
+def walk_door(door: str, room: str) -> str:
+    return (f"First-person point of view walking slowly straight toward {door}. The camera moves forward through "
+            f"that doorway and arrives in {room}. The camera never goes through any other door. Smooth continuous "
+            "forward movement, no hands, no arms, cinematic, photorealistic")
+
+
+for code, o in OTHERS.items():
+    if code in DOOR_START:
+        add(Clip(f"{code}.T1", "i2v", walk_door(DOOR_START[code], o["room"]),
+                 SCENE_DIR / f"door_{code}.png", scene(code), model=I2V_V3,
+                 note="走進房間（對準那扇門的大廳特寫 → 房間）"))
+    else:
+        add(Clip(f"{code}.T1", "i2v", walk_in(o["door"], o["room"]),
+                 SCENE_DIR / "lobby_portrait.png", scene(code), note="走進房間（大廳 → 房間）"))
+    add(Clip(f"{code}.T2", "avatar",
+             f"{o['who'].capitalize()} speaks warmly to the camera, natural small head movements and blinking, "
+             f"hands resting on the table. {o['ambience']}",
+             scene(code), say=[], note="開場白（對口型）"))
+    add(Clip(f"{code}.T3", "i2v",
+             f"{o['who'].capitalize()} listens attentively to the viewer, nods gently once, blinks slowly, "
+             f"breathes calmly with a soft smile, mouth closed and still. {o['ambience']}. " + STATIC,
+             scene(code), scene(code), note="聆聽（循環）"))
+    add(Clip(f"{code}.T4", "i2v",
+             f"{o['who'].capitalize()} is deep in thought. {o['think']}. {o['ambience']}. "
+             "Static camera, photorealistic, clearly visible hand and eye movement",
+             scene(code), scene(code), note="思考（循環）"))
+    add(Clip(f"{code}.T5", "i2v", o["intro"] + ". Cinematic, magical, photorealistic",
+             scene(code), None, note="擺盤／抽卡開場"))
+
+
 # ---------------------------------------------------------------- 工具
 
 def manifest_path(code: str) -> Path:

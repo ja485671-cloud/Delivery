@@ -107,6 +107,17 @@ def test_tts_endpoint(monkeypatch):
     monkeypatch.setattr(tts, "_one", lambda cfg, text: f"https://example.test/{len(text)}.mp3")
     r = client.post("/api/tts/ziwei", json={"texts": ["你來了。", "星，不會說謊。"]})
     assert r.status_code == 200 and r.json() == {"audio": ["https://example.test/4.mp3", "https://example.test/7.mp3"]}
+    # 五位老師都有聲音設定
+    assert client.post("/api/tts/tarot", json={"texts": ["嗨"]}).json() == {"audio": ["https://example.test/1.mp3"]}
     # 沒有設定聲音的老師：全部 null，前端只顯示字幕
+    monkeypatch.setattr(tts, "config", lambda teacher: None)
     assert client.post("/api/tts/tarot", json={"texts": ["嗨"]}).json() == {"audio": [None]}
     assert client.post("/api/tts/ziwei", json={"texts": ["長" * 301]}).status_code == 422
+
+
+def test_site_and_assets_are_served():
+    assert "命理館" in client.get("/").text
+    assert client.get("/assets/scenes/entrance_closed.png").status_code == 200
+    # 人設、提示詞不對外
+    assert client.get("/assets/teachers/ziwei/persona.yaml").status_code == 404
+    assert client.get("/assets/../server/.env").status_code == 404

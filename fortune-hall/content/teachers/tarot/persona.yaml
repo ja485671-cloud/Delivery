@@ -18,6 +18,16 @@ profile:
   voice: 輕柔略帶氣音的年輕女聲
   expressions: [idle, mysterious_smile, eyes_closed, surprised, gentle, wink]
 
+# 語音合成（開場白影片與解盤語音都用這組，聲音才會一致）
+# 2026-11-29 試聽後改用「低沉絲絨」：MiniMax 聲音設計（art/voice_samples.py 的 design_velvet）量身做的聲音；想換聲音改 voice_id（可用：Wise_Woman、Calm_Woman、Sweet_Girl_2、Lovely_Girl、Young_Knight、Determined_Man…），再重做開場白影片
+tts:
+  provider: minimax
+  model: fal-ai/minimax/speech-2.8-hd
+  voice_id: voice_01a22607d77278b18ea4031e046ee453_491fa702af93a974_0f8e331b8e2b4d4d71b4f06a92044203
+  speed: 0.95
+  pitch: 0
+  language_boost: Chinese
+
 script:
   greeting:
     - text: 歡迎來到月影帳篷，親愛的。
@@ -60,7 +70,7 @@ script:
   pick_prompt: 用你的直覺……選出 {count} 張牌。
 
 reading:
-  order: [逐張解牌, 牌與牌的關聯, 整體訊息, 行動建議]
+  order: [整體答案, 逐張解牌, 牌與牌的關聯, 整體訊息, 行動建議]
   chart_animation: 露娜洗牌 → 78 張牌扇形攤開 → 使用者點選 → 選中的牌飛到絨布排成牌陣 → 逐張翻開（含正逆位）
 
   # AI 解讀時附上的技能知識（.claude/skills 底下的檔案；#後面是只取那一節）

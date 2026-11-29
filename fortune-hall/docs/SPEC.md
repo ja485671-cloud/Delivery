@@ -35,9 +35,9 @@
 | 裝置 | 手機、電腦都要 | 手機直式優先設計，電腦版置中加寬 |
 | 動畫 | 全部是事先做好的固定影片（走進命理館、大廳、走進房間、開場白、聆聽、思考、擺盤） | 清單見 `docs/animation-plan.md` |
 | 口型 | 只有開場白對口型（固定影片）；解盤只有語音，老師不出現，不需要即時對口型 | 取代原本的「2D 立繪＋嘴型切換」 |
-| 聲音 | MiniMax Speech 2.8 HD（經 fal.ai），每位老師的聲音寫在 `persona.yaml` 的 `tts`；開場白影片與解盤共用 | 紫微：`Patient_Man`、速度 0.95；edge-tts 的台灣男聲 2026-11-28 無法使用 |
-| AI | OpenAI `gpt-6.2-sol`（`server/.env` 的 `OPENAI_MODEL`）；程式可切換供應商（`AI_PROVIDER`） | 開發期可用 `mock`；一次紫微解盤約 1.8 萬輸入＋4.5 千輸出 token，約 US$0.08、60–70 秒 |
-| 金鑰 | `OPENAI_API_KEY`、`FAL_KEY` 放 Windows「使用者環境變數」，或雲端平台的環境變數；不寫進任何檔案 | 後端啟動時自動讀取 |
+| 聲音 | MiniMax Speech 2.8 HD（經 fal.ai），每位老師的聲音寫在 `persona.yaml` 的 `tts`；開場白影片與解盤共用 | 紫微 `Patient_Man`、八字 `Calm_Woman`、奇門 `Young_Knight`、塔羅 `Sweet_Girl_2`、姻緣 `Wise_Woman`（2026-11-29 先選定，可在 persona.yaml 換） |
+| AI | Claude `claude-opus-5-5`（2026-11-29 A/B 後改用；`server/.env` 的 `AI_PROVIDER=claude`）；可切回 OpenAI | 開發期可用 `mock`；一次紫微解盤約 US$0.5～0.7，逐段串流，見 `docs/deploy.md` |
+| 金鑰 | `ANTHROPIC_API_KEY`、`FAL_KEY`（`OPENAI_API_KEY` 備用） 放 Windows「使用者環境變數」，或雲端平台的環境變數；不寫進任何檔案 | 後端啟動時自動讀取 |
 | 執行環境 | 先在自己電腦跑 | 之後後端上 Railway 或 Google Cloud Run，前端上 Vercel／Cloudflare Pages |
 | 維護方式 | 使用者只需改文字（YAML、Markdown）和換圖 | |
 | 收費、會員、紀錄 | 之後再設計 | 架構先預留 |
@@ -57,9 +57,9 @@
 | # | 模組 | 位置 | 狀態 |
 |---|---|---|---|
 | ⑤ | 排盤引擎 API | `server/app/engines/` | ✅ 完成 |
-| ⑥ | AI 解讀 | `server/app/reading/`、`content/teachers/*/prompt.md` | ✅ 完成（mock＋OpenAI 實測；紫微改為「說故事」口吻） |
-| ③ | 對話互動 | `web/src/dialogue/` | ⬜ 下一步 |
-| ④ | 盤面視覺 | 原型：`mockups/flow/chart3d.js`（three.js r128） | 🟡 紫微 3D 命盤原型完成：十二宮環、星曜依真實盤面落宮、四化光環、三方四正連線、四化光弧、講到哪裡亮到哪裡 |
+| ⑥ | AI 解讀 | `server/app/reading/`、`content/teachers/*/analysis.md`、`prompt.md` | ✅ 紫微：先批命（完整分析）再講盤，逐段串流（`reading/stream.py`） |
+| ③ | 對話互動 | `web/app.js` | ✅ 五位老師整條流程（入口→大廳→房間→收資料→解盤→報告）；塔羅有 78 張牌選牌 |
+| ④ | 盤面視覺 | `web/chart3d.js`（紫微）、`web/boards.js`（八字、奇門、塔羅、姻緣） | ✅ 都是「桌上的命盤紙」風格（塔羅是絨布桌上逐張翻開的牌），講到哪裡亮到哪裡 |
 | ② | 角色系統 | `web/src/character/` | ⬜ 先用暫代圖 |
 | ⑦ | 語音 | `server/app/tts.py`（`POST /api/tts/{teacher}`） | 🟡 後端完成（逐句、8 句並行）；前端原型每 4 句一批請求，先好先播 |
 | ① | 場景動畫 | `web/src/scenes/` | ⬜ 等美術定稿 |
@@ -111,6 +111,7 @@ AI 不直接輸出一大段文字，而是輸出「台詞腳本」。前端依�
 | GET | `/api/teachers/{id}` | 房間用：完整人設與台詞 |
 | POST | `/api/reading/{id}/questions` | 排盤後的確認問題（最多 3 題，依盤面自動產生，不花 AI 費用） |
 | POST | `/api/reading/{id}` | AI 解盤，回傳台詞腳本；帶 `followup` 就是追問；回傳附 `usage`（token 用量） |
+| POST | `/api/reading/{id}/stream` | 逐段解盤（Server-Sent Events）：stage／line／audio／report／done 事件，網頁用這個 |
 | POST | `/api/tts/{id}` | 台詞轉語音：`{texts: [...]}` → `{audio: [網址或 null]}`；沒設定聲音的老師全部 null |
 
 已知問題與處理：
@@ -129,10 +130,19 @@ AI 不直接輸出一大段文字，而是輸出「台詞腳本」。前端依�
 
 之後再接上這次的盤、客人資料、確認問題的回答、可點亮代號清單、表情清單。
 
+- 有 `analysis.md` 的老師（目前紫微）走兩步驟：先批命（完整分析＝報告），再逐段整理成台詞；每段一寫完就整理、每句一出來就合成語音。
 - OpenAI 使用 Structured Outputs（strict JSON Schema），點亮代號和表情都用 enum 限制；回來後仍會再檢查一次。
 - 提示詞固定部分約 3 千（塔羅）到 1.9 萬字（姻緣），再加上盤面資料。
 - 確認問題用規則產生：紫微問「18 歲所在大限」那十年是否離家（驗證時辰）；八字問「上一步大運」那幾年順不順（判定喜用神）。
 - 送給 AI 的資料包含客人的名字與生辰，上線前的個資說明要寫到這點。
+
+## 聲音（2026-11-29）
+
+- 腳本：`art/make_sounds.py`（清單、提示詞、音量標準化都在裡面），紀錄在 `art/sounds.json`。
+- 入口環境音、大廳環境音＋古琴背景音樂、牌匾浮現／點選／進入／翻牌／盤面出現音效：`content/scenes/audio/`。
+- 推門走進命理館、走進各房間、擺盤開場：用 MMAudio 依影片畫面配上同步音效，直接合進影片。
+- 各房間環境音：`content/teachers/<代號>/audio/ambience.mp3`，解盤時自動壓低。
+- 網頁用 Web Audio 播放（循環無接縫、手機也能調音量）；右上角有聲音開關。瀏覽器規定要使用者點過才能出聲，所以入口畫面在按下「推門進入」或聲音開關後才開始有聲音。
 
 ## 7. 尚未決定／待確認
 

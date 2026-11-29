@@ -16,4 +16,7 @@ art/video_candidates/**/*.mp3
 mockups/*/local.html
 
 # 示範解盤的語音檔（體積大，發佈預覽時才用）
-mockups/flow/demo_audio/
+web/demo/*/
+art/video_masters/
+art/voice_samples/
+art/tarot/raw/

@@ -1,0 +1,84 @@
+{
+  "T1_v1.mp4": {
+    "clip": "yinyuan.T1",
+    "note": "走進房間（大廳 → 房間）",
+    "model": "fal-ai/kling-video/v2.5-turbo/pro/image-to-video",
+    "prompt": "First-person point of view: from the center of the circular hall the camera turns toward the red doorway full of glowing red lanterns on the far right and walks slowly forward through it, and arrives in a moonlit temple courtyard full of red lanterns and a big banyan tree tied with red strings, where a cheerful elderly Chinese grandmother in a red jacket sits at a round stone table with two cups of tea and a white rabbit, laughing warmly at the camera. Smooth continuous camera movement, no hands, no arms, cinematic, photorealistic",
+    "start": "content/scenes/lobby_portrait.png",
+    "end": "content/teachers/yinyuan/images/scene.png",
+    "duration": 5,
+    "say": null,
+    "voice": null,
+    "generated_at": "2026-11-29T05:45:15+00:00"
+  },
+  "T2_v1.mp4": {
+    "clip": "yinyuan.T2",
+    "note": "開場白（對口型）",
+    "model": "fal-ai/kling-video/ai-avatar/v2/standard",
+    "prompt": "The cheerful elderly chinese grandmother in a red chinese jacket with a red flower in her hair and a white rabbit beside her speaks warmly to the camera, natural small head movements and blinking, hands resting on the table. The red lanterns sway gently in the night breeze and the white rabbit twitches its nose",
+    "start": "content/teachers/yinyuan/images/scene.png",
+    "end": null,
+    "duration": null,
+    "say": [
+      "來來來，坐坐坐！",
+      "哎唷，一看就是為了感情來的厚？跟婆婆說，你是跟誰？還是……還在等那個人？"
+    ],
+    "voice": {
+      "provider": "minimax",
+      "model": "fal-ai/minimax/speech-2.8-hd",
+      "voice_id": "Wise_Woman",
+      "speed": 0.95,
+      "pitch": -2,
+      "language_boost": "Chinese"
+    },
+    "generated_at": "2026-11-29T05:49:59+00:00"
+  },
+  "T3_v1.mp4": {
+    "clip": "yinyuan.T3",
+    "note": "聆聽（循環）",
+    "model": "fal-ai/kling-video/v2.5-turbo/pro/image-to-video",
+    "prompt": "The cheerful elderly chinese grandmother in a red chinese jacket with a red flower in her hair and a white rabbit beside her listens attentively to the viewer, nods gently once, blinks slowly, breathes calmly with a soft smile, mouth closed and still. The red lanterns sway gently in the night breeze and the white rabbit twitches its nose. static locked-off camera, no camera movement, photorealistic, natural subtle motion, seamless loop",
+    "start": "content/teachers/yinyuan/images/scene.png",
+    "end": "content/teachers/yinyuan/images/scene.png",
+    "duration": 5,
+    "say": null,
+    "voice": null,
+    "generated_at": "2026-11-29T05:52:31+00:00"
+  },
+  "T4_v1.mp4": {
+    "clip": "yinyuan.T4",
+    "note": "思考（循環）",
+    "model": "fal-ai/kling-video/v2.5-turbo/pro/image-to-video",
+    "prompt": "The cheerful elderly chinese grandmother in a red chinese jacket with a red flower in her hair and a white rabbit beside her is deep in thought. She squints and smiles, lifts a thin red thread from the table with both hands, gently untangles it between her fingers while nodding, then lays it back down and returns her hands to the original pose on the table. The red lanterns sway gently in the night breeze and the white rabbit twitches its nose. Static camera, photorealistic, clearly visible hand and eye movement",
+    "start": "content/teachers/yinyuan/images/scene.png",
+    "end": "content/teachers/yinyuan/images/scene.png",
+    "duration": 5,
+    "say": null,
+    "voice": null,
+    "generated_at": "2026-11-29T05:54:40+00:00"
+  },
+  "T5_v1.mp4": {
+    "clip": "yinyuan.T5",
+    "note": "擺盤／抽卡開場",
+    "model": "fal-ai/kling-video/v2.5-turbo/pro/image-to-video",
+    "prompt": "The camera slowly pushes in past the grandmother toward the two cups of tea on the stone table. Thin glowing red threads rise from the table, float in the air and weave between the two cups, tying themselves into a soft glowing knot, while the red lanterns glow brighter. No readable text. Cinematic, magical, photorealistic",
+    "start": "content/teachers/yinyuan/images/scene.png",
+    "end": null,
+    "duration": 5,
+    "say": null,
+    "voice": null,
+    "generated_at": "2026-11-29T05:56:50+00:00"
+  },
+  "T1_v2.mp4": {
+    "clip": "yinyuan.T1",
+    "note": "走進房間（對準那扇門的大廳特寫 → 房間）",
+    "model": "fal-ai/kling-video/v3/pro/image-to-video",
+    "prompt": "First-person point of view walking slowly straight toward the red doorway full of glowing red lanterns on the right side of the frame, turning slightly right. The camera moves forward through that doorway and arrives in a moonlit temple courtyard full of red lanterns and a big banyan tree tied with red strings, where a cheerful elderly Chinese grandmother in a red jacket sits at a round stone table with two cups of tea and a white rabbit, laughing warmly at the camera. The camera never goes through any other door. Smooth continuous forward movement, no hands, no arms, cinematic, photorealistic",
+    "start": "content/scenes/door_yinyuan.png",
+    "end": "content/teachers/yinyuan/images/scene.png",
+    "duration": 5,
+    "say": null,
+    "voice": null,
+    "generated_at": "2026-11-29T06:10:42+00:00"
+  }
+}

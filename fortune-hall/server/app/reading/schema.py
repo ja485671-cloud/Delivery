@@ -4,27 +4,34 @@ from __future__ import annotations
 from typing import Any
 
 
-def json_schema(codes: list[str], expressions: list[str]) -> dict[str, Any]:
+def json_schema(codes: list[str], expressions: list[str], *, with_report: bool = True,
+                enums: bool = True) -> dict[str, Any]:
+    """with_report=False：兩步驟模式，報告直接用第一步的分析。
+    enums=False：不把代號清單寫進 schema（代號很多時避免 schema 太大；回來後 clean() 仍會過濾）。"""
+    highlight_items: dict[str, Any] = {"type": "string", "enum": codes} if enums else {"type": "string"}
+    expression: dict[str, Any] = {"type": "string", "enum": expressions} if enums else {"type": "string"}
+    props: dict[str, Any] = {
+        "lines": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["say", "highlight", "expression"],
+                "properties": {
+                    "say": {"type": "string"},
+                    "highlight": {"type": "array", "items": highlight_items},
+                    "expression": expression,
+                },
+            },
+        },
+    }
+    if with_report:
+        props["report_markdown"] = {"type": "string"}
     return {
         "type": "object",
         "additionalProperties": False,
-        "required": ["lines", "report_markdown"],
-        "properties": {
-            "lines": {
-                "type": "array",
-                "items": {
-                    "type": "object",
-                    "additionalProperties": False,
-                    "required": ["say", "highlight", "expression"],
-                    "properties": {
-                        "say": {"type": "string"},
-                        "highlight": {"type": "array", "items": {"type": "string", "enum": codes}},
-                        "expression": {"type": "string", "enum": expressions},
-                    },
-                },
-            },
-            "report_markdown": {"type": "string"},
-        },
+        "required": list(props),
+        "properties": props,
     }
 
 

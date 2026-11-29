@@ -30,7 +30,8 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
 
-打開 http://127.0.0.1:8000/docs ，可以直接在網頁上試每個 API。
+打開 http://127.0.0.1:8000 就是完整網站；http://127.0.0.1:8000/docs 可以直接在網頁上試每個 API。
+部署到雲端見 `docs/deploy.md`。
 
 ### AI 設定
 

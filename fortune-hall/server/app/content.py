@@ -35,6 +35,13 @@ def teacher_prompt(teacher: str) -> str:
     return (content_dir() / "teachers" / teacher / "prompt.md").read_text(encoding="utf-8")
 
 
+def teacher_analysis(teacher: str) -> str | None:
+    """第一步「批命」的寫法（content/teachers/<id>/analysis.md）；沒有這個檔就只做一步。"""
+    check_teacher(teacher)
+    p = content_dir() / "teachers" / teacher / "analysis.md"
+    return p.read_text(encoding="utf-8") if p.exists() else None
+
+
 def shared_rules() -> str:
     return (content_dir() / "shared" / "reading-rules.md").read_text(encoding="utf-8")
 

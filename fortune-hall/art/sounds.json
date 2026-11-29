@@ -1,0 +1,170 @@
+{
+  "amb_entrance": {
+    "kind": "sfx",
+    "prompt": "Quiet old Asian street at night outside a temple gate, gentle night wind, distant soft wind chimes, crickets, faint rustling leaves, calm and mysterious, no voices",
+    "out": "content/scenes/audio/amb_entrance.mp3",
+    "seconds": 20,
+    "loop": true
+  },
+  "amb_lobby": {
+    "kind": "sfx",
+    "prompt": "Inside a large quiet circular temple hall at night, soft airy room tone with gentle reverb, faint crackle of burning incense, very distant soft bronze bell, calm, mysterious, no voices",
+    "out": "content/scenes/audio/amb_lobby.mp3",
+    "seconds": 20,
+    "loop": true
+  },
+  "music_lobby": {
+    "kind": "music",
+    "prompt": "Slow mysterious ambient Chinese guqin with soft bamboo flute and a low warm drone, sparse gentle plucked notes, meditative temple atmosphere, fortune teller hall at night, no percussion, calm, 60 BPM",
+    "out": "content/scenes/audio/music_lobby.mp3",
+    "seconds": 47,
+    "loop": false
+  },
+  "sfx_plaque": {
+    "kind": "sfx",
+    "prompt": "Soft magical shimmering chime, a single gentle sparkle of small bells, warm and airy",
+    "out": "content/scenes/audio/sfx_plaque.mp3",
+    "seconds": 1.5,
+    "loop": false
+  },
+  "sfx_select": {
+    "kind": "sfx",
+    "prompt": "A soft wooden knock followed by a light clear bell ring, gentle UI sound",
+    "out": "content/scenes/audio/sfx_select.mp3",
+    "seconds": 1.2,
+    "loop": false
+  },
+  "sfx_enter": {
+    "kind": "sfx",
+    "prompt": "A deep soft bronze gong strike with a long warm shimmering decay",
+    "out": "content/scenes/audio/sfx_enter.mp3",
+    "seconds": 3,
+    "loop": false
+  },
+  "sfx_card": {
+    "kind": "sfx",
+    "prompt": "A single tarot card being flipped over on velvet, soft paper whoosh with a tiny magical sparkle",
+    "out": "content/scenes/audio/sfx_card.mp3",
+    "seconds": 1,
+    "loop": false
+  },
+  "sfx_brush": {
+    "kind": "sfx",
+    "prompt": "Soft magical whoosh with a gentle shimmering rise, like light gathering, calm",
+    "out": "content/scenes/audio/sfx_reveal.mp3",
+    "seconds": 2,
+    "loop": false
+  },
+  "v_enter_hall": {
+    "kind": "video",
+    "prompt": "Slow footsteps on old stone steps at night, light wind, then two heavy old wooden doors creaking slowly open, then footsteps echoing inside a large quiet hall with reverb, mysterious atmosphere",
+    "out": "content/scenes/videos/enter_hall.mp4",
+    "seconds": null,
+    "loop": false
+  },
+  "ziwei_amb": {
+    "kind": "sfx",
+    "prompt": "Quiet ancient observatory tower at night, soft high wind outside, faint creak of wood, very soft shimmering ambience, calm, no voices",
+    "out": "content/teachers/ziwei/audio/ambience.mp3",
+    "seconds": 20,
+    "loop": true
+  },
+  "ziwei_v_enter": {
+    "kind": "video",
+    "prompt": "Footsteps walking through a large hall, a soft magical shimmering whoosh of starlight, then a quiet observatory room with gentle wind",
+    "out": "content/teachers/ziwei/videos/enter.mp4",
+    "seconds": null,
+    "loop": false
+  },
+  "bazi_amb": {
+    "kind": "sfx",
+    "prompt": "Soft rain falling on bamboo leaves outside an open window of a quiet study, gentle and steady, occasional faint page rustle, calm, no voices",
+    "out": "content/teachers/bazi/audio/ambience.mp3",
+    "seconds": 20,
+    "loop": true
+  },
+  "qimen_amb": {
+    "kind": "sfx",
+    "prompt": "Dim war room at night, candle flames softly flickering, faint distant wind, a low warm room tone, calm and tense, no voices",
+    "out": "content/teachers/qimen/audio/ambience.mp3",
+    "seconds": 20,
+    "loop": true
+  },
+  "tarot_amb": {
+    "kind": "sfx",
+    "prompt": "Inside a cozy bohemian tent at night, very soft wind chimes and dreamcatcher beads, gentle candle crackle, soft mystical ambience, no voices",
+    "out": "content/teachers/tarot/audio/ambience.mp3",
+    "seconds": 20,
+    "loop": true
+  },
+  "yinyuan_amb": {
+    "kind": "sfx",
+    "prompt": "Peaceful temple courtyard at night, crickets, gentle breeze rustling a big banyan tree, red lanterns softly swaying, calm, no voices",
+    "out": "content/teachers/yinyuan/audio/ambience.mp3",
+    "seconds": 20,
+    "loop": true
+  },
+  "ziwei_v_intro": {
+    "kind": "video",
+    "prompt": "Magical shimmering starlight, soft swirling cosmic whoosh, gentle celestial chimes rising",
+    "out": "content/teachers/ziwei/videos/chart_intro.mp4",
+    "seconds": null,
+    "loop": false
+  },
+  "bazi_v_intro": {
+    "kind": "video",
+    "prompt": "Soft ink drops falling onto paper, gentle watery bloom sounds, light rain, calm magical shimmer",
+    "out": "content/teachers/bazi/videos/chart_intro.mp4",
+    "seconds": null,
+    "loop": false
+  },
+  "qimen_v_intro": {
+    "kind": "video",
+    "prompt": "Stone tiles grinding and sliding into place, a low magical hum rising, mechanical compass clicking",
+    "out": "content/teachers/qimen/videos/chart_intro.mp4",
+    "seconds": null,
+    "loop": false
+  },
+  "tarot_v_intro": {
+    "kind": "video",
+    "prompt": "Mystical swirling shimmer from a crystal ball, soft airy whoosh and sparkling chimes",
+    "out": "content/teachers/tarot/videos/chart_intro.mp4",
+    "seconds": null,
+    "loop": false
+  },
+  "yinyuan_v_intro": {
+    "kind": "video",
+    "prompt": "Soft magical shimmer, gentle silk threads swishing, warm sparkling chimes, crickets",
+    "out": "content/teachers/yinyuan/videos/chart_intro.mp4",
+    "seconds": null,
+    "loop": false
+  },
+  "qimen_v_enter": {
+    "kind": "video",
+    "prompt": "Footsteps walking through a hall past a heavy door into a quiet candle-lit stone room",
+    "out": "content/teachers/qimen/videos/enter.mp4",
+    "seconds": null,
+    "loop": false
+  },
+  "bazi_v_enter": {
+    "kind": "video",
+    "prompt": "Footsteps walking through a hall into a quiet study, soft rain on bamboo outside the window",
+    "out": "content/teachers/bazi/videos/enter.mp4",
+    "seconds": null,
+    "loop": false
+  },
+  "tarot_v_enter": {
+    "kind": "video",
+    "prompt": "Footsteps walking through a hall into a soft fabric tent, gentle wind chimes",
+    "out": "content/teachers/tarot/videos/enter.mp4",
+    "seconds": null,
+    "loop": false
+  },
+  "yinyuan_v_enter": {
+    "kind": "video",
+    "prompt": "Footsteps walking through a hall out into a night courtyard with crickets and a gentle breeze",
+    "out": "content/teachers/yinyuan/videos/enter.mp4",
+    "seconds": null,
+    "loop": false
+  }
+}

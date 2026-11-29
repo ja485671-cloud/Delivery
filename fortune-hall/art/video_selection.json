@@ -9,5 +9,33 @@
   "scenes": {
     "lobby_loop.mp4": "video_candidates/scenes/G2_v1.mp4",
     "enter_hall.mp4": "video_candidates/scenes/G1k3_v1.mp4"
+  },
+  "bazi": {
+    "enter": "T1_v2",
+    "greeting": "T2_v1",
+    "listening": "T3_v1",
+    "thinking": "T4_v1",
+    "chart_intro": "T5_v1"
+  },
+  "qimen": {
+    "enter": "T1_v1",
+    "greeting": "T2_v1",
+    "listening": "T3_v1",
+    "thinking": "T4_v1",
+    "chart_intro": "T5_v1"
+  },
+  "tarot": {
+    "enter": "T1_v2",
+    "greeting": "T2_v1",
+    "listening": "T3_v1",
+    "thinking": "T4_v1",
+    "chart_intro": "T5_v1"
+  },
+  "yinyuan": {
+    "enter": "T1_v2",
+    "greeting": "T2_v1",
+    "listening": "T3_v1",
+    "thinking": "T4_v1",
+    "chart_intro": "T5_v1"
   }
 }

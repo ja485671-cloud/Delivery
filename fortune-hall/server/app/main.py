@@ -34,18 +34,21 @@ def _windows_user_env(name: str) -> None:
 
 
 _windows_user_env("OPENAI_API_KEY")
+_windows_user_env("ANTHROPIC_API_KEY")
 _windows_user_env("FAL_KEY")  # 語音合成（fal.ai）
 
 from fastapi import FastAPI, HTTPException, Request  # noqa: E402
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator
 
 from . import content  # noqa: E402
 from .common import ChartError  # noqa: E402
 from .engines import bazi, qimen, tarot, yinyuan, ziwei  # noqa: E402
 from . import tts  # noqa: E402
-from .reading import providers, questions, service  # noqa: E402
+from .reading import providers, questions, service, stream  # noqa: E402
+from . import quota  # noqa: E402
 
 app = FastAPI(title="命理館 API", version="0.1.0")
 app.add_middleware(
@@ -213,14 +216,26 @@ def reading_questions(teacher: str, req: QuestionsReq) -> list:
 
 
 @app.post("/api/reading/{teacher}")
-def reading(teacher: str, req: ReadingReq) -> dict:
+def reading(teacher: str, req: ReadingReq, request: Request) -> dict:
     """AI 解盤，回傳台詞腳本：{lines: [{say, highlight, expression}], report_markdown, source}。"""
     _teacher_or_404(teacher)
+    quota.check(request, "reading")
     try:
         return service.read(teacher, chart=req.chart, profile=req.profile,
                             answers=[a.model_dump() for a in req.answers], followup=req.followup)
     except (KeyError, TypeError) as exc:
         raise HTTPException(422, f"盤面資料不完整：{exc}") from exc
+
+
+@app.post("/api/reading/{teacher}/stream")
+def reading_stream(teacher: str, req: ReadingReq, request: Request) -> StreamingResponse:
+    """逐段解盤（Server-Sent Events）：邊寫分析、邊整理台詞、邊合成語音。事件格式見 reading/stream.py。"""
+    _teacher_or_404(teacher)
+    quota.check(request, "reading")
+    events = stream.events(teacher, chart=req.chart, profile=req.profile,
+                           answers=[a.model_dump() for a in req.answers])
+    return StreamingResponse((stream.sse(ev) for ev in events), media_type="text/event-stream",
+                             headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
 
 
 # ---------- 語音 ----------
@@ -237,11 +252,33 @@ class TTSReq(BaseModel):
 
 
 @app.post("/api/tts/{teacher}")
-def speech(teacher: str, req: TTSReq) -> dict:
+def speech(teacher: str, req: TTSReq, request: Request) -> dict:
     """把台詞逐句轉成語音，回傳 {audio: [網址或 null, ...]}，順序與 texts 相同。
     這位老師沒有設定聲音時全部回 null（前端只顯示字幕）。"""
     _teacher_or_404(teacher)
+    quota.check(request, "tts", amount=len(req.texts))
     try:
         return {"audio": tts.synthesize(teacher, req.texts)}
     except tts.TTSError as exc:
         raise HTTPException(503, str(exc)) from exc
+
+
+# ---------- 網站本身（前端頁面＋圖片影片） ----------
+# 同一個服務同時提供網頁與 API：部署只要一個網址，也不用處理跨網域。
+ROOT = Path(__file__).resolve().parents[2]          # fortune-hall/
+WEB = ROOT / "web"
+MEDIA = {".png", ".jpg", ".jpeg", ".webp", ".mp4", ".webm", ".mp3", ".woff2"}
+
+
+@app.get("/assets/{path:path}", include_in_schema=False)
+def asset(path: str) -> FileResponse:
+    """content/ 底下只開放圖片、影片、音檔（人設、提示詞、知識庫不對外）。"""
+    base = content.content_dir().resolve()
+    f = (base / path).resolve()
+    if f.suffix.lower() not in MEDIA or not f.is_relative_to(base) or not f.is_file():
+        raise HTTPException(404)
+    return FileResponse(f, headers={"Cache-Control": "public, max-age=86400"})
+
+
+if WEB.is_dir():
+    app.mount("/", StaticFiles(directory=WEB, html=True), name="web")

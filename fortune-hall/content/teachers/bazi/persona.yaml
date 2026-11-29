@@ -18,6 +18,16 @@ profile:
   voice: 清亮知性的中年女聲，中速
   expressions: [idle, smile, adjust_glasses, writing, serious, nod]
 
+# 語音合成（開場白影片與解盤語音都用這組，聲音才會一致）
+# 2026-11-29 選定：清亮知性的中年女聲；想換聲音改 voice_id（可用：Wise_Woman、Calm_Woman、Sweet_Girl_2、Lovely_Girl、Young_Knight、Determined_Man…），再重做開場白影片
+tts:
+  provider: minimax
+  model: fal-ai/minimax/speech-2.8-hd
+  voice_id: Calm_Woman
+  speed: 1.0
+  pitch: 0
+  language_boost: Chinese
+
 script:
   greeting:
     - text: 請坐。茶剛泡好。
@@ -66,7 +76,7 @@ script:
     - 讓我看看你的大運怎麼走。
 
 reading:
-  order: [日主強弱, 格局, 喜用神, 十神性格, 大運走勢, 流年, 五行開運建議]
+  order: [總論, 日主強弱與格局, 喜用神, 十神性格, 事業財運與感情, 大運走勢, 今年流年, 總結與開運建議]
   chart_animation: 毛筆蘸墨 → 宣紙上依筆順寫出四柱八字 → 每字依五行暈染顏色（木綠、火紅、土黃、金白、水黑）→ 大運如卷軸向右展開
 
   # AI 解讀時附上的技能知識（.claude/skills 底下的檔案；#後面是只取那一節）

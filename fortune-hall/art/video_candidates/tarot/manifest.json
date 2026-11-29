@@ -1,0 +1,84 @@
+{
+  "T1_v1.mp4": {
+    "clip": "tarot.T1",
+    "note": "走進房間（大廳 → 房間）",
+    "model": "fal-ai/kling-video/v2.5-turbo/pro/image-to-video",
+    "prompt": "First-person point of view: from the center of the circular hall the camera turns toward the blue doorway with a glowing crescent moon, second from the right and walks slowly forward through it, and arrives in a bohemian candle-lit tent with dried flowers and dreamcatchers, where a mysterious young woman with long black curly hair in a dark blue velvet hooded cloak sits at a purple velvet table with a glowing crystal ball and a deck of tarot cards, smiling softly at the camera. Smooth continuous camera movement, no hands, no arms, cinematic, photorealistic",
+    "start": "content/scenes/lobby_portrait.png",
+    "end": "content/teachers/tarot/images/scene.png",
+    "duration": 5,
+    "say": null,
+    "voice": null,
+    "generated_at": "2026-11-29T05:44:30+00:00"
+  },
+  "T2_v1.mp4": {
+    "clip": "tarot.T2",
+    "note": "開場白（對口型）",
+    "model": "fal-ai/kling-video/ai-avatar/v2/standard",
+    "prompt": "The mysterious young woman with long black curly hair in a dark blue velvet hooded cloak speaks warmly to the camera, natural small head movements and blinking, hands resting on the table. Candle flames flicker, incense smoke curls slowly and the crystal ball glows with a soft violet light",
+    "start": "content/teachers/tarot/images/scene.png",
+    "end": null,
+    "duration": null,
+    "say": [
+      "歡迎來到月影帳篷，親愛的。",
+      "你不需要告訴我你的生辰……只要帶著你的問題，和一顆誠實的心。"
+    ],
+    "voice": {
+      "provider": "minimax",
+      "model": "fal-ai/minimax/speech-2.8-hd",
+      "voice_id": "Sweet_Girl_2",
+      "speed": 0.95,
+      "pitch": 0,
+      "language_boost": "Chinese"
+    },
+    "generated_at": "2026-11-29T05:49:04+00:00"
+  },
+  "T3_v1.mp4": {
+    "clip": "tarot.T3",
+    "note": "聆聽（循環）",
+    "model": "fal-ai/kling-video/v2.5-turbo/pro/image-to-video",
+    "prompt": "The mysterious young woman with long black curly hair in a dark blue velvet hooded cloak listens attentively to the viewer, nods gently once, blinks slowly, breathes calmly with a soft smile, mouth closed and still. Candle flames flicker, incense smoke curls slowly and the crystal ball glows with a soft violet light. static locked-off camera, no camera movement, photorealistic, natural subtle motion, seamless loop",
+    "start": "content/teachers/tarot/images/scene.png",
+    "end": "content/teachers/tarot/images/scene.png",
+    "duration": 5,
+    "say": null,
+    "voice": null,
+    "generated_at": "2026-11-29T05:51:33+00:00"
+  },
+  "T4_v1.mp4": {
+    "clip": "tarot.T4",
+    "note": "思考（循環）",
+    "model": "fal-ai/kling-video/v2.5-turbo/pro/image-to-video",
+    "prompt": "The mysterious young woman with long black curly hair in a dark blue velvet hooded cloak is deep in thought. She closes her eyes, hovers both hands over the crystal ball, which glows brighter with swirling violet mist, tilts her head slightly as if listening, then opens her eyes and returns her hands to the original pose on the table. Candle flames flicker, incense smoke curls slowly and the crystal ball glows with a soft violet light. Static camera, photorealistic, clearly visible hand and eye movement",
+    "start": "content/teachers/tarot/images/scene.png",
+    "end": "content/teachers/tarot/images/scene.png",
+    "duration": 5,
+    "say": null,
+    "voice": null,
+    "generated_at": "2026-11-29T05:54:06+00:00"
+  },
+  "T5_v1.mp4": {
+    "clip": "tarot.T5",
+    "note": "擺盤／抽卡開場",
+    "model": "fal-ai/kling-video/v2.5-turbo/pro/image-to-video",
+    "prompt": "The camera slowly pushes in toward the crystal ball on the purple velvet table. Violet and silver mist swirls inside the ball, the ball glows brighter and brighter, and tiny glowing stars rise from it and drift over the deck of cards. No readable text. Cinematic, magical, photorealistic",
+    "start": "content/teachers/tarot/images/scene.png",
+    "end": null,
+    "duration": 5,
+    "say": null,
+    "voice": null,
+    "generated_at": "2026-11-29T05:56:42+00:00"
+  },
+  "T1_v2.mp4": {
+    "clip": "tarot.T1",
+    "note": "走進房間（對準那扇門的大廳特寫 → 房間）",
+    "model": "fal-ai/kling-video/v3/pro/image-to-video",
+    "prompt": "First-person point of view walking slowly straight toward the dark blue doorway with the glowing crescent moon in the center of the frame. The camera moves forward through that doorway and arrives in a bohemian candle-lit tent with dried flowers and dreamcatchers, where a mysterious young woman with long black curly hair in a dark blue velvet hooded cloak sits at a purple velvet table with a glowing crystal ball and a deck of tarot cards, smiling softly at the camera. The camera never goes through any other door. Smooth continuous forward movement, no hands, no arms, cinematic, photorealistic",
+    "start": "content/scenes/door_tarot.png",
+    "end": "content/teachers/tarot/images/scene.png",
+    "duration": 5,
+    "say": null,
+    "voice": null,
+    "generated_at": "2026-11-29T06:05:08+00:00"
+  }
+}

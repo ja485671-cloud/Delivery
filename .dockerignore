@@ -1,0 +1,12 @@
+.git
+**/__pycache__
+**/.pytest_cache
+**/.venv
+**/.env
+fortune-hall/art
+fortune-hall/docs
+fortune-hall/mockups
+fortune-hall/server/tests
+fortune-hall/web/demo/*/
+# 網頁用的是壓縮過的 .jpg；原始 .png 留在 repo 給美術用
+fortune-hall/content/**/*.png

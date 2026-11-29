@@ -18,6 +18,16 @@ profile:
   voice: 清朗有力的年輕男聲，偏快
   expressions: [idle, confident_smile, fan, stare_board, raise_brow, point]
 
+# 語音合成（開場白影片與解盤語音都用這組，聲音才會一致）
+# 2026-11-29 選定：清朗有力的年輕男聲，偏快；想換聲音改 voice_id（可用：Wise_Woman、Calm_Woman、Sweet_Girl_2、Lovely_Girl、Young_Knight、Determined_Man…），再重做開場白影片
+tts:
+  provider: minimax
+  model: fal-ai/minimax/speech-2.8-hd
+  voice_id: Young_Knight
+  speed: 1.05
+  pitch: 0
+  language_boost: Chinese
+
 script:
   greeting:
     - text: 奇門不問你生在何時，只問你此刻心中何事。
@@ -62,7 +72,7 @@ script:
     - 有意思，值符落在這裡。
 
 reading:
-  order: [用神落宮, 你與對方的處境, 吉凶門, 應期, 方位建議, 一句策略總結]
+  order: [一句話定調, 這一局, 用神落宮, 各方處境, 吉門凶門, 應期, 方位, 三步策略]
   chart_animation: 九宮石盤轉動 → 八門、九星、八神三層如齒輪旋轉後歸位 → 值符值使發光 → 吉門金光、凶門暗紅 → 空亡宮籠罩薄霧
 
   # AI 解讀時附上的技能知識（.claude/skills 底下的檔案；#後面是只取那一節）

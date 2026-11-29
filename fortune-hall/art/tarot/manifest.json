@@ -1,0 +1,398 @@
+{
+ "back": {
+  "name": "牌背",
+  "seed": 773125405,
+  "scene": "the back design of a tarot card: a symmetrical mandala of a crescent moon and sun with stars, intricate gold filigree on deep midnight blue, perfectly symmetrical, decorative pattern only"
+ },
+ "major_00": {
+  "name": "愚者",
+  "seed": 698536378,
+  "scene": "a carefree young traveler in a flowing cloak stepping toward the edge of a cliff at sunrise, a white rose in hand, a small white dog leaping beside, vast sky, a major arcana card with a sense of grandeur and destiny"
+ },
+ "cups_03": {
+  "name": "聖杯三",
+  "seed": 734271983,
+  "scene": "three women dancing in a circle raising golden cups in celebration, fruits and flowers. The suit emblem is ornate golden chalices; mood of water, emotion and love, sea blue and pearl tones within the palette"
+ },
+ "_style": "An original tarot card illustration in a luxurious mystical art nouveau style: an ornate gold filigree frame around the whole card, with one small EMPTY plain cartouche at the top center and one EMPTY plain banner at the bottom center, both completely blank and smooth with nothing written in them. Deep midnight blue, violet and warm gold palette, glowing gold leaf accents, soft painterly candle-like lighting, rich textures, elegant and symbolic, highly detailed. No text, no letters, no roman numerals, no numbers, no words anywhere.",
+ "major_04": {
+  "name": "皇帝",
+  "seed": 2004887369,
+  "scene": "a stern emperor on a carved stone throne decorated with ram heads, holding an orb and a scepter, red mountains behind, armor under his robe, a major arcana card with a sense of grandeur and destiny"
+ },
+ "major_03": {
+  "name": "女皇",
+  "seed": 434143956,
+  "scene": "a gracious empress resting on cushions in a golden wheat field, crown of twelve stars, a flowing river and lush forest, abundance and fertility, a major arcana card with a sense of grandeur and destiny"
+ },
+ "major_01": {
+  "name": "魔術師",
+  "seed": 544621709,
+  "scene": "a confident magician at a stone altar raising a glowing wand to the sky, a cup, a sword and a golden coin on the altar, an infinity symbol of light above his head, roses and lilies around, a major arcana card with a sense of grandeur and destiny"
+ },
+ "major_02": {
+  "name": "女祭司",
+  "seed": 284169966,
+  "scene": "a serene high priestess seated between a dark pillar and a light pillar, a crescent moon at her feet, a veil of pomegranates behind her, holding a scroll, moonlit, a major arcana card with a sense of grandeur and destiny"
+ },
+ "major_06": {
+  "name": "戀人",
+  "seed": 1189133761,
+  "scene": "two lovers standing beneath a radiant winged angel in the sky, a fruit tree and a flaming tree behind them, a distant mountain, golden sunlight, a major arcana card with a sense of grandeur and destiny"
+ },
+ "major_05": {
+  "name": "教皇",
+  "seed": 1685437362,
+  "scene": "a wise hierophant on a throne between two pillars raising a hand in blessing, triple crown, two kneeling acolytes, crossed golden keys at his feet, a major arcana card with a sense of grandeur and destiny"
+ },
+ "major_08": {
+  "name": "力量",
+  "seed": 2121277035,
+  "scene": "a gentle woman calmly closing the jaws of a golden lion with her bare hands, a garland of flowers, an infinity symbol of light above her head, a major arcana card with a sense of grandeur and destiny"
+ },
+ "major_07": {
+  "name": "戰車",
+  "seed": 1273458325,
+  "scene": "a determined warrior in a starry canopied chariot pulled by a black sphinx and a white sphinx, a walled city behind, holding a glowing wand, a major arcana card with a sense of grandeur and destiny"
+ },
+ "major_11": {
+  "name": "正義",
+  "seed": 968323082,
+  "scene": "a just figure seated between two pillars holding a raised double-edged sword and golden balanced scales, crimson robe, calm gaze, a major arcana card with a sense of grandeur and destiny"
+ },
+ "major_10": {
+  "name": "命運之輪",
+  "seed": 2113970880,
+  "scene": "a great glowing wheel of fortune turning in the clouds, a sphinx on top, a serpent and a jackal figure around it, four winged creatures reading books in the corners, a major arcana card with a sense of grandeur and destiny"
+ },
+ "major_12": {
+  "name": "倒吊人",
+  "seed": 227030944,
+  "scene": "a serene man hanging upside down by one foot from a living wooden cross, hands behind his back, a golden halo glowing around his head, calm face, a major arcana card with a sense of grandeur and destiny"
+ },
+ "major_09": {
+  "name": "隱士",
+  "seed": 100841242,
+  "scene": "an old hermit in a grey hooded cloak standing on a snowy mountain peak at night, holding a lantern with a glowing six-pointed star, leaning on a staff, a major arcana card with a sense of grandeur and destiny"
+ },
+ "major_14": {
+  "name": "節制",
+  "seed": 1688511614,
+  "scene": "a winged angel with one foot on land and one in a pool, pouring water between two golden cups, a path leading to a glowing crown on distant mountains, irises, a major arcana card with a sense of grandeur and destiny"
+ },
+ "major_13": {
+  "name": "死神",
+  "seed": 627509840,
+  "scene": "a skeletal knight in black armor riding a white horse carrying a black banner with a white rose, a sun rising between two towers, people bowing, symbolic of transformation, a major arcana card with a sense of grandeur and destiny"
+ },
+ "major_16": {
+  "name": "高塔",
+  "seed": 1317400924,
+  "scene": "a tall stone tower struck by lightning on a rocky peak at night, its crown blown off, flames from the windows, two figures falling, golden sparks, a major arcana card with a sense of grandeur and destiny"
+ },
+ "major_17": {
+  "name": "星星",
+  "seed": 1988828498,
+  "scene": "a kneeling woman pouring water from two jugs into a pool and onto the land under a night sky with one large radiant star and seven small stars, an ibis in a tree, a major arcana card with a sense of grandeur and destiny"
+ },
+ "major_18": {
+  "name": "月亮",
+  "seed": 1060981998,
+  "scene": "a full moon with a calm face between two towers, a winding path, a dog and a wolf howling, a crayfish emerging from a pool, dew drops falling, a major arcana card with a sense of grandeur and destiny"
+ },
+ "major_19": {
+  "name": "太陽",
+  "seed": 2023409147,
+  "scene": "a joyful child riding a white horse under a huge radiant smiling sun, a red banner, tall sunflowers over a garden wall, a major arcana card with a sense of grandeur and destiny"
+ },
+ "major_20": {
+  "name": "審判",
+  "seed": 1386985579,
+  "scene": "a great angel blowing a golden trumpet with a banner from the clouds, people rising from stone coffins with arms open, snowy mountains, a major arcana card with a sense of grandeur and destiny"
+ },
+ "major_21": {
+  "name": "世界",
+  "seed": 1446948409,
+  "scene": "a dancing figure wrapped in a violet sash inside a large laurel wreath, holding two wands, four creatures in the corners: an angel, an eagle, a lion and a bull, a major arcana card with a sense of grandeur and destiny"
+ },
+ "wands_01": {
+  "name": "權杖Ace",
+  "seed": 1184272097,
+  "scene": "a single hand emerging from a glowing cloud holding one budding wooden staff, a castle on a hill. The suit emblem is wooden staffs sprouting fresh green leaves; mood of fire, passion and action, warm desert and sunset tones within the palette"
+ },
+ "wands_04": {
+  "name": "權杖四",
+  "seed": 884771080,
+  "scene": "a joyful celebration under a garland canopy held up by four staffs, a castle behind, people dancing. The suit emblem is wooden staffs sprouting fresh green leaves; mood of fire, passion and action, warm desert and sunset tones within the palette"
+ },
+ "wands_03": {
+  "name": "權杖三",
+  "seed": 1105457542,
+  "scene": "a figure on a cliff watching ships sail toward the horizon, three staffs planted beside him. The suit emblem is wooden staffs sprouting fresh green leaves; mood of fire, passion and action, warm desert and sunset tones within the palette"
+ },
+ "wands_02": {
+  "name": "權杖二",
+  "seed": 1667410179,
+  "scene": "a nobleman on a castle rampart holding a small globe, looking over the sea, two staffs. The suit emblem is wooden staffs sprouting fresh green leaves; mood of fire, passion and action, warm desert and sunset tones within the palette"
+ },
+ "wands_05": {
+  "name": "權杖五",
+  "seed": 1679343227,
+  "scene": "five young men sparring playfully with five staffs, chaotic but not violent. The suit emblem is wooden staffs sprouting fresh green leaves; mood of fire, passion and action, warm desert and sunset tones within the palette"
+ },
+ "wands_07": {
+  "name": "權杖七",
+  "seed": 1412429043,
+  "scene": "a man on a hilltop defending himself with one staff against six staffs rising from below. The suit emblem is wooden staffs sprouting fresh green leaves; mood of fire, passion and action, warm desert and sunset tones within the palette"
+ },
+ "wands_06": {
+  "name": "權杖六",
+  "seed": 591394531,
+  "scene": "a victorious rider on a white horse wearing a laurel wreath, a crowd carrying six staffs. The suit emblem is wooden staffs sprouting fresh green leaves; mood of fire, passion and action, warm desert and sunset tones within the palette"
+ },
+ "wands_08": {
+  "name": "權杖八",
+  "seed": 1039667962,
+  "scene": "eight staffs flying swiftly through a clear sky over a green valley and river. The suit emblem is wooden staffs sprouting fresh green leaves; mood of fire, passion and action, warm desert and sunset tones within the palette"
+ },
+ "wands_11": {
+  "name": "權杖侍從",
+  "seed": 565927039,
+  "scene": "a young page in a desert holding a tall budding staff and gazing at it with curiosity, salamander motifs. The suit emblem is wooden staffs sprouting fresh green leaves; mood of fire, passion and action, warm desert and sunset tones within the palette"
+ },
+ "wands_12": {
+  "name": "權杖騎士",
+  "seed": 1982496671,
+  "scene": "a knight on a rearing horse charging forward with a staff, salamander patterns on his tunic, pyramids. The suit emblem is wooden staffs sprouting fresh green leaves; mood of fire, passion and action, warm desert and sunset tones within the palette"
+ },
+ "wands_13": {
+  "name": "權杖皇后",
+  "seed": 226334473,
+  "scene": "a confident queen on a lion throne holding a staff and a sunflower, a black cat at her feet. The suit emblem is wooden staffs sprouting fresh green leaves; mood of fire, passion and action, warm desert and sunset tones within the palette"
+ },
+ "wands_10": {
+  "name": "權杖十",
+  "seed": 1468031711,
+  "scene": "a man carrying a heavy bundle of ten staffs toward a distant town, bent under the weight. The suit emblem is wooden staffs sprouting fresh green leaves; mood of fire, passion and action, warm desert and sunset tones within the palette"
+ },
+ "wands_14": {
+  "name": "權杖國王",
+  "seed": 45041137,
+  "scene": "a visionary king on a throne carved with lions and salamanders holding a blossoming staff. The suit emblem is wooden staffs sprouting fresh green leaves; mood of fire, passion and action, warm desert and sunset tones within the palette"
+ },
+ "wands_09": {
+  "name": "權杖九",
+  "seed": 1879234160,
+  "scene": "a wounded but alert guard leaning on a staff before a row of eight staffs, bandaged head. The suit emblem is wooden staffs sprouting fresh green leaves; mood of fire, passion and action, warm desert and sunset tones within the palette"
+ },
+ "cups_01": {
+  "name": "聖杯Ace",
+  "seed": 752556954,
+  "scene": "a single hand from a cloud holding an overflowing golden chalice, a dove above, five streams of water falling into a lotus pond. The suit emblem is ornate golden chalices; mood of water, emotion and love, sea blue and pearl tones within the palette"
+ },
+ "cups_02": {
+  "name": "聖杯二",
+  "seed": 1720023349,
+  "scene": "two young lovers exchanging golden cups, a caduceus with a winged lion head above them. The suit emblem is ornate golden chalices; mood of water, emotion and love, sea blue and pearl tones within the palette"
+ },
+ "cups_05": {
+  "name": "聖杯五",
+  "seed": 1900070185,
+  "scene": "a cloaked figure mourning three spilled cups, two cups still standing behind him, a bridge to a castle. The suit emblem is ornate golden chalices; mood of water, emotion and love, sea blue and pearl tones within the palette"
+ },
+ "cups_04": {
+  "name": "聖杯四",
+  "seed": 1877916515,
+  "scene": "a young man sitting under a tree with crossed arms, three cups before him and a hand from a cloud offering a fourth. The suit emblem is ornate golden chalices; mood of water, emotion and love, sea blue and pearl tones within the palette"
+ },
+ "cups_06": {
+  "name": "聖杯六",
+  "seed": 813879579,
+  "scene": "two children in a garden, one giving the other a cup filled with white flowers, six cups. The suit emblem is ornate golden chalices; mood of water, emotion and love, sea blue and pearl tones within the palette"
+ },
+ "cups_07": {
+  "name": "聖杯七",
+  "seed": 2112837749,
+  "scene": "a figure gazing at seven cups floating in clouds, each filled with a different dream: jewels, a castle, a wreath, a dragon, a veiled glowing figure. The suit emblem is ornate golden chalices; mood of water, emotion and love, sea blue and pearl tones within the palette"
+ },
+ "cups_08": {
+  "name": "聖杯八",
+  "seed": 6882938,
+  "scene": "a cloaked traveler walking away at night toward mountains, leaving eight stacked cups behind under an eclipsed moon. The suit emblem is ornate golden chalices; mood of water, emotion and love, sea blue and pearl tones within the palette"
+ },
+ "cups_09": {
+  "name": "聖杯九",
+  "seed": 1763453945,
+  "scene": "a contented man seated with folded arms before a curved shelf of nine golden cups. The suit emblem is ornate golden chalices; mood of water, emotion and love, sea blue and pearl tones within the palette"
+ },
+ "cups_10": {
+  "name": "聖杯十",
+  "seed": 1767886733,
+  "scene": "a happy family under a rainbow of ten cups, two children dancing, a cottage by a river. The suit emblem is ornate golden chalices; mood of water, emotion and love, sea blue and pearl tones within the palette"
+ },
+ "cups_12": {
+  "name": "聖杯騎士",
+  "seed": 617463052,
+  "scene": "a graceful knight on a calm white horse holding out a golden cup, a gentle river. The suit emblem is ornate golden chalices; mood of water, emotion and love, sea blue and pearl tones within the palette"
+ },
+ "cups_13": {
+  "name": "聖杯皇后",
+  "seed": 933297303,
+  "scene": "a gentle queen on a throne at the water's edge contemplating an ornate covered chalice. The suit emblem is ornate golden chalices; mood of water, emotion and love, sea blue and pearl tones within the palette"
+ },
+ "cups_11": {
+  "name": "聖杯侍從",
+  "seed": 1719669127,
+  "scene": "a young page by the sea holding a cup from which a small fish peeks out. The suit emblem is ornate golden chalices; mood of water, emotion and love, sea blue and pearl tones within the palette"
+ },
+ "cups_14": {
+  "name": "聖杯國王",
+  "seed": 1359630105,
+  "scene": "a calm king on a throne floating on a rough sea holding a cup and a scepter, a ship and a leaping fish. The suit emblem is ornate golden chalices; mood of water, emotion and love, sea blue and pearl tones within the palette"
+ },
+ "swords_03": {
+  "name": "寶劍三",
+  "seed": 1100268418,
+  "scene": "a red heart pierced by three swords under storm clouds and rain. The suit emblem is silver swords with gold hilts; mood of air, intellect and conflict, cool silver and storm grey tones within the palette"
+ },
+ "swords_05": {
+  "name": "寶劍五",
+  "seed": 1872840637,
+  "scene": "a smug man collecting swords on a windy shore while two defeated figures walk away, five swords. The suit emblem is silver swords with gold hilts; mood of air, intellect and conflict, cool silver and storm grey tones within the palette"
+ },
+ "swords_01": {
+  "name": "寶劍Ace",
+  "seed": 2022081333,
+  "scene": "a single hand from a cloud gripping an upright silver sword crowned with a golden crown and olive branches, mountains. The suit emblem is silver swords with gold hilts; mood of air, intellect and conflict, cool silver and storm grey tones within the palette"
+ },
+ "swords_06": {
+  "name": "寶劍六",
+  "seed": 386769011,
+  "scene": "a boatman ferrying a woman and child across calm water toward a far shore, six swords standing in the boat. The suit emblem is silver swords with gold hilts; mood of air, intellect and conflict, cool silver and storm grey tones within the palette"
+ },
+ "swords_02": {
+  "name": "寶劍二",
+  "seed": 2135352797,
+  "scene": "a blindfolded woman sitting by the sea at night holding two crossed swords over her chest, crescent moon. The suit emblem is silver swords with gold hilts; mood of air, intellect and conflict, cool silver and storm grey tones within the palette"
+ },
+ "swords_04": {
+  "name": "寶劍四",
+  "seed": 1474921373,
+  "scene": "a knight effigy lying in prayer on a tomb in a quiet chapel, three swords on the wall and one beneath, stained glass. The suit emblem is silver swords with gold hilts; mood of air, intellect and conflict, cool silver and storm grey tones within the palette"
+ },
+ "swords_07": {
+  "name": "寶劍七",
+  "seed": 966816224,
+  "scene": "a man sneaking away from a camp carrying five swords, two swords left planted in the ground. The suit emblem is silver swords with gold hilts; mood of air, intellect and conflict, cool silver and storm grey tones within the palette"
+ },
+ "swords_08": {
+  "name": "寶劍八",
+  "seed": 135169233,
+  "scene": "a blindfolded woman loosely bound standing among eight swords stuck in the ground, a castle on a cliff. The suit emblem is silver swords with gold hilts; mood of air, intellect and conflict, cool silver and storm grey tones within the palette"
+ },
+ "swords_09": {
+  "name": "寶劍九",
+  "seed": 1907177997,
+  "scene": "a person sitting up in bed at night with face in hands, nine swords lined on the dark wall. The suit emblem is silver swords with gold hilts; mood of air, intellect and conflict, cool silver and storm grey tones within the palette"
+ },
+ "swords_11": {
+  "name": "寶劍侍從",
+  "seed": 1752512596,
+  "scene": "a vigilant young page on a windy hill holding a sword upright, birds and clouds. The suit emblem is silver swords with gold hilts; mood of air, intellect and conflict, cool silver and storm grey tones within the palette"
+ },
+ "swords_12": {
+  "name": "寶劍騎士",
+  "seed": 671702948,
+  "scene": "a knight charging at full speed into the wind on a white horse with sword raised, storm clouds. The suit emblem is silver swords with gold hilts; mood of air, intellect and conflict, cool silver and storm grey tones within the palette"
+ },
+ "swords_13": {
+  "name": "寶劍皇后",
+  "seed": 1506721396,
+  "scene": "a stern queen on a throne in the clouds holding an upright sword, one hand extended, butterflies. The suit emblem is silver swords with gold hilts; mood of air, intellect and conflict, cool silver and storm grey tones within the palette"
+ },
+ "pentacles_02": {
+  "name": "星幣二",
+  "seed": 1119120259,
+  "scene": "a young juggler dancing while balancing two golden coins within an infinity ribbon, ships on rolling waves. The suit emblem is golden coins engraved with a five-pointed star; mood of earth, wealth and work, warm green and ochre tones within the palette"
+ },
+ "swords_14": {
+  "name": "寶劍國王",
+  "seed": 584037356,
+  "scene": "a just king seated in the clouds holding an upright sword, butterflies and crescent moons on his throne. The suit emblem is silver swords with gold hilts; mood of air, intellect and conflict, cool silver and storm grey tones within the palette"
+ },
+ "pentacles_01": {
+  "name": "星幣Ace",
+  "seed": 813799458,
+  "scene": "a single hand from a cloud holding a large golden star coin over a blooming garden with an archway. The suit emblem is golden coins engraved with a five-pointed star; mood of earth, wealth and work, warm green and ochre tones within the palette"
+ },
+ "pentacles_04": {
+  "name": "星幣四",
+  "seed": 456569177,
+  "scene": "a man seated on a stool clutching one coin, one on his head and two under his feet, a city behind. The suit emblem is golden coins engraved with a five-pointed star; mood of earth, wealth and work, warm green and ochre tones within the palette"
+ },
+ "pentacles_03": {
+  "name": "星幣三",
+  "seed": 2104870956,
+  "scene": "a stonemason working in a cathedral discussing plans with a monk and a noble, three coins carved into the arch. The suit emblem is golden coins engraved with a five-pointed star; mood of earth, wealth and work, warm green and ochre tones within the palette"
+ },
+ "pentacles_05": {
+  "name": "星幣五",
+  "seed": 1986958104,
+  "scene": "two poor travelers in the snow passing a lit stained glass window showing five coins. The suit emblem is golden coins engraved with a five-pointed star; mood of earth, wealth and work, warm green and ochre tones within the palette"
+ },
+ "pentacles_07": {
+  "name": "星幣七",
+  "seed": 1422853833,
+  "scene": "a farmer leaning on his hoe looking at seven golden coins growing on a lush green bush. The suit emblem is golden coins engraved with a five-pointed star; mood of earth, wealth and work, warm green and ochre tones within the palette"
+ },
+ "pentacles_08": {
+  "name": "星幣八",
+  "seed": 1258405923,
+  "scene": "a craftsman at a workbench carefully engraving coins, eight finished coins displayed. The suit emblem is golden coins engraved with a five-pointed star; mood of earth, wealth and work, warm green and ochre tones within the palette"
+ },
+ "pentacles_06": {
+  "name": "星幣六",
+  "seed": 321287991,
+  "scene": "a merchant weighing coins on golden scales and giving alms to two kneeling people, six coins. The suit emblem is golden coins engraved with a five-pointed star; mood of earth, wealth and work, warm green and ochre tones within the palette"
+ },
+ "pentacles_09": {
+  "name": "星幣九",
+  "seed": 1506418064,
+  "scene": "an elegant woman in a lush vineyard with a falcon on her gloved hand, nine golden coins among the vines. The suit emblem is golden coins engraved with a five-pointed star; mood of earth, wealth and work, warm green and ochre tones within the palette"
+ },
+ "pentacles_10": {
+  "name": "星幣十",
+  "seed": 506031319,
+  "scene": "an old patriarch with his family and dogs under a grand archway, ten coins arranged in a pattern. The suit emblem is golden coins engraved with a five-pointed star; mood of earth, wealth and work, warm green and ochre tones within the palette"
+ },
+ "pentacles_11": {
+  "name": "星幣侍從",
+  "seed": 15724392,
+  "scene": "a studious young page in a green field holding up a single golden coin and studying it. The suit emblem is golden coins engraved with a five-pointed star; mood of earth, wealth and work, warm green and ochre tones within the palette"
+ },
+ "pentacles_13": {
+  "name": "星幣皇后",
+  "seed": 1675540625,
+  "scene": "a nurturing queen on a throne in a flowering garden cradling a golden coin, a rabbit nearby. The suit emblem is golden coins engraved with a five-pointed star; mood of earth, wealth and work, warm green and ochre tones within the palette"
+ },
+ "pentacles_12": {
+  "name": "星幣騎士",
+  "seed": 264832090,
+  "scene": "a steady knight on a still black horse holding a golden coin, a plowed field. The suit emblem is golden coins engraved with a five-pointed star; mood of earth, wealth and work, warm green and ochre tones within the palette"
+ },
+ "pentacles_14": {
+  "name": "星幣國王",
+  "seed": 1189757013,
+  "scene": "a prosperous king on a throne decorated with bulls and grapevines holding a golden coin, a castle. The suit emblem is golden coins engraved with a five-pointed star; mood of earth, wealth and work, warm green and ochre tones within the palette"
+ },
+ "major_15": {
+  "name": "惡魔",
+  "seed": 519227829,
+  "scene": "a mythical horned satyr king seated on a dark stone pedestal under a night sky, two small figures below tied with loose golden ribbons they could easily slip off, a smoky torch, symbolic of temptation and attachment, a major arcana card with a sense of grandeur and destiny"
+ },
+ "swords_10": {
+  "name": "寶劍十",
+  "seed": 1140426623,
+  "scene": "ten silver swords standing planted in the sand of a calm shore at dawn beside an empty fallen cloak, no people, a calm golden sunrise breaking on the horizon, symbolic of an ending and a new day. The suit emblem is silver swords with gold hilts; mood of air, intellect and conflict, cool silver and storm grey tones within the palette"
+ }
+}

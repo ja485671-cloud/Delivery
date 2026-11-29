@@ -1,0 +1,715 @@
+{
+ "chart": {
+  "normalized_input": {
+   "question_type": "事業",
+   "question_goal": "年底前該不該換工作？",
+   "calendar_type": "solar",
+   "ruleset": "mainline-cn-v1",
+   "timezone": "Asia/Taipei",
+   "country": "臺灣",
+   "city": "臺北",
+   "used_now": false,
+   "original_time_input": "2026-11-29 14:12"
+  },
+  "calendar": {
+   "solar": {
+    "ymd_hms": "2026-11-29 14:12:00",
+    "timezone": "Asia/Taipei"
+   },
+   "lunar": {
+    "year": 2026,
+    "month": 10,
+    "day": 21,
+    "month_text": "十",
+    "day_text": "廿一",
+    "is_leap_month": false
+   },
+   "jieqi": {
+    "active_jie": "小雪",
+    "active_jie_started_at": "2026-11-22 15:23:21",
+    "next_jie": "大雪",
+    "next_jie_at": "2026-12-07 10:52:32"
+   }
+  },
+  "ganzhi": {
+   "year": "丙午",
+   "month": "己亥",
+   "day": "丁未",
+   "time": "丁未",
+   "day_xun_exact": "甲辰",
+   "day_xunkong_exact": "寅卯",
+   "time_xun": "甲辰",
+   "time_xunkong": "寅卯"
+  },
+  "ruleset": {
+   "id": "mainline-cn-v1",
+   "name": "時家轉盤奇門（大陸默認）",
+   "timezone_default": "Asia/Shanghai",
+   "dun_type_rule": "冬至到芒種用陽遁，夏至到大雪用陰遁，按當前所處二十四節氣（含中氣）判定。",
+   "yuan_rule": "按日干支所在六十甲子序列，每 5 日一元，循環上元/中元/下元。",
+   "ju_rule": "按當前節氣和三元，從固定定局表取局數。",
+   "zhifu_zhishi_rule": "值符隨時乾落宮；值使從旬首地盤宮起逐時沿九宮數序移宮（陽順陰逆，中五寄坤），二者分別移宮。",
+   "center_hosting_rule": "中宮地盤幹寄坤；天禽與中幹隨天芮轉到天芮所落之宮。",
+   "yima_rule": "hour_yima 取時支三合局驛馬，day_yima 取日支三合局驛馬，分別輸出。"
+  },
+  "chart": {
+   "dun_type": "陰遁",
+   "yuan": "下元",
+   "ju_number": 2,
+   "xunshou": "甲辰",
+   "hidden_yi": "壬",
+   "kongwang": [
+    "寅",
+    "卯"
+   ],
+   "kongwang_palaces": [
+    3,
+    8
+   ],
+   "day_kongwang": [
+    "寅",
+    "卯"
+   ],
+   "day_kongwang_palaces": [
+    3,
+    8
+   ],
+   "time_stem_visible": "丁",
+   "day_stem": {
+    "stem": "丁",
+    "raw_palace": 5,
+    "palace": 2,
+    "note": null
+   },
+   "year_stem": {
+    "stem": "丙",
+    "raw_palace": 4,
+    "palace": 4,
+    "note": null
+   },
+   "month_stem": {
+    "stem": "己",
+    "raw_palace": 1,
+    "palace": 1,
+    "note": null
+   },
+   "hour_yima": {
+    "branch": "巳",
+    "palace": 4,
+    "source_branch": "未"
+   },
+   "day_yima": {
+    "branch": "巳",
+    "palace": 4,
+    "source_branch": "未"
+   },
+   "zhifu": {
+    "star": "天柱",
+    "palace": 2
+   },
+   "zhishi": {
+    "door": "驚門",
+    "palace": 4,
+    "raw_palace": 4,
+    "hours_from_xunshou": 3
+   },
+   "center_hosting": {
+    "hosted_star": "天禽",
+    "center_stem": "丁",
+    "earth_host_palace": 2,
+    "sky_palace": 9,
+    "follows_star": "天芮"
+   },
+   "door_index": {
+    "杜門": 1,
+    "休門": 2,
+    "死門": 3,
+    "驚門": 4,
+    "傷門": 6,
+    "生門": 7,
+    "景門": 8,
+    "開門": 9
+   },
+   "star_index": {
+    "天任": 1,
+    "天柱": 2,
+    "天輔": 3,
+    "天英": 4,
+    "天蓬": 6,
+    "天心": 7,
+    "天沖": 8,
+    "天芮": 9,
+    "天禽": 9
+   },
+   "detected_patterns": [
+    {
+     "name": "門受制",
+     "palace": 2,
+     "detail": "休門(水)受坤宮(土)克",
+     "nature": "兇"
+    },
+    {
+     "name": "門受制",
+     "palace": 3,
+     "detail": "死門(土)受震宮(木)克",
+     "nature": "中"
+    },
+    {
+     "name": "門迫",
+     "palace": 4,
+     "detail": "驚門(金)克巽宮(木)",
+     "nature": "兇"
+    },
+    {
+     "name": "門受制",
+     "palace": 6,
+     "detail": "傷門(木)受乾宮(金)克",
+     "nature": "中"
+    },
+    {
+     "name": "三奇配吉門",
+     "palace": 9,
+     "detail": "丁+開門",
+     "nature": "吉"
+    },
+    {
+     "name": "門受制",
+     "palace": 9,
+     "detail": "開門(金)受離宮(火)克",
+     "nature": "兇"
+    }
+   ],
+   "grid_order": [
+    4,
+    9,
+    2,
+    3,
+    5,
+    7,
+    8,
+    1,
+    6
+   ],
+   "palaces": [
+    {
+     "palace": 1,
+     "name": "坎宮",
+     "direction": "北",
+     "trigram": "坎",
+     "element": "水",
+     "earth_stem": "己",
+     "sky_stem": "辛",
+     "sky_stems": [
+      "辛"
+     ],
+     "stem_relation": "地生天",
+     "hosted_sky_stem": null,
+     "hosted_stem_relation": null,
+     "star": "天任",
+     "hosted_star": null,
+     "star_element": "土",
+     "star_palace_relation": "克",
+     "door": "杜門",
+     "door_element": "木",
+     "door_palace_relation": "被生",
+     "god": "玄武",
+     "is_center": false,
+     "hosts_center": false,
+     "hosts_center_sky": false,
+     "hosting_note": null
+    },
+    {
+     "palace": 2,
+     "name": "坤宮",
+     "direction": "西南",
+     "trigram": "坤",
+     "element": "土",
+     "earth_stem": "戊",
+     "sky_stem": "壬",
+     "sky_stems": [
+      "壬"
+     ],
+     "stem_relation": "地克天",
+     "hosted_sky_stem": null,
+     "hosted_stem_relation": null,
+     "star": "天柱",
+     "hosted_star": null,
+     "star_element": "金",
+     "star_palace_relation": "被生",
+     "door": "休門",
+     "door_element": "水",
+     "door_palace_relation": "被克",
+     "god": "值符",
+     "is_center": false,
+     "hosts_center": true,
+     "hosts_center_sky": false,
+     "hosting_note": "地盤寄坤：承載中五地盤幹"
+    },
+    {
+     "palace": 3,
+     "name": "震宮",
+     "direction": "東",
+     "trigram": "震",
+     "element": "木",
+     "earth_stem": "乙",
+     "sky_stem": "丙",
+     "sky_stems": [
+      "丙"
+     ],
+     "stem_relation": "地生天",
+     "hosted_sky_stem": null,
+     "hosted_stem_relation": null,
+     "star": "天輔",
+     "hosted_star": null,
+     "star_element": "木",
+     "star_palace_relation": "比和",
+     "door": "死門",
+     "door_element": "土",
+     "door_palace_relation": "被克",
+     "god": "六合",
+     "is_center": false,
+     "hosts_center": false,
+     "hosts_center_sky": false,
+     "hosting_note": null
+    },
+    {
+     "palace": 4,
+     "name": "巽宮",
+     "direction": "東南",
+     "trigram": "巽",
+     "element": "木",
+     "earth_stem": "丙",
+     "sky_stem": "庚",
+     "sky_stems": [
+      "庚"
+     ],
+     "stem_relation": "地克天",
+     "hosted_sky_stem": null,
+     "hosted_stem_relation": null,
+     "star": "天英",
+     "hosted_star": null,
+     "star_element": "火",
+     "star_palace_relation": "被生",
+     "door": "驚門",
+     "door_element": "金",
+     "door_palace_relation": "克",
+     "god": "太陰",
+     "is_center": false,
+     "hosts_center": false,
+     "hosts_center_sky": false,
+     "hosting_note": null
+    },
+    {
+     "palace": 5,
+     "name": "中宮",
+     "direction": "中",
+     "trigram": "中",
+     "element": "土",
+     "earth_stem": "丁",
+     "sky_stem": null,
+     "sky_stems": [],
+     "stem_relation": null,
+     "hosted_sky_stem": null,
+     "hosted_stem_relation": null,
+     "star": null,
+     "hosted_star": null,
+     "star_element": null,
+     "star_palace_relation": null,
+     "door": null,
+     "door_element": null,
+     "door_palace_relation": null,
+     "god": null,
+     "is_center": true,
+     "hosts_center": false,
+     "hosts_center_sky": false,
+     "hosting_note": "中宮地盤丁寄坤，天禽隨天芮轉出"
+    },
+    {
+     "palace": 6,
+     "name": "乾宮",
+     "direction": "西北",
+     "trigram": "乾",
+     "element": "金",
+     "earth_stem": "癸",
+     "sky_stem": "己",
+     "sky_stems": [
+      "己"
+     ],
+     "stem_relation": "天克地",
+     "hosted_sky_stem": null,
+     "hosted_stem_relation": null,
+     "star": "天蓬",
+     "hosted_star": null,
+     "star_element": "水",
+     "star_palace_relation": "被生",
+     "door": "傷門",
+     "door_element": "木",
+     "door_palace_relation": "被克",
+     "god": "九地",
+     "is_center": false,
+     "hosts_center": false,
+     "hosts_center_sky": false,
+     "hosting_note": null
+    },
+    {
+     "palace": 7,
+     "name": "兌宮",
+     "direction": "西",
+     "trigram": "兌",
+     "element": "金",
+     "earth_stem": "壬",
+     "sky_stem": "癸",
+     "sky_stems": [
+      "癸"
+     ],
+     "stem_relation": "比和",
+     "hosted_sky_stem": null,
+     "hosted_stem_relation": null,
+     "star": "天心",
+     "hosted_star": null,
+     "star_element": "金",
+     "star_palace_relation": "比和",
+     "door": "生門",
+     "door_element": "土",
+     "door_palace_relation": "生",
+     "god": "九天",
+     "is_center": false,
+     "hosts_center": false,
+     "hosts_center_sky": false,
+     "hosting_note": null
+    },
+    {
+     "palace": 8,
+     "name": "艮宮",
+     "direction": "東北",
+     "trigram": "艮",
+     "element": "土",
+     "earth_stem": "辛",
+     "sky_stem": "乙",
+     "sky_stems": [
+      "乙"
+     ],
+     "stem_relation": "地克天",
+     "hosted_sky_stem": null,
+     "hosted_stem_relation": null,
+     "star": "天沖",
+     "hosted_star": null,
+     "star_element": "木",
+     "star_palace_relation": "克",
+     "door": "景門",
+     "door_element": "火",
+     "door_palace_relation": "生",
+     "god": "白虎",
+     "is_center": false,
+     "hosts_center": false,
+     "hosts_center_sky": false,
+     "hosting_note": null
+    },
+    {
+     "palace": 9,
+     "name": "離宮",
+     "direction": "南",
+     "trigram": "離",
+     "element": "火",
+     "earth_stem": "庚",
+     "sky_stem": "戊",
+     "sky_stems": [
+      "戊",
+      "丁"
+     ],
+     "stem_relation": "天生地",
+     "hosted_sky_stem": "丁",
+     "hosted_stem_relation": "天克地",
+     "star": "天芮",
+     "hosted_star": "天禽",
+     "star_element": "土",
+     "star_palace_relation": "被生",
+     "door": "開門",
+     "door_element": "金",
+     "door_palace_relation": "被克",
+     "god": "螣蛇",
+     "is_center": false,
+     "hosts_center": false,
+     "hosts_center_sky": true,
+     "hosting_note": "天盤隨轉：天禽與中幹丁隨天芮落此宮"
+    }
+   ]
+  },
+  "warnings": [
+   "本規則集中宮相關判斷一律寄坤處理。"
+  ]
+ },
+ "profile": {
+  "name": "小明"
+ },
+ "answers": [
+  {
+   "id": "options",
+   "question": "眼前有哪幾條路",
+   "answer": "留在現在的公司，或跳槽到新創"
+  }
+ ],
+ "reading": {
+  "lines": [
+   {
+    "say": "小明，這局是「待時」。新創這條路是真機會，但條件還沒到位；年底前可以談、可以把聘書簽定，辭呈先別遞，最佳定案在冬至後的十二月二十四、二十五日。",
+    "highlight": [],
+    "expression": "stare_board"
+   },
+   {
+    "say": "開門落離九宮配丁奇，機會正往你坤宮靠，但門受剋，同宮螣蛇、天芮，承諾有虛、對方體質要查；你和值符同守坤二宮，留下穩卻悶，休門受制、天柱帶口舌。",
+    "highlight": [
+     "door:開門",
+     "palace:9",
+     "god:螣蛇",
+     "star:天芮",
+     "palace:2",
+     "god:值符",
+     "door:休門",
+     "star:天柱"
+    ],
+    "expression": "point"
+   },
+   {
+    "say": "值使驚門落巽四宮，又逢驛馬、門迫，現在貿然出兵，只會倉促受驚、臨陣變卦。先佈局，再出手。",
+    "highlight": [
+     "door:驚門",
+     "palace:4"
+    ],
+    "expression": "fan"
+   },
+   {
+    "say": "這局起在小雪未時，陰遁二局；值符天柱是主帥，守坤二宮，值使驚門主事在巽四宮，東、東北兩方逢空亡，力量落空。",
+    "highlight": [
+     "god:值符",
+     "star:天柱",
+     "palace:2",
+     "door:驚門",
+     "palace:4",
+     "palace:3",
+     "palace:8"
+    ],
+    "expression": "stare_board"
+   },
+   {
+    "say": "整盤八門有五門受制，想動卻被環境壓著，只有西方生門真正順暢。這不是衝刺的盤，是佈局的盤，條件談到位，一次出手。",
+    "highlight": [
+     "door:生門",
+     "palace:7"
+    ],
+    "expression": "fan"
+   },
+   {
+    "say": "問換工作，主看開門，它管職位與新局。開門屬金落離火被剋，但天盤丁火剋地盤庚金，你這把火壓得住底下的阻力，過去站得穩；戊生庚，資金撐著。",
+    "highlight": [
+     "door:開門",
+     "palace:9"
+    ],
+    "expression": "stare_board"
+   },
+   {
+    "say": "天芮是管病灶的星，這家新創制度和流程沒跑順，先問清楚；同宮天禽是穩定之星，看創辦人和主力產品，那是它可靠的核心。螣蛇管虛驚多變，期權、升遷全部落成文字才算數。",
+    "highlight": [
+     "star:天芮",
+     "god:螣蛇",
+     "palace:9"
+    ],
+    "expression": "raise_brow"
+   },
+   {
+    "say": "你這邊，主帥值符就站在你身旁，現在公司有分量、有人挺，這是你談判的底牌，別輕易丟。",
+    "highlight": [
+     "god:值符",
+     "palace:2"
+    ],
+    "expression": "point"
+   },
+   {
+    "say": "但休門被坤土所剋，越待越悶；天柱帶閒話與裁減。天盤壬水被地盤戊土框住，你的能力正被結構卡著，流不出去。",
+    "highlight": [
+     "door:休門",
+     "star:天柱",
+     "palace:2"
+    ],
+    "expression": "fan"
+   },
+   {
+    "say": "時干丁，就是你問的這件事，它跟著天芮飛到離九宮，正好和開門同宮。白話說，換工作這件事連同你的心思，早就掛在新機會上了。",
+    "highlight": [
+     "palace:9",
+     "door:開門",
+     "star:天芮"
+    ],
+    "expression": "stare_board"
+   },
+   {
+    "say": "盤上清楚分兩塊，坤宮守舊、離宮開新，跟你眼前的兩條路完全吻合。離火生坤土，新機會在補你；你的丁火剋開門金，這份工作你駕馭得住，不會被它吞掉。",
+    "highlight": [
+     "palace:2",
+     "palace:9",
+     "door:開門"
+    ],
+    "expression": "point"
+   },
+   {
+    "say": "兩條路的判斷很清楚：坤宮現職，拿來當退路和談判籌碼，不是長期最好的位置；離宮新創是助力，但條件先綁死再去。",
+    "highlight": [
+     "palace:2",
+     "god:值符",
+     "palace:9",
+     "door:開門"
+    ],
+    "expression": "point"
+   },
+   {
+    "say": "真正要盯的是錢。生門落兌七宮西方，配天心、九天，全盤最順；可是離火剋兌金，跳過去現金容易被壓，底薪和其他獎酬分開談，別只聽總包。",
+    "highlight": [
+     "palace:7",
+     "door:生門",
+     "star:天心",
+     "god:九天"
+    ],
+    "expression": "stare_board"
+   },
+   {
+    "say": "年干丙代表高層與大環境，落在巽四宮，驚門門迫、太陰、驛馬全擠在一起，暗流在動，私下風聲比公開消息多，這正是你最近心裡不安的來源。",
+    "highlight": [
+     "palace:4",
+     "door:驚門",
+     "god:太陰"
+    ],
+    "expression": "raise_brow"
+   },
+   {
+    "say": "月干己代表同事同輩，落在坎一宮北方，杜門加玄武，杜門管封閉，玄武管暗中盤算，換工作的事，定案前一個字都別在公司講。",
+    "highlight": [
+     "palace:1",
+     "door:杜門",
+     "god:玄武"
+    ],
+    "expression": "stare_board"
+   },
+   {
+    "say": "還有，六合是管合作約定的神，落在震三宮正逢空亡，口頭承諾很容易落空，一切以書面為準。",
+    "highlight": [
+     "palace:3",
+     "god:六合"
+    ],
+    "expression": "point"
+   },
+   {
+    "say": "八門排下來，全盤真正暢通的只有西方生門；南方開門可以走，但要打折看。東北景門空亡帶白虎，聘書細節要逐條核對。",
+    "highlight": [
+     "door:生門",
+     "palace:7",
+     "door:開門",
+     "palace:9",
+     "door:景門",
+     "palace:8",
+     "god:白虎"
+    ],
+    "expression": "stare_board"
+   },
+   {
+    "say": "最該避開的是東南驚門，門剋宮，主驚擾和倉促決定；東方死門受制又空亡，那條路僵住不動，別往那裡押。",
+    "highlight": [
+     "door:驚門",
+     "palace:4",
+     "door:死門",
+     "palace:3"
+    ],
+    "expression": "point"
+   },
+   {
+    "say": "時間表這樣排：十二月六日前按兵不動，只蒐集情報、不表態；七日交大雪進子月，水制離火，開門阻力減輕，開始正式面談。九日丁巳日若有突發消息，先別當場答應。",
+    "highlight": [
+     "door:驚門",
+     "god:螣蛇",
+     "door:開門",
+     "palace:9",
+     "palace:4"
+    ],
+    "expression": "stare_board"
+   },
+   {
+    "say": "十二日、十三日申酉金旺，談薪資、要書面條件；冬至局轉陽遁，二十四、二十五日申時或酉時定案簽約最佳。三十、三十一日逢空亡別壓線，二十五日前拿不到書面，年底就留任，明春再戰。",
+    "highlight": [
+     "door:開門",
+     "palace:2"
+    ],
+    "expression": "point"
+   },
+   {
+    "say": "方位這樣用：面試、談待遇往西走，會議室坐偏西；找現在主管爭條件，選西南，值符在那，主管聽得進去；南方新機會可以去，但每句承諾都要落成文字。",
+    "highlight": [
+     "palace:7",
+     "door:生門",
+     "palace:2",
+     "god:值符",
+     "palace:9",
+     "door:開門"
+    ],
+    "expression": "point"
+   },
+   {
+    "say": "避開東南，最凶，壞消息多、壓力下易錯判；東和東北談事會僵住或落空；北方資訊不透明，小心只聽到片面說法。",
+    "highlight": [
+     "palace:4",
+     "door:驚門",
+     "palace:3",
+     "palace:8",
+     "palace:1",
+     "god:玄武"
+    ],
+    "expression": "stare_board"
+   },
+   {
+    "say": "三步走：十二月六日前沉住氣，公司裡不提離職，把職稱權責、底薪、獎金期權、試用期和對方資金狀況列成清單；七日起兩邊同時談，十二、十三日談待遇，也找現任主管聊明年位置。",
+    "highlight": [
+     "palace:9",
+     "star:天芮",
+     "god:螣蛇",
+     "palace:2",
+     "god:值符"
+    ],
+    "expression": "point"
+   },
+   {
+    "say": "二十四或二十五日申酉時出手，書面條件達標就簽，簽完再遞辭呈；不達標就留任，別為趕年底硬跳。命理是參考，判斷在你。這局，有解。",
+    "highlight": [
+     "palace:7",
+     "door:生門"
+    ],
+    "expression": "confident_smile"
+   }
+  ],
+  "report_markdown": "# 小明｜年底前該不該換工作？奇門遁甲斷局\n\n## 總論\n\n**這局是「待時」：新創這條路是真的機會，但條件還沒到位。年底前可以談、可以把 offer 簽定，不要先遞辭呈。最佳定案時間是冬至之後的 12 月 24、25 日。**\n\n主要依據有三點：\n\n1. **機會是真的，但帶著虛。** 事業的主用神開門落在離九宮，又配上丁奇，形成「三奇配吉門」；離宮的火也生你所在的坤宮，表示機會正往你身上靠。不過開門被離火所剋，吉力打了折扣；同宮還有螣蛇與天芮，對方的承諾會有虛的成分，公司體質也有待查的毛病。\n2. **留下來穩，但悶。** 你本人和值符同在坤二宮，現在的公司有靠山、有位置。可是休門受制，又坐著天柱星，待著不舒服，也容易有口舌是非。\n3. **現在就動，會倉促又受驚。** 值使驚門落在巽四宮，和驛馬同宮，而且門迫。這時候貿然變動，容易伴隨驚擾、壓力和臨時變卦。\n\n---\n\n## 這一局\n\n| 項目 | 內容 |\n|---|---|\n| 起局時間 | 2026 年 11 月 29 日 14:12（未時），台北 |\n| 節氣 | 小雪（12/7 交大雪） |\n| 遁局 | **陰遁二局**（下元） |\n| 值符（這一局的主帥） | **天柱星**，落坤二宮（西南） |\n| 值使（這一局主事的門） | **驚門**，落巽四宮（東南） |\n| 旬首 | 甲辰（遁在壬） |\n| 空亡（力量落空、虛而不實） | **寅、卯**，對應震三宮（東）、艮八宮（東北）；時辰和日子同空 |\n\n這一局的日干和時干都是「丁」。丁原本在中宮，依本門規則，中宮一律寄在坤二宮來看，所以下面說你「在坤宮」就是這個原因。\n\n**整體氣氛：** 八門裡有五個門受制或被迫，整盤是「想動，力氣卻被環境壓著」。唯一真正順暢的是西方的生門。所以這不是適合衝刺的盤，而是適合布局的盤。先把條件談到位，再一次到位地出手。\n\n---\n\n## 用神落宮\n\n### 主用神：開門（事業、開創的門）→ 離九宮（南）\n\n問換工作，主看開門，因為開門管事業、職位和新局。\n\n- **開門受制：** 開門屬金，離宮屬火，火剋金。這叫「門受制」，就是吉門被所在的環境壓住，好處會打折，推進時容易卡關。\n- **三奇配吉門（丁＋開門）：** 這是本局唯一成立的吉格。丁是三奇之一，代表轉機、靈感、貴人訊息。它配上開門，表示這個機會本身有亮點，值得認真談。\n- **天芮星：** 管問題、病灶的星。放在事業上，代表這家新創內部有制度不完整、流程沒跑順的地方，要事先問清楚。\n- **天禽星同宮：** 天禽是中宮的穩定之星，隨天芮轉到這裡。表示新創有一個相對穩的核心，例如創辦人或主力產品，可以從這點去判斷可不可靠。\n- **螣蛇：** 管虛驚、多變、說法不實的神。新創給的承諾，像未來的升遷、期權、願景，口頭上會講得很漂亮，要落成文字才算數。\n- **天地盤干：** 天盤是戊（資本、財）和丁，地盤是庚（阻礙、硬碰硬）。戊土生庚金，表示資金面撐著，但底下有阻力。丁火剋庚金，表示你這把火能壓住底下的阻礙，代表你有能力在那邊站穩。\n\n### 小明本人：日干丁 → 坤二宮（西南）\n\n- **值符同宮：** 主帥和你站在一起。你在現在的公司有分量、有人挺，這是你談判時的底牌。\n- **休門受制：** 休門是休養、安穩的門，屬水，被坤土所剋。代表你想安穩，安穩卻被壓著，留下來不是不行，是會越待越悶。\n- **天柱星：** 管口舌、破損的星。原公司這邊容易有閒話、人事摩擦，或某些東西被裁減、被拿掉。\n- **天盤壬、地盤戊（地剋天）：** 壬是流動的水，被戊土框住。這很像你現在的處境：能力流不出去，被結構卡住。\n\n### 時干丁（所問之事）：與開門同宮\n\n中五的丁和你的日干同是一個「丁」，它隨天芮飛到離九宮，正好和開門同宮。翻成白話：**換工作這件事，連同你的心思，其實已經掛在新機會上了。** 你說眼前就是「留下」或「去新創」兩條路，盤上剛好清楚分成兩塊：一塊是值符坐鎮的坤宮，一塊是開門所在的離宮，和你的狀況完全吻合。\n\n### 兩宮的關係\n\n離宮（火）生坤宮（土），等於新機會在生你、補你，對你的發展是加分的。日干丁剋開門金，代表你駕馭得了這份工作，不會被它吞掉。\n\n---\n\n## 各方處境\n\n### 留在現在的公司 → 坤二宮（西南）：靠山穩，但會悶\n\n- 優點：值符在這裡，有主管或高層撐你，位置不會說沒就沒。\n- 缺點：休門受制加天柱星，安逸感是假的。口舌、內部摩擦會讓你越來越不想待。\n- 判斷：**可以當退路和談判籌碼，但不是長期最好的位置。**\n\n### 跳槽到新創 → 離九宮（南）：有發展，要查證\n\n- 優點：開門配丁奇，離火生你，發展性和舞台都比原公司大。\n- 缺點：開門受制、天芮、螣蛇，代表這家公司有虛、有病、會變。\n- 判斷：**是助力，但要先把條件綁死再去。**\n\n### 待遇與財源 → 生門（兌七宮，西）：這是要特別盯的地方\n\n生門在兌七宮，配天心星（謀略、決策）和九天（高遠、擴張），星門都旺，是全盤最順的一宮。\n\n問題出在宮位之間：**離宮（新創）的火剋兌宮（待遇）的金。** 翻成白話，跳到新創，現金待遇容易被壓，可能是底薪較低、用其他名目補。談判時要把現金和其他獎酬分開談清楚，不能只聽總包。\n\n### 大環境與高層 → 年干丙在巽四宮（東南）\n\n年干代表上級和大環境，它落在驚門門迫、太陰、驛馬的宮。代表高層或整體環境有變動的暗流，私下的風聲比公開的消息多。這也是你最近心裡不安的來源之一。\n\n### 同事與同輩 → 月干己在坎一宮（北）\n\n這一宮是杜門加玄武。杜門管封閉、保密，玄武管暗中盤算和資訊不透明。**換工作的事，在定案前一個字都不要在公司講。**\n\n### 空亡提醒：六合落空\n\n六合是管合作、約定的神，落在震三宮，正好空亡。所以口頭約定、口頭承諾落空的機率高，一切以書面為準。\n\n---\n\n## 吉門與凶門\n\n| 門 | 宮位／方位 | 狀態 | 意義 |\n|---|---|---|---|\n| **生門** | 兌七・西 | 最順（天心、九天） | 談待遇、談條件最有利的方向 |\n| **開門** | 離九・南 | 受制，但配丁奇 | 新機會所在，可以走，要先查證 |\n| **休門** | 坤二・西南 | 受制 | 原公司，穩但悶，適合拿來談籌碼 |\n| 景門 | 艮八・東北 | 空亡、白虎 | 文件、資訊有虛，offer 細節要逐條看 |\n| 驚門 | 巽四・東南 | **門迫**（門剋宮，凶） | 驚擾、壞消息、倉促決定 |\n| 杜門 | 坎一・北 | 玄武同宮 | 資訊被遮、有人暗中盤算 |\n| 傷門 | 乾六・西北 | 受制 | 衝突的力量被壓住，不至於大傷 |\n| 死門 | 震三・東 | 受制、空亡 | 僵住、沒有進展 |\n\n**結論：** 真正暢通的只有西方生門這條路。開門可走但要打折看。東南的驚門門迫是本局最該避開的一條。\n\n---\n\n## 應期\n\n你給的期限是年底前，這段時間可以這樣排：\n\n- **現在到 12/6（小雪、亥月尾）：不出手。** 值使驚門正在主事，螣蛇也在用神宮。這段時間只蒐集資訊、整理條件，不表態、不遞辭呈。\n- **12/7 交大雪，進入子月：開始正式面談。** 子月水旺，水剋火，壓在開門身上的離火被制住，開門的阻力會明顯減輕。\n- **12/9（丁巳日）：留意突然冒出的消息。** 這天是你的日干丁，又逢驛馬巳，可能是對方來電，也可能是公司有風聲。但驛馬宮是驚門門迫，**接到消息先不要當場答應。**\n- **12/12（庚申）、12/13（辛酉）：適合談薪資、要求書面條件。** 申酉屬金，正好幫開門加力。\n- **12/22 冬至：** 局轉陽遁，整體氣場換局，原本壓著的力量開始鬆動。\n- **12/24（壬申）、12/25（癸酉）：最佳定案、簽約日。** 這兩天水能制火，金能旺開門，最能補足這局的缺口。時辰選**申時（15:00–17:00）或酉時（17:00–19:00）**。\n- **不要壓線：** 12/30、12/31 是寅日和卯日，正好對應本局的空亡，這時才簽容易生變或落空。\n- **12/25 前的底線：** 如果新創到那時還給不出書面條件，**年底前就不換，留任。** 等明年春天、局勢更明朗再談。\n\n---\n\n## 方位\n\n**有利方向**\n\n- **西（生門・天心・九天）：** 談判、面試、談待遇的最佳方向。可以優先選在你所在位置西方的地點見面，或在會議室裡坐偏西的位置。\n- **西南（值符）：** 和現在的主管談話、爭取條件時用。值符在這邊，主管會願意聽你說。\n- **南（開門・丁奇）：** 新機會所在的方向，可以去，但每一句承諾都要求落成文字。\n\n**不利方向**\n\n- **東南（驚門門迫・太陰）：** 最凶。容易接到壞消息，也容易在壓力下做錯決定。\n- **東（死門・空亡）、東北（白虎・空亡）：** 談事容易僵住或落空。\n- **北（杜門・玄武）：** 資訊不透明，容易聽到片面說法。\n\n---\n\n## 策略總結\n\n1. **現在（到 12/6）：沉住氣，列清單。** 在公司不提離職的事。把新創必須寫進書面的條件列出來：職稱和權責、底薪、獎金或期權條款、試用期、公司目前的資金狀況與營運穩定度。天芮和螣蛇提醒你，這幾項最容易藏問題。\n2. **接下來（12/7–12/21）：兩邊同時談。** 正式和新創面談，12/12、12/13 談待遇，現金和其他獎酬分開談。同時找現在的主管聊明年的位置與發展，手上有底牌，談判才有底氣。\n3. **出手（12/24 或 12/25，申時或酉時）：照條件決定。** 新創的書面條件達標，就簽定，再遞辭呈，離職交接排在簽約之後。不達標就留任，不要為了趕年底硬跳。\n\n---\n\n局勢會隨時間流轉，盤面給的是方向，怎麼判斷、怎麼走，始終在你自己手上。",
+  "source": "claude"
+ },
+ "audio": [
+  "demo/qimen/01.mp3",
+  "demo/qimen/02.mp3",
+  "demo/qimen/03.mp3",
+  "demo/qimen/04.mp3",
+  "demo/qimen/05.mp3",
+  "demo/qimen/06.mp3",
+  "demo/qimen/07.mp3",
+  "demo/qimen/08.mp3",
+  "demo/qimen/09.mp3",
+  "demo/qimen/10.mp3",
+  "demo/qimen/11.mp3",
+  "demo/qimen/12.mp3",
+  "demo/qimen/13.mp3",
+  "demo/qimen/14.mp3",
+  "demo/qimen/15.mp3",
+  "demo/qimen/16.mp3",
+  "demo/qimen/17.mp3",
+  "demo/qimen/18.mp3",
+  "demo/qimen/19.mp3",
+  "demo/qimen/20.mp3",
+  "demo/qimen/21.mp3",
+  "demo/qimen/22.mp3",
+  "demo/qimen/23.mp3",
+  "demo/qimen/24.mp3"
+ ]
+}
