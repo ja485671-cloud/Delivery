@@ -1,0 +1,90 @@
+[
+ {
+  "N": 17,
+  "top": 12,
+  "speed": 0.6,
+  "cap": 13,
+  "trips": 2,
+  "last_up_min": 6.2,
+  "max_wait_min": 4.6,
+  "mean_wait_min": 2.3,
+  "max_queue": 16
+ },
+ {
+  "N": 17,
+  "top": 12,
+  "speed": 1.0,
+  "cap": 13,
+  "trips": 2,
+  "last_up_min": 4.5,
+  "max_wait_min": 3.3,
+  "mean_wait_min": 1.6,
+  "max_queue": 16
+ },
+ {
+  "N": 30,
+  "top": 12,
+  "speed": 0.6,
+  "cap": 13,
+  "trips": 3,
+  "last_up_min": 9.0,
+  "max_wait_min": 7.3,
+  "mean_wait_min": 3.6,
+  "max_queue": 29
+ },
+ {
+  "N": 30,
+  "top": 12,
+  "speed": 1.0,
+  "cap": 13,
+  "trips": 3,
+  "last_up_min": 6.7,
+  "max_wait_min": 5.4,
+  "mean_wait_min": 2.5,
+  "max_queue": 29
+ },
+ {
+  "N": 45,
+  "top": 12,
+  "speed": 0.6,
+  "cap": 13,
+  "trips": 4,
+  "last_up_min": 11.8,
+  "max_wait_min": 10.0,
+  "mean_wait_min": 5.1,
+  "max_queue": 44
+ },
+ {
+  "N": 45,
+  "top": 12,
+  "speed": 1.0,
+  "cap": 13,
+  "trips": 4,
+  "last_up_min": 8.9,
+  "max_wait_min": 7.4,
+  "mean_wait_min": 3.7,
+  "max_queue": 44
+ },
+ {
+  "N": 60,
+  "top": 12,
+  "speed": 0.6,
+  "cap": 13,
+  "trips": 5,
+  "last_up_min": 14.7,
+  "max_wait_min": 12.7,
+  "mean_wait_min": 6.7,
+  "max_queue": 59
+ },
+ {
+  "N": 60,
+  "top": 12,
+  "speed": 1.0,
+  "cap": 13,
+  "trips": 5,
+  "last_up_min": 11.1,
+  "max_wait_min": 9.4,
+  "mean_wait_min": 4.9,
+  "max_queue": 59
+ }
+]

@@ -82,6 +82,11 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #feed li{display:grid;grid-template-columns:40px 1fr;gap:6px;line-height:1.45}
 #feed li .num{color:var(--muted);font-size:11px;padding-top:1px}
 #feed li.hi span:last-child{color:var(--warn)}
+#chkList{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:12px}
+#chkList li{display:grid;grid-template-columns:40px 1fr;gap:6px;line-height:1.45;cursor:pointer;padding:3px 4px;border-radius:6px}
+#chkList li:hover{background:var(--panel-2)}#chkList li.live{background:rgba(239,97,88,.08)}
+#chkList li .num{color:var(--muted);font-size:11px;padding-top:1px}
+.sel{background:var(--ink);color:var(--fg);font-size:12.5px;padding:5px 8px}
 .big{font-family:var(--f-num);font-size:30px;font-weight:700;line-height:1}
 .prog{display:flex;flex-direction:column;gap:8px}
 .pitem{display:grid;grid-template-columns:1fr auto;gap:2px 8px;font-size:12.5px;align-items:center}
@@ -177,10 +182,12 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   <div class="clock"><span class="time" id="clk">09:20</span><span class="badge">模擬</span></div>
   <div class="ctrls">
     <div class="seg" role="group" aria-label="模擬速度">
-      <button data-speed="0" title="暫停">❚❚</button><button data-speed="30">×30</button><button data-speed="60" class="on">×60</button><button data-speed="240">×240</button>
+      <button data-speed="0" title="暫停">❚❚</button><button data-speed="1" title="實際速度">×1</button><button data-speed="10" class="on">×10</button><button data-speed="60">×60</button><button data-speed="240">×240</button>
     </div>
     <button id="btnNet" class="ghost on" title="顯示或隱藏安全網">安全網</button>
     <button id="btnNb" class="ghost on" title="顯示或隱藏鄰房">鄰房</button>
+    <button id="btnChk" class="ghost on" title="在 3D 上標出衝突">衝突</button>
+    <select id="cutSel" class="ghost sel" aria-label="剖切樓層" title="只看這層以下"><option value="0">全棟</option></select>
     <button id="btnView" class="ghost">回到全景</button>
     <button id="btnL" class="ghost narrow">現場</button>
     <button id="btnR" class="ghost narrow">工進</button>
@@ -202,6 +209,23 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
       <span>作業半徑</span><b class="num" id="crR">— m</b>
       <span>吊鉤高度</span><b class="num" id="crH">— m</b>
     </div>
+  </section>
+  <section class="sec">
+    <h3>施工電梯 SC200 <span class="chip" id="hoSt">待命</span></h3>
+    <div class="kv">
+      <span>位置</span><b class="num" id="hoPos">1F</b>
+      <span>車廂</span><b class="num" id="hoCar">0 / 13</b>
+      <span>排隊</span><b class="num" id="hoQ">—</b>
+      <span>今日最長等候</span><b class="num" id="hoMax">—</b>
+      <span>平均等候</span><b class="num" id="hoAvg">—</b>
+      <span>早上全員上樓</span><b class="num" id="hoMorn">—</b>
+      <span>停靠樓層</span><b id="hoTop">—</b>
+    </div>
+  </section>
+  <section class="sec">
+    <h3>衝突檢查 <em class="num" id="chkCount">—</em></h3>
+    <div id="chkChips" style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px"></div>
+    <ul id="chkList"></ul>
   </section>
   <section class="sec">
     <h3>抽查紀錄 <em class="num" id="chkStat">0 次 · 抓到 0</em></h3>
@@ -258,7 +282,8 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+  "@dimforge/rapier3d-compat": "https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.12.0/rapier.es.js"
 } }
 </script>
 <script type="module">
@@ -357,7 +382,7 @@ function setInst(mesh,i,p,s,r){tmpE.set(r?r[0]:0,r?r[1]:0,r?r[2]:0);tmpQ.setFrom
 function instBoxes(list,mat,{cast=true,recv=true,parent=scene,cap=0}={}){
   const mesh=new THREE.InstancedMesh(unitBox,mat,Math.max(1,cap||list.length));
   list.forEach((b,i)=>setInst(mesh,i,b.p,b.s,b.r)); mesh.count=list.length;
-  mesh.castShadow=cast; mesh.receiveShadow=recv; mesh.instanceMatrix.needsUpdate=true; parent.add(mesh); return mesh;
+  mesh.castShadow=cast; mesh.receiveShadow=recv; mesh.frustumCulled=false; mesh.instanceMatrix.needsUpdate=true; parent.add(mesh); return mesh;
 }
 function box(w,h,d,mat,x,y,z,parent=scene,cast=true){const m=new THREE.Mesh(unitBox,mat);m.scale.set(w,h,d);m.position.set(x,y,z);m.castShadow=cast;m.receiveShadow=true;parent.add(m);return m;}
 function polyShape(pts,holes=[]){const s=new THREE.Shape();pts.forEach((p,i)=>i?s.lineTo(p[0],p[1]):s.moveTo(p[0],p[1]));s.closePath();
@@ -593,10 +618,10 @@ function buildScaffold(poly,y0,y1,parent){const posts=[],ledg=[],planks=[],brace
   for(let k=0;k<n;k++){const cx=a[0]+ux*(k+.5)*step,cy=a[1]+uy*(k+.5)*step;const ang=Math.atan2(uy,ux);
    for(let l=1;l*lift<H+0.1;l++){const y=y0+Math.min(l*lift,H);planks.push({p:[cx+nx*0.8,y,-(cy+ny*0.8)],s:[step,0.05,0.85],r:[0,ang,0]});ledg.push({p:[cx+nx*1.25,y+1.0,-(cy+ny*1.25)],s:[step,0.04,0.04],r:[0,ang,0]});braces.push({p:[cx+nx*1.27,y-lift/2,-(cy+ny*1.27)],s:[Math.hypot(step,lift),0.035,0.035],ang,tilt:Math.atan2(lift,step)});}}}
  instBoxes(posts,mat.galv,{cast:false,parent});instBoxes(planks,mat.galvDark,{parent});instBoxes(ledg,mat.galv,{cast:false,parent});
- const bm=new THREE.InstancedMesh(unitBox,mat.galv,Math.max(1,braces.length));braces.forEach((b,i)=>{const q1=new THREE.Quaternion().setFromEuler(new THREE.Euler(0,b.ang,0));q1.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),(i%2?1:-1)*b.tilt));tmpM.compose(tmpV.set(...b.p),q1,tmpS.set(...b.s));bm.setMatrixAt(i,tmpM);});bm.count=braces.length;parent.add(bm);}
+ const bm=new THREE.InstancedMesh(unitBox,mat.galv,Math.max(1,braces.length));braces.forEach((b,i)=>{const q1=new THREE.Quaternion().setFromEuler(new THREE.Euler(0,b.ang,0));q1.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),(i%2?1:-1)*b.tilt));tmpM.compose(tmpV.set(...b.p),q1,tmpS.set(...b.s));bm.setMatrixAt(i,tmpM);});bm.count=braces.length;bm.frustumCulled=false;parent.add(bm);}
 buildScaffold(P1,0,LV(3)+1.5,scene);
 const SCAF_T=new THREE.Group();scene.add(SCAF_T);let scafN=3;
-function buildTowerScaffold(N){if(N===scafN)return;scafN=N;while(SCAF_T.children.length)SCAF_T.remove(SCAF_T.children[0]);if(N>3)buildScaffold(TP,LV(3),LV(N)+1.5,SCAF_T);}
+function buildTowerScaffold(N){if(N===scafN)return;scafN=N;while(SCAF_T.children.length)SCAF_T.remove(SCAF_T.children[0]);if(N>3)buildScaffold(TP,LV(3),LV(N)+1.5,SCAF_T);applyClip(SCAF_T);}
 
 // labels
 function makeLabel(text,{bg='rgba(16,20,26,.78)',px=34,scale=0.05}={}){
@@ -605,7 +630,7 @@ function makeLabel(text,{bg='rgba(16,20,26,.78)',px=34,scale=0.05}={}){
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false}));s.scale.set(w*scale,h*scale,1);s.renderOrder=10;return s;}
 const LABELS=new THREE.Group();scene.add(LABELS);
 function setLabels(list){while(LABELS.children.length){const s=LABELS.children.pop();s.material.map.dispose();s.material.dispose();}
-  list.forEach(([text,pos,opt])=>{const s=makeLabel(text,opt);s.center.set(0,0.5);s.position.copy(pos);LABELS.add(s);});}
+  list.forEach(([text,pos,opt])=>{const s=makeLabel(text,opt);s.center.set(0,0.5);s.position.copy(pos);LABELS.add(s);});applyClip(LABELS);}
 
 /* =====================================================================
    6. fence, gate, office, boards
@@ -723,7 +748,7 @@ Object.values(PATHS).forEach(p=>p.len=pathLen(p));
 function pointAt(p,d){d=((d%p.len)+p.len)%p.len;for(let i=1;i<p.length;i++){const l=p[i].distanceTo(p[i-1]);if(d<=l){const t=d/l;return {pos:new THREE.Vector3().lerpVectors(p[i-1],p[i],t),dir:new THREE.Vector3().subVectors(p[i],p[i-1]).normalize()};}d-=l;}return {pos:p[p.length-1].clone(),dir:new THREE.Vector3(1,0,0)};}
 const TRAFFIC=[];function spawnTraffic(path,n,sc=false){for(let i=0;i<n;i++){const g=sc?mkScooter():mkCar();scene.add(g);TRAFFIC.push({g,path,d:Math.random()*path.len,speed:sc?rnd(6,8):rnd(5,8),offset:sc?rnd(-1.6,-1.0):0});}}
 spawnTraffic(PATHS.p31,4);spawnTraffic(PATHS.p31,3,true);spawnTraffic(PATHS.p11,3);spawnTraffic(PATHS.p11,2,true);spawnTraffic(PATHS.p13,3);
-const VPOOL={};function vehicle(kind,idx=0){const k=kind+idx;if(!VPOOL[k]){const g=mkTruck(kind);g.visible=false;scene.add(g);VPOOL[k]=g;}return VPOOL[k];}
+const VPOOL={};function vehicle(kind,idx=0){const k=kind+idx;if(!VPOOL[k]){const g=mkTruck(kind);g.visible=false;scene.add(g);VPOOL[k]=g;if(typeof applyClip==='function')applyClip(g);}return VPOOL[k];}
 let SCHED=[];  // today's deliveries, generated from the schedule
 function fillStack(s){const st=s.g.userData.stack;if(!st)return;while(st.children.length)st.remove(st.children[0]);for(let i=0;i<Math.min(16,s.load);i++)box(9.5,0.4,0.42,s.cargo==='damper'?mat.damper:(i%3===2?mat.steelR:mat.steelY),-0.8,1.65+Math.floor(i/4)*0.42,-0.9+(i%4)*0.6,st);}
 
@@ -745,7 +770,7 @@ const T_vest=canvasTex(64,64,(x,w,h)=>{x.fillStyle='#c9e53a';x.fillRect(0,0,w,h)
 const cap=(r,l,rs=10)=>new THREE.CapsuleGeometry(r,l,4,rs);
 const PG={pelvis:cap(0.12,0.12,10).rotateZ(Math.PI/2),torso:cap(0.17,0.28,12),vest:new THREE.CylinderGeometry(0.183,0.176,0.38,14,1,true),belt:new THREE.TorusGeometry(0.168,0.024,6,16).rotateX(Math.PI/2),
   neck:new THREE.CylinderGeometry(0.048,0.055,0.1,8),head:new THREE.SphereGeometry(0.105,14,12),hat:new THREE.SphereGeometry(0.128,14,8,0,Math.PI*2,0,Math.PI/2),brim:new THREE.CylinderGeometry(0.152,0.158,0.016,18),ridge:new THREE.BoxGeometry(0.03,0.03,0.22),
-  uarm:cap(0.052,0.19,8),farm:cap(0.046,0.17,8),hand:new THREE.SphereGeometry(0.05,8,6),thigh:cap(0.074,0.29,10),shin:cap(0.06,0.3,10),boot:new THREE.BoxGeometry(0.12,0.1,0.27),strap:new THREE.BoxGeometry(0.035,0.46,0.02),phone:new THREE.BoxGeometry(0.075,0.14,0.016)};
+  uarm:cap(0.052,0.19,8),farm:cap(0.046,0.17,8),hand:new THREE.SphereGeometry(0.05,8,6),thigh:cap(0.074,0.29,10),shin:cap(0.06,0.3,10),boot:new THREE.BoxGeometry(0.12,0.1,0.27),strap:new THREE.BoxGeometry(0.035,0.46,0.02),hHandle:new THREE.BoxGeometry(0.03,0.32,0.03),hHead:new THREE.BoxGeometry(0.13,0.045,0.045),hook:new THREE.CylinderGeometry(0.011,0.011,0.3,6),wrench:new THREE.BoxGeometry(0.03,0.36,0.055),torch:new THREE.CylinderGeometry(0.018,0.014,0.3,8),mask:new THREE.BoxGeometry(0.23,0.26,0.05),coil:new THREE.TorusGeometry(0.15,0.026,6,18),board:new THREE.BoxGeometry(0.21,0.29,0.012),radio:new THREE.BoxGeometry(0.055,0.13,0.03),phone:new THREE.BoxGeometry(0.075,0.14,0.016)};
 const baseMat=()=>new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.8});
 // part: [geometry, joint, pos, scale, rotation, colorKey | material]
 const PARTS=[
@@ -766,8 +791,13 @@ const PARTS=[
   ['boot','anL',[0,-0.03,0.045],[1,1,1],null,'BOOT'],['boot','anR',[0,-0.03,0.045],[1,1,1],null,'BOOT'],
   ['strap','spine',[-0.08,0.33,0.112],[1,1,1],[0,0,0.22],'HARNESS'],['strap','spine',[0.08,0.33,0.112],[1,1,1],[0,0,-0.22],'HARNESS'],
   ['phone','wrR',[0,-0.04,0.06],[1,1,1],[0.4,0,0],'PHONE'],
+  ['hHandle','wrR',[0,-0.15,0.04],[1,1,1],[0.3,0,0],'T_HAM'],['hHead','wrR',[0,-0.3,0.09],[1,1,1],[0.3,0,0],'T_HAMH'],
+  ['hook','wrR',[0,-0.15,0.05],[1,1,1],[0.5,0,0],'T_HOOK'],['wrench','wrR',[0,-0.16,0.04],[1,1,1],[0.35,0,0],'T_WR'],
+  ['torch','wrR',[0,-0.1,0.1],[1,1,1],[1.1,0,0],'T_TORCH'],['mask','head',[0,0.1,0.12],[1,1,1],[0.1,0,0],'T_MASK'],
+  ['coil','wrL',[0,-0.12,0.06],[1,1,1],[0,1.57,0],'T_COIL'],['board','wrL',[0,-0.1,0.07],[1,1,1],[-0.6,0,0],'T_BOARD'],['radio','wrR',[0,-0.05,0.05],[1,1,1],[0.3,0,0],'T_RADIO'],
 ];
-const FIXMAT={VEST:new THREE.MeshStandardMaterial({map:T_vest,roughness:.6,side:THREE.DoubleSide,emissive:0x2a3300,emissiveIntensity:.25}),BELT:MS(0x3a2a1c),BOOT:MS(0x1d1a17,{roughness:.6}),HARNESS:MS(0xe8641f),PHONE:new THREE.MeshBasicMaterial({color:0x9fd4ff})};
+const TVIS={T_HAM:w=>w.pose==='hammer',T_HAMH:w=>w.pose==='hammer',T_HOOK:w=>w.pose==='tie',T_WR:w=>w.pose==='bolt'||w.pose==='rig',T_TORCH:w=>w.pose==='weld',T_MASK:w=>w.pose==='weld',T_COIL:w=>w.pose==='pipe',T_BOARD:w=>w.pose==='inspect'||w.pose==='survey',T_RADIO:w=>w.pose==='signal'};
+const FIXMAT={T_HAM:MS(0x9b7044),T_HAMH:MS(0x3d4247,{metalness:.6,roughness:.4}),T_HOOK:MS(0xb8bec3,{metalness:.7,roughness:.35}),T_WR:MS(0x4a4f55,{metalness:.6,roughness:.4}),T_TORCH:MS(0x1c1f22),T_MASK:MS(0x1f3a2c,{roughness:.5}),T_COIL:MS(0xf07a22,{roughness:.6}),T_BOARD:MS(0xc9a46a),T_RADIO:MS(0x18191b),VEST:new THREE.MeshStandardMaterial({map:T_vest,roughness:.6,side:THREE.DoubleSide,emissive:0x2a3300,emissiveIntensity:.25}),BELT:MS(0x3a2a1c),BOOT:MS(0x1d1a17,{roughness:.6}),HARNESS:MS(0xe8641f),PHONE:new THREE.MeshBasicMaterial({color:0x9fd4ff})};
 const WORKERS=[];
 const NW=Object.values(POOL).reduce((a,b)=>a+b,0);
 const PMESH=PARTS.map(([g,,,,,ck])=>{const m=new THREE.InstancedMesh(PG[g],FIXMAT[ck]||baseMat(),NW);m.castShadow=true;m.frustumCulled=false;scene.add(m);return m;});
@@ -794,7 +824,7 @@ PMESH.forEach(m=>{if(m.instanceColor)m.instanceColor.needsUpdate=true;});
 const vis=w=>w.g.visible;
 function syncInstances(){
   WORKERS.forEach(w=>{const on=w.g.visible;if(on)w.g.updateMatrixWorld(true);
-    PARTS.forEach((p,i)=>{const hide=!on||(p[5]==='HARNESS'&&!w.harness)||(p[5]==='PHONE'&&w.pose!=='phone');PMESH[i].setMatrixAt(w.idx,hide?ZERO:w.anchors[i].matrixWorld);});
+    PARTS.forEach((p,i)=>{const hide=!on||(p[5]==='HARNESS'&&!w.harness)||(p[5]==='PHONE'&&w.pose!=='phone')||(p[5].startsWith('T_')&&!TVIS[p[5]](w));PMESH[i].setMatrixAt(w.idx,hide?ZERO:w.anchors[i].matrixWorld);});
     const p=w.g.position;if(on)markerPos.set([p.x,p.y+2.25,p.z],w.idx*3);else markerPos.set([0,-999,0],w.idx*3);});
   PMESH.forEach(m=>m.instanceMatrix.needsUpdate=true);markerGeo.attributes.position.needsUpdate=true;
 }
@@ -985,7 +1015,7 @@ function assign(w){
     case 'me_pour':t={label:'澆置顧管（CD 管、套管）',anim:'inspect',pos:deckPos(tileFront('pour'))};break;
     case 'st_bolt':{const c=pick(COLS.filter(c=>c.zone===(w.row&&w.row.szone||'T')));t={label:'高拉力螺栓預鎖',anim:'bolt',pos:nodeNear(c,h)};break;}
     case 'st_conn':{const c=pick(COLS);t={label:'鋼梁接合、穿螺栓',anim:'bolt',pos:nodeNear(c,h)};break;}
-    case 'st_weld':{const z=w.row&&w.row.szone;const cs=COLS.filter(c=>c.perim&&(!z||c.zone===z));const c=pick(cs.length?cs:COLS);const ox=c.x<1?1:c.x>30?-1:0,oy=c.yN<1?1:c.yN>26?-1:0;
+    case 'st_weld':{const z=w.row&&w.row.szone;const cs=COLS.filter(c=>!z||c.zone===z);const c=pick(cs.length?cs:COLS);const ox=c.x<1?1:c.x>30?-1:0,oy=c.yN<1?1:c.yN>26?-1:0;
       t={label:`${rowLabel(w,'柱續接電焊')}（${c.name}）`,anim:'weld',pos:V(c.x+ox*1.0+(ox?0:0.9),c.yN+oy*1.0,lvY(h)),face:V(c.x,c.yN,lvY(h))};break;}
     case 'st_calib':{const c=pick(COLS);t={label:rowLabel(w,'鋼柱精度校正、會測'),anim:pick(['survey','inspect','bolt']),pos:nodeNear(c,h)};break;}
     case 'st_damper':t={label:rowLabel(w,'制震器安裝'),anim:'bolt',pos:V(pick([4.7,25.9]),pick([26.75,0]),lvY(h))};break;
@@ -1003,7 +1033,7 @@ function assign(w){
 }
 
 /* ---- paths & walking ---- */
-const GATE_OUT=V(-5.5,33.2,0.03),GATE_IN=V(-5.5,30.6,0.1),GATE_S_IN=V(25,-7.6,0.1),GATE_S_OUT=V(25,-10.4,0.03),HOIST_G=V(34.3,HO.yN,0.6),STRIP=28.9;
+const GATE_OUT=V(-5.5,33.2,0.03),GATE_IN=V(-5.5,30.6,0.1),GATE_S_IN=V(25,-7.6,0.1),GATE_S_OUT=V(25,-10.4,0.03),HOIST_G=V(32.6,HO.yN+0.9,0.1),STRIP=28.9;
 const landAt=n=>isSteelLv(n)&&!(n<=CYCN)?V(31.025,HO.yN,lvY(n)):V(30.9,HO.yN,lvY(n));
 const STEEL_ROWS=[0,4.6,9.2,13.55,17.9,22.3,26.75];
 const inside=v=>inPoly(v.x,-v.z,SITE);
@@ -1025,8 +1055,7 @@ function routeTo(w,dest){
     const tx=GX.reduce((a,b)=>Math.abs(b-dest.x)<Math.abs(a-dest.x)?b:a);w.path.push(new THREE.Vector3(tx,p.y,-row),new THREE.Vector3(tx,p.y,dest.z),dest.clone());
   } else w.path.push(dest.clone());
 }
-function walk(w,dv){const tgt=w.path[0];const p=w.g.position;const d=tmpV.subVectors(tgt,p);const L=d.length();const step=w.speed*dv;
-  if(L<=step||L<1e-3){p.copy(tgt);w.path.shift();}else{p.addScaledVector(d,step/L);if(Math.abs(d.x)+Math.abs(d.z)>0.01)w.g.rotation.y=Math.atan2(d.x,d.z);}w.pose='walk';}
+function walk(w,sec){const tgt=w.path[0];if(physMove(w,tgt,w.speed*sec,sec))w.path.shift();w.pose='walk';syncCollider(w);}
 
 /* ---- day phases ---- */
 const TT={appear:420,cali:435,go:445,b1:600,b1e:615,lunch:720,lunchE:780,b2:900,b2e:915,leave:1015,gone:1050,start:410,end:1070};
@@ -1034,16 +1063,16 @@ function phaseAt(t){if(t<TT.appear||t>=TT.gone)return 'night';if(t<TT.cali)retur
 const workHours=t=>t>=465&&t<1005&&phaseAt(t)==='work';
 function lineSlot(w){const on=WORKERS.filter(x=>x.onDuty);const i=Math.max(0,on.indexOf(w)),row=i%3,col=Math.floor(i/3);return V(6+col*1.0,28.6+row*0.95,0.1);}
 function setVisible(w,v){w.g.visible=v;}
-function updateWorker(w,dv,ds,t){
-  const ph=phaseAt(t);w.animT+=dv;
-  if(!w.onDuty||ph==='night'){if(w.stage!=='offsite'){setVisible(w,false);w.stage='offsite';w.path=[];}return;}
+function updateWorker(w,sec,ds,t){
+  const ph=phaseAt(t);
+  if(!w.onDuty||ph==='night'){if(w.stage!=='offsite'){setVisible(w,false);w.stage='offsite';w.path=[];w.inQ=null;w.inCar=false;w.stairT=0;parkCollider(w);}return;}
   if(w.stage==='offsite'){if(ph==='leave')return;setVisible(w,true);w.stage='ground';w.g.position.copy(GATE_OUT);w.path=[];}
-  if(w.riding>0){w.riding-=dv;if(w.riding<=0){setVisible(w,true);if(w.rideTo==='up'){w.stage='floor';w.g.position.copy(landAt(w.home));}else{w.stage='ground';w.g.position.copy(HOIST_G);}}return;}
-  if(w.path.length){walk(w,dv);w.slack=null;return;}
+  if(travel(w,sec))return;
+  if(w.path.length){walk(w,sec);w.slack=null;return;}
   if(ph==='gather'||ph==='cali'){if(w.stage==='floor'){w.stage='ground';w.g.position.copy(lineSlot(w));}const s=lineSlot(w);if(w.g.position.distanceTo(s)>0.3){routeTo(w,s);return;}w.g.rotation.y=0;w.pose=ph==='cali'?'cali':'stand';return;}
-  if(ph==='leave'){if(w.stage==='floor'){if(w.g.position.distanceTo(landAt(w.home))>0.3){routeTo(w,landAt(w.home));return;}setVisible(w,false);w.riding=rnd(1.5,5);w.rideTo='down';return;}
+  if(ph==='leave'){if(w.stage==='floor'){goDown(w);return;}
     if(w.g.position.distanceTo(GATE_OUT)>0.4){groundRoute(w,GATE_OUT);return;}setVisible(w,false);w.stage='offsite';return;}
-  if(w.home!==0&&w.stage==='ground'){if(w.g.position.distanceTo(HOIST_G)>0.4){groundRoute(w,HOIST_G);return;}setVisible(w,false);w.riding=rnd(1.5,6);w.rideTo='up';return;}
+  if(w.home!==0&&w.stage==='ground'){goUp(w);return;}
   if(ph==='break'||ph==='lunch'){w.slack=null;w.pose=ph==='lunch'?(w.id%3?'lie':'sit'):(w.id%4?'sit':'stand');w.mood=clamp(w.mood+ds*0.05,0,100);return;}
   if(!w.task)assign(w);let T=w.task;
   if(w.role==='st_rig'&&T.withTrailer!==SCHED.some(s=>s.kind==='trailer'&&s.state==='parked')){assign(w);T=w.task;}
@@ -1076,7 +1105,7 @@ const PICK={tower:()=>{const tr=parkedTrailer('27');return tr?[tr.slot+1,PARK_YN
 function updateRig(r,dv,ds,t){
   r.group.visible=r.on;if(!r.on){r.hook.visible=false;r.loadMesh.visible=false;[r.ropeHoist,r.ropeLuff,r.sl1,r.sl2].forEach(l=>l&&(l.visible=false));return;}
   r.hook.visible=true;r.ropeHoist.visible=true;if(r.ropeLuff)r.ropeLuff.visible=true;
-  const k=dv;r.phi=approach(r.phi,r.phiT,(r.kind==='tower'?0.34:0.22)*k);r.theta=approach(r.theta,r.thetaT,0.18*k);r.hookY=approach(r.hookY,r.hookYT,5.0*k);
+  const k=dv;r.phi=approach(r.phi,r.phiT,(r.kind==='tower'?0.07:0.045)*k);r.theta=approach(r.theta,r.thetaT,0.035*k);r.hookY=approach(r.hookY,r.hookYT,0.8*k);
   r.slew.rotation.y=r.phi-(r.kind==='mobile'?0:0);r.jib.rotation.z=r.theta;
   const tip=rigTip(r);const tipT=rigTip(r,r.phiT,r.thetaT);if(r.hookYT>tipT.y-2)r.hookYT=tipT.y-2;r.hookY=Math.min(r.hookY,tip.y-2);r.hook.position.set(tip.x,r.hookY,tip.z);
   setLine(r.ropeHoist,tip,new THREE.Vector3(tip.x,r.hookY+0.7,tip.z));if(r.ropeLuff){const aW=r.aTop.clone();r.slew.localToWorld(aW);setLine(r.ropeLuff,aW,tip);}
@@ -1093,7 +1122,7 @@ function updateRig(r,dv,ds,t){
       const tr=parkedTrailer('27');const g=liftGroup('T');const pk=PICK.tower();
       if(tr&&tr.cargo==='steel'&&g){r.job={type:'member',tr,g,pick:pk};}
       else if(tr){r.job={type:tr.cargo==='damper'?'damper':'mat',tr,pick:pk};}
-      else if(PLAN.crews.rebar||PLAN.crews.form){r.job={type:PLAN.crews.rebar?'rebar':'ply',pick:[2.0,30.8]};}
+      else if((PLAN.crews.rebar||PLAN.crews.form)&&!PLAN.active.some(x=>x.kind==='pour')&&CYC.pour<1){r.job={type:PLAN.crews.rebar?'rebar':'ply',pick:[2.0,30.8]};}
       else{r.wait=rnd(10,20);break;}
       aimAt(r,r.job.pick[0],-r.job.pick[1]);r.hookYT=safeY(r);r.st='goPick';r.desc=r.job.tr?'回拖車取料':'地面材料區';break;}
     case 'goPick':if(arrived){r.hookYT=['rebar','ply'].includes(r.job.type)?1.6:3.0;r.st='lowerPick';r.desc='下鉤';}break;
@@ -1116,7 +1145,7 @@ function updateRig(r,dv,ds,t){
     case 'lowerPlace':if(arrived){r.st='connect';r.wait=r.job.type==='member'?5:2.5;r.desc=r.job.type==='member'?'接合、穿螺栓':'卸料';}break;
     case 'connect':r.wait-=ds;if(r.wait<=0){const j=r.job;ST.lifts++;r.lifts++;
         if(j.type==='member'){j.g.shown=Math.min(j.g.list.length,j.g.shown+1);steelDirty=true;log(`${r.name}第 ${r.lifts} 吊：${r.load.name} 就位（${axisLabel(j.m.p[0],-j.m.p[2])}）`,'lift');WORKERS.forEach(w=>w.connect=null);}
-        else log(`${r.name}第 ${r.lifts} 吊：${r.load.name}`,'lift');
+        else{log(`${r.name}第 ${r.lifts} 吊：${r.load.name}`,'lift');if(j.type!=='damper'){const lp=r.loadMesh.position,L=r.load;const f=floorOfY(lp.y-0.5);const kg={rebar:2000,ply:600,mat:900}[j.type]||500;addPile(j.type==='mat'?'deck':j.type,lp.x,-lp.z,LV(f),L.s[0],L.s[2],j.type==='rebar'?0.35:0.5,kg,L.name.replace(/（.*?）/,''));}}
         r.load=null;r.hookYT=r.kind==='tower'?safeY(r):14;r.st='back';r.desc='收鉤';}break;
     case 'back':if(arrived){r.st='idle';r.wait=rnd(2,6);}break;
   }
@@ -1127,11 +1156,11 @@ const updateCrane=(dv,ds,t)=>RIGS.forEach(r=>updateRig(r,dv,ds,t));
    12. vehicles, effects, weather, sun
    ===================================================================== */
 const PARK_YN=34.3;const laneY=s=>s.lane==='11'?-11.7:PARK_YN;
+function updateTraffic(dt){TRAFFIC.forEach(c=>{c.d+=c.speed*dt;const {pos,dir}=pointAt(c.path,c.d);const side=new THREE.Vector3(-dir.z,0,dir.x);c.g.position.copy(pos).addScaledVector(side,c.offset);c.g.rotation.y=Math.atan2(-dir.z,dir.x);});}
 function updateVehicles(dv,t){
-  TRAFFIC.forEach(c=>{c.d+=c.speed*dv;const {pos,dir}=pointAt(c.path,c.d);const side=new THREE.Vector3(-dir.z,0,dir.x);c.g.position.copy(pos).addScaledVector(side,c.offset);c.g.rotation.y=Math.atan2(-dir.z,dir.x);});
   SCHED.forEach(s=>{
     if(s.state==='away'&&t>=s.arrive&&t<s.leave-5){if(SCHED.some(o=>o!==s&&o.g===s.g&&o.state!=='away'&&o.state!=='done'))return;s.state='in';s.g.visible=true;if(s.lane==='11')s.g.position.set(-60,0,11.7);else s.g.position.set(46,0,-37.6);fillStack(s);log(`${s.name} ${s.plate} 抵達 27 巷大門（${s.role}）`,'veh');}
-    if(s.state==='in'){const tgt=V(s.slot,laneY(s),0);const d=tgt.clone().sub(s.g.position);d.y=0;const L=d.length();if(L<0.15){s.state='parked';s.g.rotation.y=s.lane==='11'?0:Math.PI;if(s.kind==='pump')setPumpBoom(s.g);}else{s.g.position.addScaledVector(d,Math.min(1,6*dv/L));s.g.rotation.y=Math.atan2(-d.z,d.x);}}
+    if(s.state==='in'){const tgt=V(s.slot,laneY(s),0);const d=tgt.clone().sub(s.g.position);d.y=0;const L=d.length();if(L<0.15){s.state='parked';s.g.rotation.y=s.lane==='11'?0:Math.PI;if(s.kind==='pump'){setPumpBoom(s.g);applyClip(s.g);}}else{s.g.position.addScaledVector(d,Math.min(1,6*dv/L));s.g.rotation.y=Math.atan2(-d.z,d.x);}}
     if(s.state==='parked'&&(t>=s.leave||(s.kind==='trailer'&&s.load<=0&&!RIGS.some(r=>r.job&&r.job.tr===s&&r.st!=='idle')))){s.state='out';log(`${s.name} ${s.plate} 卸料完成離場`,'veh');}
     if(s.state==='out'){if(s.lane==='11'){s.g.position.x+=6*dv;s.g.rotation.y=0;if(s.g.position.x>52){s.state='done';s.g.visible=false;}}else{s.g.position.x-=6*dv;s.g.rotation.y=Math.PI;if(s.g.position.x<-75){s.state='done';s.g.visible=false;}}}
     if(s.g.userData.drum&&s.g.visible)s.g.userData.drum.rotation.y+=dv*2;
@@ -1223,8 +1252,8 @@ function renderPlanPanels(){
 }
 function renderPanels(){
   const t=simT;$('#clk').textContent=hhmm(t);
-  const st={};WORKERS.forEach(w=>{const k=w.trade;st[k]=st[k]||{n:0,on:0,work:0,move:0,rest:0,slack:0};const s=st[k];if(!w.onDuty)return;s.n++;if(!w.g.visible&&w.riding<=0)return;s.on++;
-    if(w.slack)s.slack++;else if(w.path.length||w.riding>0)s.move++;else if(['sit','lie','stand','cali'].includes(w.pose))s.rest++;else s.work++;});
+  const st={};WORKERS.forEach(w=>{const k=w.trade;st[k]=st[k]||{n:0,on:0,work:0,move:0,rest:0,slack:0};const s=st[k];if(!w.onDuty)return;s.n++;const moving=w.inCar||w.stairT>0||w.inQ;if(!w.g.visible&&!moving)return;s.on++;
+    if(w.slack)s.slack++;else if(w.path.length||moving)s.move++;else if(['sit','lie','stand','cali'].includes(w.pose))s.rest++;else s.work++;});
   const tot=Object.values(st).reduce((a,s)=>a+s.n,0);$('#crewTotal').textContent=`${tot} 人`;
   $('#crew').innerHTML=Object.entries(st).filter(([,s])=>s.n>0).map(([k,s])=>`<div class="row"><span class="dot" style="background:${TRADE[k].hex}"></span><div><div style="display:flex;justify-content:space-between"><span>${TRADE[k].n}${k==='mgmt'?'人員':'班'}</span><span class="num">${s.on}/${s.n}</span></div><div class="mini"><i style="width:${s.work/s.n*100}%;background:var(--ok)"></i><i style="width:${s.move/s.n*100}%;background:var(--info)"></i><i style="width:${s.rest/s.n*100}%;background:#8a949c"></i><i style="width:${s.slack/s.n*100}%;background:var(--bad)"></i></div></div></div>`).join('')||'<div class="sub">今天沒有工班進場</div>';
   const c=CFG;$('#crTitle').textContent=c.climbing?`塔吊 · 爬升中 → 座 ${c.to[0]}F 夾 ${c.to[1]}F`:`塔吊 · 座 ${Math.round(c.seat)}F 夾 ${Math.round(c.clamp)}F`;
@@ -1245,7 +1274,7 @@ let selected=null,follow=null,downXY=null,flight=null;
 const ring=new THREE.Mesh(new THREE.TorusGeometry(0.55,0.06,8,32),new THREE.MeshBasicMaterial({color:0xefa233,depthTest:false,transparent:true}));ring.rotation.x=Math.PI/2;ring.renderOrder=30;ring.visible=false;scene.add(ring);
 const ray=new THREE.Raycaster();const ptr=new THREE.Vector2();
 function pickWorker(cx,cy){const r=renderer.domElement.getBoundingClientRect();let best=null,bd=1e9;const a=new THREE.Vector3(),b=new THREE.Vector3();
-  WORKERS.forEach(w=>{if(!w.g.visible)return;const p=w.g.position;a.set(p.x,p.y+1.0,p.z).project(camera);if(a.z>1)return;b.set(p.x,p.y+2.25,p.z).project(camera);
+  WORKERS.forEach(w=>{if(!w.g.visible||w.g.position.y>cutY()-1)return;const p=w.g.position;a.set(p.x,p.y+1.0,p.z).project(camera);if(a.z>1)return;b.set(p.x,p.y+2.25,p.z).project(camera);
     const ax=(a.x+1)/2*r.width+r.left,ay=(1-a.y)/2*r.height+r.top,bx=(b.x+1)/2*r.width+r.left,by=(1-b.y)/2*r.height+r.top;const hpx=Math.abs(by-ay);
     const d=Math.min(Math.hypot(cx-bx,cy-by),Math.hypot(cx-ax,cy-ay));const th=Math.max(12,hpx*0.6);if(d<th&&d<bd){bd=d;best=w;}});return best;}
 function pickAt(cx,cy){const w=pickWorker(cx,cy);if(w)return {worker:w};const r=renderer.domElement.getBoundingClientRect();ptr.set((cx-r.left)/r.width*2-1,-(cy-r.top)/r.height*2+1);ray.setFromCamera(ptr,camera);
@@ -1256,8 +1285,8 @@ renderer.domElement.addEventListener('pointerup',e=>{if(!downXY)return;const mov
 let tipT=0;renderer.domElement.addEventListener('pointermove',e=>{if(e.buttons)return;const now=performance.now();if(now-tipT<70)return;tipT=now;const h=pickAt(e.clientX,e.clientY);const tip=$('#tip');
   if(h){tip.hidden=false;tip.textContent=h.worker?`${h.worker.name} · ${TRADE[h.worker.trade].n}${ROLE_LABEL[h.worker.role]?'・'+ROLE_LABEL[h.worker.role]:''}`:h.crane?'塔吊':`${h.vehicle.name} ${h.vehicle.plate}`;tip.style.left=(e.clientX+14)+'px';tip.style.top=(e.clientY+10)+'px';renderer.domElement.style.cursor='pointer';}
   else{tip.hidden=true;renderer.domElement.style.cursor='';}});
-function floorName(w){if(w.riding>0)return '施工電梯內';const y=w.g.position.y;if(y<2)return w.task&&w.task.onTrailer?'27巷 拖車上':'地面';let best=2,bd=1e9;for(let n=2;n<=25;n++){const d=Math.abs(LV(n)-y);if(d<bd){bd=d;best=n;}}return best+'F';}
-function doingText(w){const ph=phaseAt(simT);if(w.riding>0)return '搭施工電梯';if(ph==='lunch')return w.pose==='lie'?'午休（睡覺中）':'午休（吃便當）';if(ph==='break')return '點心時間';if(ph==='cali')return '工具箱會議・做體操';if(ph==='gather')return '朝會集合';if(ph==='leave')return '收工中';
+function floorName(w){if(w.inCar)return '施工電梯內';if(w.stairT>0)return '施工架樓梯';const y=w.g.position.y;if(y<2)return w.task&&w.task.onTrailer?'27巷 拖車上':'地面';let best=2,bd=1e9;for(let n=2;n<=25;n++){const d=Math.abs(LV(n)-y);if(d<bd){bd=d;best=n;}}return best+'F';}
+function doingText(w){const ph=phaseAt(simT);if(w.inCar)return '搭施工電梯';if(w.inQ)return `排隊等施工電梯（${((simT-w.qT)).toFixed(0)} 分）`;if(w.stairT>0)return '走施工架樓梯';if(ph==='lunch')return w.pose==='lie'?'午休（睡覺中）':'午休（吃便當）';if(ph==='break')return '點心時間';if(ph==='cali')return '工具箱會議・做體操';if(ph==='gather')return '朝會集合';if(ph==='leave')return '收工中';
   if(w.slack)return {phone:'（看起來在忙…）',smoke:'（在柱子後面…）',squat:'（蹲著…）'}[w.slack.kind];if(w.connect)return '鋼梁接合、穿螺栓';if(w.path.length)return '前往：'+(w.task?w.task.label:'作業點');return w.task?w.task.label:'—';}
 function moodInfo(w){const m=w.mood;if(w.caughtT>simT)return ['😳','剛被抓包'];if(phaseAt(simT)==='lunch')return ['😴','午休中'];if(m>=75)return ['😄','心情很好'];if(m>=55)return ['🙂','還可以'];if(m>=35)return ['😪','有點累'];return ['😤','很煩'];}
 function renderCard(w){const c=$('#card');const tr=TRADE[w.trade];
@@ -1270,7 +1299,7 @@ function renderCard(w){const c=$('#card');const tr=TRADE[w.trade];
     <div class="acts"><button class="ghost" id="cf"></button><button class="cta" id="cc">檢查他</button></div>`;
     c.hidden=false;$('#cx').onclick=closeCard;$('#cf').onclick=()=>{follow=follow===w?null:w;renderCard(w);};$('#cc').onclick=()=>inspect(w);}
   const [emo,mt]=moodInfo(w);const ph=phaseAt(simT);const has=w.task&&w.task.need<9000&&ph==='work';const p=has?w.task.prog:0;const pos=w.g.position;
-  $('#c_pos').textContent=`${floorName(w)} · ${w.riding>0?'—':axisLabel(pos.x,-pos.z)}`;$('#c_do').textContent=doingText(w);$('#c_row').textContent=w.row?`${w.row.short}（${rangeTxt(w.row)}）`:'—';$('#c_hrs').textContent=(w.worked/60).toFixed(1)+' h';
+  $('#c_pos').textContent=`${floorName(w)} · ${w.inCar||w.stairT>0?'—':axisLabel(pos.x,-pos.z)}`;$('#c_do').textContent=doingText(w);$('#c_row').textContent=w.row?`${w.row.short}（${rangeTxt(w.row)}）`:'—';$('#c_hrs').textContent=(w.worked/60).toFixed(1)+' h';
   $('#c_mood').textContent=`${emo} ${mt}`;const mb=$('#c_moodbar');mb.style.width=w.mood+'%';mb.style.background=w.mood>55?'var(--ok)':w.mood>35?'var(--warn)':'var(--bad)';
   $('#c_prog').textContent=has?pctTxt(p):'—';$('#c_progbar').style.width=(p*100)+'%';$('#c_quote').textContent=`「${w.quote}」`;const cf=$('#cf');cf.textContent=follow===w?'停止跟拍':'跟拍';cf.classList.toggle('on',follow===w);}
 function showInfoCard(kind,v){selected=null;ring.visible=false;const c=$('#card');c.dataset.wid='';
@@ -1291,7 +1320,7 @@ $('#btnView').onclick=()=>{follow=null;flyTo(HOME_TGT,HOME_CAM,1.6);};
 function banner(html,cls,ms){const b=$('#banner');b.innerHTML=html;b.className=cls;b.hidden=false;clearTimeout(b._t);if(ms)b._t=setTimeout(()=>b.hidden=true,ms);}
 let inspecting=false;
 function inspect(w){if(inspecting)return;
-  if(!w){const pool=WORKERS.filter(x=>x.g.visible&&x.riding<=0&&x.trade!=='mgmt');if(!pool.length){banner('現在工地沒人<small>非上班時間，或這天排程沒有工班進場。</small>','scan',2800);return;}w=pick(pool.flatMap(x=>x.slack?[x,x,x]:[x]));}
+  if(!w){const pool=WORKERS.filter(x=>x.g.visible&&!x.inCar&&x.trade!=='mgmt');if(!pool.length){banner('現在工地沒人<small>非上班時間，或這天排程沒有工班進場。</small>','scan',2800);return;}w=pick(pool.flatMap(x=>x.slack?[x,x,x]:[x]));}
   inspecting=true;ST.checks++;selectWorker(w);follow=w;const p=w.g.position.clone();const dir=new THREE.Vector3().subVectors(camera.position,p).setY(0).normalize();if(!isFinite(dir.x))dir.set(1,0,0);
   flyTo(p.clone().add(new THREE.Vector3(0,1.0,0)),p.clone().addScaledVector(dir,3.6).add(new THREE.Vector3(0,1.9,0)),1.4);
   banner(`檢查中… 鏡頭拉近 ${esc(w.name)}<small>${TRADE[w.trade].n}${w.trade==='mgmt'?'':'班'} · ${floorName(w)} ${axisLabel(p.x,-p.z)}</small>`,'scan');
@@ -1304,6 +1333,8 @@ function inspect(w){if(inspecting)return;
     inspecting=false;renderPanels();},1700);}
 $('#btnCheck').onclick=()=>inspect(selected);
 addEventListener('keydown',e=>{if(e.key==='Escape')closeCard();});
+$('#btnChk').onclick=e=>{chkShown=!chkShown;CHKG.visible=chkShown;e.currentTarget.classList.toggle('on',chkShown);};
+{const sel=$('#cutSel');for(let n=2;n<=20;n++){const o=document.createElement('option');o.value=n;o.textContent=`剖切 ${n}F`;sel.appendChild(o);}sel.onchange=()=>setCut(+sel.value);}
 $('#btnNb').onclick=e=>{NEIGH.visible=!NEIGH.visible;e.currentTarget.classList.toggle('on',NEIGH.visible);};
 $('#btnNet').onclick=e=>{netsShown=!netsShown;NETS.visible=netsShown;e.currentTarget.classList.toggle('on',netsShown);};
 document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{speed=+b.dataset.speed;document.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x===b));});
@@ -1314,7 +1345,7 @@ $('#dPrev').onclick=()=>setDate(DATE-1);$('#dNext').onclick=()=>setDate(DATE+1);
 /* =====================================================================
    16. date / time control
    ===================================================================== */
-let simT=9*60+20,speed=60;
+let simT=9*60+20,speed=10;
 function syncSteel(t,snap){Object.values(GROUPS).forEach(g=>{const target=Math.round(erectFrac(g.sec,g.zone,DATE,t)*g.list.length);const lifting=PLAN.active.some(r=>r.kind==='lift'&&r.sec===g.sec&&(r.szone||'T')===g.zone);
     if(snap||!lifting){if(g.shown!==target){g.shown=target;steelDirty=true;}}else if(target-g.shown>4){g.shown=target-2;steelDirty=true;}});}
 function sceneLabels(){const L=[];const lvls=new Set([2,CYCN,8,Math.round(CFG.seat),Math.round(CFG.clamp),Math.round(TOP.lv)]);
@@ -1328,29 +1359,30 @@ function applyDateState(t,snap){
   CYC_t=t;updateCycle(DATE,t);syncSteel(t,snap);if(steelDirty)rebuildSteel();
   const N=cycleFloor(DATE);if(N!==CYCN||snap){CYCN=N;CYCG.position.y=LV(N)-LV(3);}
   const fin=finishedFloors(DATE).filter(f=>f!==CYCN);const colF=[...fin,...(CYC.pour>=1?[CYCN]:[])];const rcKey=fin.join(',')+'|'+colF.join(',');if(rcKey!==lastRC||snap){lastRC=rcKey;rebuildRC(fin,colF);}
-  buildTowerScaffold(Math.max(3,...fin));
+  buildTowerScaffold(Math.max(3,...fin));rebuildColumnColliders();
+  if(CYC.pour>0&&lastPourClr!==DATE+'|'+CYCN){lastPourClr=DATE+'|'+CYCN;PILES.filter(p=>p.y>1&&floorOfY(p.y)===CYCN).forEach(removePile);}
   const served=[1,...Array.from({length:Math.max(0,Math.min(23,Math.round(TOP.lv)-1)-2)},(_,i)=>i+3)];buildHoist(served);
   const c=craneCfg(DATE,t);const key=`${c.seat.toFixed(2)}|${c.clamp.toFixed(2)}`;if(key!==lastCfgKey||snap){setCraneCfg(c);}
   CFG=c;const dm=[];ROWS.filter(r=>r.kind==='damper'&&r.d1<DATE||(r.kind==='damper'&&r.d0<=DATE&&rowPct(r,DATE,t)>0.5)).forEach(r=>{const f0=r.f0||3*(r.sec||3)-3,f1=r.f1||f0+2;for(let f=f0;f<=f1;f++)dm.push(f);});setDampers([...new Set(dm)].slice(0,18));
   const k2=key+'|'+TOP.lv+'|'+CYC.pour+'|'+!!c.climbing;if(k2!==lastCfgKey){lastCfgKey=k2;sceneLabels();}
 }
-let CYC_t=0,lastRC='';
+let CYC_t=0,lastRC='',lastPourClr='';
 const floorOf=r=>{const m=(r.floor+' '+r.name).match(/(\d+)\s*F/);return m?+m[1]:3;};
 function cycleFloor(D){const {pour}=cycleRows(D);return pour?Math.max(3,floorOf(pour)):3;}
 function finishedFloors(D){return [...new Set(ROWS.filter(r=>r.kind==='pour'&&r.d1<D).map(floorOf))].filter(f=>f>=3).sort((a,b)=>a-b);}
 function setDate(D,t=null){
-  DATE=D;if(t!==null)simT=t;ST.lifts=0;EVTS.length=0;windHold=0;WX.gustAt=rnd(680,880);WX.gustDone=false;
+  DATE=D;if(t!==null)simT=t;ST.lifts=0;heat.clear();clearDeckPiles();EVTS.length=0;windHold=0;WX.gustAt=rnd(680,880);WX.gustDone=false;
   RIGS.forEach(r=>{r.st='idle';r.load=null;r.job=null;r.wait=1;r.lifts=0;});
   applyDateState(simT,true);planDay(D);applyDateState(simT,true);
   WORKERS.forEach(w=>{w.worked=0;w.mood=rnd(60,92);});
   resyncWorkers(simT);resyncVehicles(simT);
   SCHED.forEach(s=>EVTS.push({t:s.arrive,kind:'plan'}));renderEvents();renderFeed();renderPanels();
 }
-function resyncWorkers(t){const ph=phaseAt(t);
-  WORKERS.forEach(w=>{w.path=[];w.riding=0;w.slack=null;w.connect=null;w.task=null;
+function resyncWorkers(t){const ph=phaseAt(t);resetHoist();
+  WORKERS.forEach(w=>{w.path=[];w.inQ=null;w.inCar=false;w.stairT=0;w.blockT=0;w.ghost=0;w.climbTo=0;w.slack=null;w.connect=null;w.task=null;parkCollider(w);
     if(!w.onDuty||ph==='night'||(ph==='leave'&&t>TT.leave+20)){w.stage='offsite';setVisible(w,false);return;}
     setVisible(w,true);if(ph==='gather'||ph==='cali'){w.stage='ground';w.g.position.copy(lineSlot(w));return;}
-    w.stage=w.home===0?'ground':'floor';assign(w);w.g.position.copy(w.task.pos);w.worked=Math.max(0,Math.min(t,1005)-465-(t>615?15:0)-(t>780?60:0)-(t>915?15:0));});}
+    w.stage=w.home===0?'ground':'floor';assign(w);w.g.position.copy(w.task.pos);syncCollider(w);w.worked=Math.max(0,Math.min(t,1005)-465-(t>615?15:0)-(t>780?60:0)-(t>915?15:0));});}
 function jumpTo(t){simT=t;applyDateState(t,true);resyncWorkers(t);resyncVehicles(t);RIGS.forEach(r=>{r.st='idle';r.load=null;r.job=null;r.wait=1;});WORKERS.forEach(w=>w.connect=null);renderPanels();}
 
 /* =====================================================================
@@ -1382,37 +1414,189 @@ async function connectNotion(){
 }
 
 /* =====================================================================
+   17b. physics (Rapier), SC200 hoist queue, piles, clash checks, floor cut
+   ===================================================================== */
+let PHYS=null;
+// ---- floor cut (剖切) ----
+const CUT=new THREE.Plane(new THREE.Vector3(0,-1,0),1e5);const CLIP=[CUT];let cutFloor=0;
+function applyClip(root){root.traverse(o=>{if(o.isInstancedMesh)o.frustumCulled=false;if(!(o.isMesh||o.isSprite||o.isPoints||o.isLine)||o.userData.noClip)return;let p=o;while(p){if(p===NEIGH)return;p=p.parent;}
+  (Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(m&&m.clippingPlanes!==CLIP&&!(m.isShaderMaterial)){m.clippingPlanes=CLIP;m.needsUpdate=true;}});});}
+renderer.localClippingEnabled=true;
+const cutY=()=>cutFloor?LV(cutFloor)+2.6:1e5;
+function setCut(n){cutFloor=n;CUT.constant=cutY();const sel=$('#cutSel');if(sel)sel.value=String(n);
+  if(n){const tgt=new THREE.Vector3(15,LV(n)+0.5,-12);const dir=new THREE.Vector3().subVectors(camera.position,controls.target);dir.y=Math.max(dir.y,0.55*dir.length());dir.setLength(58);flyTo(tgt,tgt.clone().add(dir),1.1);}}
+// ---- material piles ----
+const PILES=[];const pileMat={ply:mat.ply,rebar:mat.rebarSolid,deck:mat.deck,form:MS(0x9b6b3a)};
+function addPile(kind,x,yN,y,w,d,h,kg,name){const m=box(w,h,d,pileMat[kind]||mat.ply,x,y+h/2,-yN);applyClip(m);const p={kind,x,yN,y,w,d,h,kg,name,mesh:m,t:simT,day:DATE};PILES.push(p);if(PHYS)pileCollider(p);
+  while(PILES.filter(q=>q.y>1).length>14){const q=PILES.find(q=>q.y>1);removePile(q);}return p;}
+function removePile(p){scene.remove(p.mesh);if(PHYS&&p.col)PHYS.world.removeCollider(p.col,false);PILES.splice(PILES.indexOf(p),1);}
+function clearDeckPiles(){PILES.filter(p=>p.y>1).forEach(removePile);}
+addPile('rebar',2.0,30.85,0.1,5,0.9,0.45,1800,'鋼筋（地面加工區）');addPile('ply',-0.6,30.9,0.1,2.4,1.2,0.6,550,'夾板（地面）');addPile('form',8.5,30.7,0.1,3.0,1.2,0.9,700,'角材、模板料（地面）');
+// ---- Rapier ----
+const colH=()=>LV(Math.max(4,CYCN+1));
+function pileCollider(p){p.col=PHYS.world.createCollider(PHYS.R.ColliderDesc.cuboid(p.w/2,p.h/2,p.d/2).setTranslation(p.x,p.y+p.h/2,-p.yN));}
+let colColliders=[],colKey='';
+function rebuildColumnColliders(){if(!PHYS)return;const H=colH();const key=H.toFixed(1);if(key===colKey)return;colKey=key;const {world,R}=PHYS;colColliders.forEach(c=>world.removeCollider(c,false));colColliders=[];
+  COLS.forEach(c=>colColliders.push(world.createCollider(R.ColliderDesc.cuboid(c.w/2,H/2,c.d/2).setTranslation(c.x,H/2,-c.yN))));
+  CORE.forEach(w=>colColliders.push(world.createCollider(R.ColliderDesc.cuboid(w.sx/2,H/2,w.sz/2).setTranslation(w.x,H/2,w.z))));}
+async function initPhysics(){
+  try{const mod=await import('@dimforge/rapier3d-compat');const R=mod.default||mod;await R.init();const world=new R.World({x:0,y:0,z:0});const ctrl=world.createCharacterController(0.03);ctrl.setSlideEnabled(true);
+    PHYS={R,world,ctrl};const st=(x,y,z,hx,hy,hz)=>world.createCollider(R.ColliderDesc.cuboid(hx,hy,hz).setTranslation(x,y,z));
+    EXTC.forEach(e=>st(e[0],2.3,-e[1],0.42,2.3,0.3));st(HO.x,40,-MAST_YN,0.42,40,0.42);st(30.8,1.45,-30.2,2.3,1.35,1.2);
+    colKey='';rebuildColumnColliders();PILES.forEach(pileCollider);
+    WORKERS.forEach(w=>{w.col=world.createCollider(R.ColliderDesc.capsule(0.5,0.24).setTranslation(0,-500-w.idx*3,0));});
+    world.step();PHYS.ok=true;log('Rapier 物理引擎已啟用：師傅、柱、牆、物料都有實體碰撞');
+  }catch(e){PHYS=null;console.warn('Rapier',e);log('Rapier 物理引擎無法載入，改用簡化移動（不判斷碰撞）','warn');}}
+function parkCollider(w){if(PHYS&&w.col)w.col.setTranslation({x:0,y:-500-w.idx*3,z:0});}
+// physics-aware step toward the next waypoint; returns true when the waypoint was reached
+function physMove(w,tgt,step,sec){const p=w.g.position;const dx=tgt.x-p.x,dz=tgt.z-p.z,dy=tgt.y-p.y;const L=Math.hypot(dx,dz);
+  if(Math.abs(dy)>0.01)p.y+=clamp(dy,-step,step);
+  if(L<=step||L<1e-3){p.x=tgt.x;p.z=tgt.z;return Math.abs(tgt.y-p.y)<0.02;}
+  const mx=dx/L*step,mz=dz/L*step;
+  const fl=floorOfY(p.y);const solid=fl<=CYCN||fl===8;
+  if(PHYS&&w.col&&solid&&!(w.ghost>0)){w.col.setTranslation({x:p.x,y:p.y+0.95,z:p.z});PHYS.ctrl.computeColliderMovement(w.col,{x:mx,y:0,z:mz});const m=PHYS.ctrl.computedMovement();
+    const got=Math.hypot(m.x,m.z);p.x+=m.x;p.z+=m.z;
+    if(got<0.35*step){w.blockT=(w.blockT||0)+sec;if(w.blockT>6)noteBlock(w);if(L<0.9&&w.path.length===1){w.blockT=0;return true;}if(w.blockT>25){w.ghost=6;w.blockT=0;noteStuck(w);}}else w.blockT=Math.max(0,(w.blockT||0)-sec*2);
+  }else{p.x+=mx;p.z+=mz;if(w.ghost>0)w.ghost-=sec;}
+  if(Math.abs(mx)+Math.abs(mz)>1e-4)w.g.rotation.y=Math.atan2(mx,mz);return false;}
+function syncCollider(w){if(PHYS&&w.col&&w.g.visible)w.col.setTranslation({x:w.g.position.x,y:w.g.position.y+0.95,z:w.g.position.z});}
+// ---- SC200 hoist: capacity 13 persons (3.0×1.3 m car, 2,000 kg), ~1 m/s, door 10 s + 2 s per person ----
+const HQ={y:0.6,stop:1,state:'idle',t:0,target:1,riders:[],up:[],down:{},cap:13,speed:1.0,stats:null};
+function resetHoist(){HQ.riders.forEach(w=>{w.inCar=false;});HQ.riders=[];HQ.up=[];HQ.down={};HQ.state='idle';HQ.t=0;HQ.y=0.6;HQ.stop=1;HQ.stats={maxQ:0,maxQAt:0,waits:[],maxWait:0,maxWaitAt:0,trips:0,morningDone:null,eveningDone:null};}
+resetHoist();
+const hoistY=n=>n<=1?0.6:LV(n);const hoistMax=()=>Math.max(...HOIST_FLOORS);
+const viaHoist=n=>n>=4;  // 2F、3F 走施工架樓梯；4F 以上搭施工電梯
+function upSlot(i){return V(32.9-Math.floor(i/14)*0.7,HO.yN+1.3+(i%14)*0.62,0.1);}
+function downSlot(n,i){return V(30.3-(i%5)*0.62,HO.yN-0.6-Math.floor(i/5)*0.62,lvY(n));}
+function qLen(){return HQ.up.length+Object.values(HQ.down).reduce((s,q)=>s+q.length,0);}
+function hoistCall(w,dir,from){if(w.inQ)return;w.inQ=dir;w.qT=simT;w.qFrom=from;if(dir==='up')HQ.up.push(w);else (HQ.down[from]=HQ.down[from]||[]).push(w);}
+function hoistUpdate(sec){const S=HQ.stats;const ql=qLen();if(ql>S.maxQ){S.maxQ=ql;S.maxQAt=simT;}
+  if(HQ.state==='moving'){const ty=hoistY(HQ.target);const d=ty-HQ.y;const st=HQ.speed*sec;if(Math.abs(d)<=st){HQ.y=ty;HQ.stop=HQ.target;HQ.state='doors';HQ.t=10;
+      const out=HQ.riders.filter(w=>w.hdest===HQ.stop);out.forEach(w=>{HQ.riders.splice(HQ.riders.indexOf(w),1);w.inCar=false;setVisible(w,true);
+        if(HQ.stop===1){w.stage='ground';w.g.position.copy(HOIST_G);}else{w.stage='floor';w.g.position.copy(landAt(HQ.stop));}w.path=[];if(w.climbTo){w.stairT=(w.climbTo-HQ.stop)*1.0;w.stairTo=w.climbTo;w.climbTo=0;setVisible(w,false);}});HQ.t+=2*out.length;
+      if(HQ.stop>1&&!HQ.riders.length&&phaseAt(simT)!=='leave'&&simT<TT.go+60&&!HQ.up.length&&!S.morningDone)S.morningDone=simT;}
+    else HQ.y+=Math.sign(d)*st;}
+  else if(HQ.state==='doors'){HQ.t-=sec;
+    const q=HQ.stop===1?HQ.up:(HQ.down[HQ.stop]||[]);let k=0;
+    while(HQ.riders.length<HQ.cap&&q.length&&q[0].qReady){const w=q.shift();w.inQ=null;w.qReady=false;w.inCar=true;setVisible(w,false);parkCollider(w);
+      w.hdest=w.inQdir==='down'?1:Math.min(w.home,hoistMax());if(w.home>hoistMax()&&w.inQdir!=='down')w.climbTo=w.home;
+      const wait=simT-w.qT;S.waits.push(wait);if(wait>S.maxWait){S.maxWait=wait;S.maxWaitAt=simT;}HQ.riders.push(w);k++;}
+    HQ.t+=2*k;
+    if(HQ.t<=0){const tgt=nextStop();if(tgt&&tgt!==HQ.stop){HQ.target=tgt;HQ.state='moving';S.trips++;}else if(!tgt)HQ.state='idle';else HQ.t=3;}}
+  else{const tgt=nextStop();if(tgt){if(tgt===HQ.stop){HQ.state='doors';HQ.t=4;}else{HQ.target=tgt;HQ.state='moving';S.trips++;}}}
+  cage.position.y=HQ.y;
+  if(phaseAt(simT)==='leave'&&!qLen()&&!HQ.riders.length&&WORKERS.some(w=>w.onDuty)&&!S.eveningDone&&!WORKERS.some(w=>w.stage==='floor'&&w.onDuty&&w.g.visible&&viaHoist(w.home)))S.eveningDone=simT;}
+function nextStop(){if(HQ.riders.length){const ds=HQ.riders.map(w=>w.hdest);return ds.reduce((a,b)=>Math.abs(hoistY(b)-HQ.y)<Math.abs(hoistY(a)-HQ.y)?b:a);}
+  const fl=Object.keys(HQ.down).map(Number).filter(n=>HQ.down[n].some(w=>w.qReady));if(fl.length)return fl.reduce((a,b)=>Math.abs(hoistY(b)-HQ.y)<Math.abs(hoistY(a)-HQ.y)?b:a);
+  if(HQ.up.some(w=>w.qReady))return 1;return 0;}
+// movement through the hoist / stairs; returns true when the worker's turn is taken
+const STAIR_G=V(6.0,29.4,0.1),stairAt=n=>V(6.0,26.3,lvY(n));
+function travel(w,sec){
+  if(w.inCar)return true;
+  if(w.stairT>0){w.stairT-=sec/60;if(w.stairT<=0){setVisible(w,true);if(w.stairTo>0){w.stage='floor';w.g.position.copy(w.stairTo<=3?stairAt(w.stairTo):landAt(w.stairTo));}else{w.stage='ground';w.g.position.copy(STAIR_G);}w.stairTo=0;}return true;}
+  if(w.inQ){const q=w.inQ==='up'?HQ.up:(HQ.down[w.qFrom]||[]);const i=q.indexOf(w);if(i<0){w.inQ=null;return false;}const s=w.inQ==='up'?upSlot(i):downSlot(w.qFrom,i);
+    if(w.g.position.distanceTo(s)>0.3){w.path=[s];walk(w,sec);}else{w.qReady=true;w.pose='stand';w.g.rotation.y=w.inQ==='up'?Math.PI:Math.PI/2;}return true;}
+  return false;}
+function goUp(w){if(viaHoist(w.home)){w.inQdir='up';hoistCall(w,'up',1);}else{if(w.g.position.distanceTo(STAIR_G)>0.5){groundRoute(w,STAIR_G);return;}setVisible(w,false);parkCollider(w);w.stairT=0.8*w.home;w.stairTo=w.home;}}
+function goDown(w){const n=w.home;if(viaHoist(n)){const from=Math.min(n,hoistMax());if(w.g.position.distanceTo(landAt(from))>0.5&&Math.abs(w.g.position.y-lvY(from))<0.3){routeTo(w,landAt(from));return;}w.inQdir='down';hoistCall(w,'down',from);}
+  else{const s=stairAt(n);if(w.g.position.distanceTo(s)>0.5){routeTo(w,s);return;}setVisible(w,false);parkCollider(w);w.stairT=0.6*n;w.stairTo=-1;}}
+// ---- clash checks ----
+const CHK=new Map();const CHKLOG=[];let chkT=0;const heat=new Map();
+const TYPE={crowd:['擁擠','bad'],overlap:['工序重疊','warn'],overhead:['上下交叉','bad'],pile:['堆料','warn'],access:['上下設備','warn'],edge:['臨邊','bad'],hoist:['施工電梯','warn'],stuck:['卡住','warn']};
+function flag(key,type,msg,pos,floor){let c=CHK.get(key);if(!c){c={key,type,msg,pos:pos.clone(),floor,first:simT,day:DATE,hits:0};CHK.set(key,c);CHKLOG.unshift(c);if(CHKLOG.length>80)CHKLOG.pop();log(`⚠ ${TYPE[type][0]}：${msg}`,'warn');}c.last=simT;c.msg=msg;c.hits++;}
+function floorOfY(y){if(y<2)return 1;let b=2,bd=1e9;for(let n=2;n<=25;n++){const d=Math.abs(LV(n)-y);if(d<bd){bd=d;b=n;}}return b;}
+const BAYX=[-1.7,...GX.slice(1,3),38.3],BAYY=[-4.7,...GYL.slice(1,3),27.4];
+function bayOf(x,yN){let i=0,j=0;for(let k=1;k<BAYX.length-1;k++)if(x>BAYX[k])i=k;for(let k=1;k<BAYY.length-1;k++)if(yN>BAYY[k])j=k;return [i,j];}
+const bayName=(i,j)=>axisLabel((BAYX[i]+BAYX[i+1])/2,(BAYY[j]+BAYY[j+1])/2);
+const NEED={tie:10,hammer:12,pipe:14,weld:6,bolt:6,survey:8,vibrate:8,climb:6,guide:6};
+function noteBlock(w){const p=w.g.position;const f=floorOfY(p.y);const k=`${f}|${Math.round(p.x/2)}|${Math.round(-p.z/2)}`;heat.set(k,(heat.get(k)||0)+1);}
+function noteStuck(w){const p=w.g.position;const f=floorOfY(p.y);const [i,j]=bayOf(p.x,-p.z);const k=`stuck|${f}|${i}|${j}`;const c=CHK.get(k);flag(k,'stuck',`${f===1?'地面':f+'F'} ${bayName(i,j)} 通行受阻（卡住超過 25 秒）${c?c.hits+1:1} 次，最近：${w.name}（${TRADE[w.trade].n}）`,p,f);}
+function runChecks(){
+  if(!workHours(simT)&&phaseAt(simT)!=='leave'&&phaseAt(simT)!=='cali')return;
+  const act=WORKERS.filter(w=>w.g.visible&&w.onDuty&&!w.path.length&&!w.inQ);
+  // crowding per bay
+  const bays=new Map();act.forEach(w=>{const need=NEED[w.pose];if(!need)return;const p=w.g.position;const f=floorOfY(p.y);if(f<2)return;const [i,j]=bayOf(p.x,-p.z);const k=`${f}|${i}|${j}`;let b=bays.get(k);if(!b){b={f,i,j,need:0,tr:{},pos:new THREE.Vector3(0,p.y,0),n:0};bays.set(k,b);}b.need+=need;b.n++;b.tr[w.trade]=(b.tr[w.trade]||0)+1;b.pos.x+=p.x;b.pos.z+=p.z;});
+  bays.forEach((b,k)=>{const area=(BAYX[b.i+1]-BAYX[b.i])*(BAYY[b.j+1]-BAYY[b.j])*0.8;const pileA=PILES.filter(p=>floorOfY(p.y)===b.f&&bayOf(p.x,p.yN).join()===`${b.i},${b.j}`).reduce((s,p)=>s+p.w*p.d,0);const avail=area-pileA;b.pos.x/=b.n;b.pos.z/=b.n;
+    const trs=Object.entries(b.tr).map(([t,n])=>`${TRADE[t].n}${n}`).join('、');
+    if(b.need>avail)flag(`crowd|${k}`,'crowd',`${b.f}F ${bayName(b.i,b.j)}：${trs} 人，需 ${Math.round(b.need)} m²／可用 ${Math.round(avail)} m²`,b.pos,b.f);
+    const t=Object.keys(b.tr);if(t.includes('form')&&t.includes('rebar')&&b.f===CYCN)flag(`overlap|${k}`,'overlap',`${b.f}F ${bayName(b.i,b.j)}：模板、鋼筋同一格施作（版模未封完就綁筋）`,b.pos,b.f);});
+  // overhead: suspended load above people
+  RIGS.forEach(r=>{if(!r.on||!r.load)return;const lp=r.loadMesh.position;const under=act.filter(w=>{const p=w.g.position;return p.y<lp.y-2&&Math.hypot(p.x-lp.x,p.z-lp.z)<3.5;});
+    if(under.length){const f=floorOfY(under[0].g.position.y);flag(`over|${r.kind}|${f}|${Math.round(lp.x/4)}|${Math.round(lp.z/4)}`,'overhead',`${r.name}吊物（${r.load.name}）下方有 ${under.length} 人（${f===1?'地面':f+'F'} ${axisLabel(lp.x,-lp.z)}）`,under[0].g.position,f);}});
+  // vertical overlap without DECK shield: steel work below 8F above RC crews
+  const steelLow=act.filter(w=>w.trade==='steel'&&floorOfY(w.g.position.y)<8&&floorOfY(w.g.position.y)>CYCN);
+  steelLow.forEach(s=>{const sp=s.g.position;const below=act.filter(w=>w.trade!=='steel'&&w.g.position.y<sp.y-2&&Math.hypot(w.g.position.x-sp.x,w.g.position.z-sp.z)<6);if(below.length)flag(`over|steel|${floorOfY(sp.y)}|${Math.round(sp.x/6)}`,'overhead',`${floorOfY(sp.y)}F 鋼構作業正下方 ${CYCN}F 有 ${below.length} 人，此段沒有 DECK 遮斷`,sp,floorOfY(sp.y));});
+  // piles: deck load, edges, concentration
+  PILES.filter(p=>p.y>1).forEach(p=>{const f=floorOfY(p.y);const q=p.kg/(p.w*p.d);const onForm=f===CYCN&&CYC.pour<1;const lim=onForm?250:isSteelLv(f)?150:500;
+    if(q>lim)flag(`pile|${f}|${Math.round(p.x)}|${Math.round(p.yN)}`,'pile',`${f}F ${axisLabel(p.x,p.yN)} ${p.name} ${p.kg} kg，約 ${Math.round(q)} kg/m²，超過${onForm?'模板施工載重':isSteelLv(f)?'DECK 施工載重':'樓版施工載重'} ${lim} kg/m²`,V(p.x,p.yN,p.y),f);
+    const edge=Math.min(p.x+0.6,31.6-p.x,p.yN+0.6,27.4-p.yN);if(edge<1.2)flag(`pedge|${f}|${Math.round(p.x)}|${Math.round(p.yN)}`,'pile',`${f}F ${axisLabel(p.x,p.yN)} ${p.name}距版邊 ${edge.toFixed(1)} m，有掉落風險`,V(p.x,p.yN,p.y),f);});
+  const byBay=new Map();PILES.filter(p=>p.y>1).forEach(p=>{const k=floorOfY(p.y)+'|'+bayOf(p.x,p.yN).join();byBay.set(k,(byBay.get(k)||[]).concat(p));});
+  byBay.forEach((ps,k)=>{if(ps.length>=3){const [f,ij]=k.split('|');const [i,j]=ij.split(',').map(Number);const kg=ps.reduce((s,p)=>s+p.kg,0);flag(`pcon|${k}`,'pile',`${f}F ${bayName(i,j)} 集中堆了 ${ps.length} 堆料（共 ${(kg/1000).toFixed(1)} t），擋住通行`,V(ps[0].x,ps[0].yN,ps[0].y),+f);}});
+  // access equipment
+  act.forEach(w=>{const p=w.g.position;const f=floorOfY(p.y);
+    if(w.role==='st_weld'||w.role==='st_bolt'||w.role==='st_calib'){const c=COLS.reduce((a,b)=>Math.hypot(b.x-p.x,b.yN+p.z)<Math.hypot(a.x-p.x,a.yN+p.z)?b:a);if(!c.perim&&Math.hypot(c.x-p.x,c.yN+p.z)<1.8&&w.pose==='weld')flag(`acc|cage|${c.name}|${f}`,'access',`${f}F ${c.name}（${axisLabel(c.x,c.yN)}）柱續接在內柱，沒有作業吊籠，需要確認作業平台`,p,f);}
+    if(w.home>hoistMax()&&w.trade==='steel')flag(`acc|ladder|${w.home}`,'access',`施工電梯只到 ${hoistMax()}F，鋼構在 ${w.home}F 作業要爬梯上去，需確認爬梯、安全母索`,landAt(hoistMax()),hoistMax());
+    if(isSteelLv(f)&&f!==8&&(w.role==='st_conn'||w.role==='st_bolt'))flag(`acc|lifeline|${f}`,'access',`${f}F 鋼梁上接合、鎖螺栓（無樓板），需確認安全母索與安全帶掛點`,p,f);
+    if(f===CYCN&&CYC.pour<1){const edge=Math.min(p.x+0.6,31.6-p.x,-p.z+0.6,27.4+p.z);const scafTop=Math.max(LV(3)+1.5,scafN>3?LV(scafN)+1.5:0);if(edge<1.0&&scafTop<LV(f)+1.0)flag(`edge|${f}|${Math.round(p.x/4)}|${Math.round(-p.z/4)}`,'edge',`${f}F 版邊作業，外側施工架只到 ${floorOfY(scafTop-1.5)}F，需要護欄或施工架`,p,f);}});
+  // hoist queue
+  const q=qLen();if(q>HQ.cap){const est=Math.ceil(q/HQ.cap)*(2*hoistY(hoistMax())/HQ.speed+40)/60;flag(`hoist|${Math.floor(simT/30)}`,'hoist',`施工電梯排隊 ${q} 人（車廂限 ${HQ.cap} 人），最後一位預估再等 ${est.toFixed(0)} 分`,HOIST_G,1);}
+  // schedule-level overlap on the cycle floor
+  const crews=PLAN.active.filter(r=>r.crews.some(c=>['form','rebar','mep'].includes(c))&&r.kind!=='pour');if(crews.length>=3)flag(`overlap|plan|${DATE}`,'overlap',`今天 ${CYCN}F 排了 ${crews.length} 項 RC 工序同時進行：${crews.map(r=>r.short).join('、')}`,V(15,13,LV(CYCN)),CYCN);
+}
+// overlay
+const CHKG=new THREE.Group();scene.add(CHKG);let chkShown=true;
+const chkMats={bad:new THREE.MeshBasicMaterial({color:0xef4b3f,transparent:true,opacity:.28,depthWrite:false,side:THREE.DoubleSide}),warn:new THREE.MeshBasicMaterial({color:0xf2b233,transparent:true,opacity:.3,depthWrite:false,side:THREE.DoubleSide})};
+const heatMat=new THREE.MeshBasicMaterial({color:0xff3b2f,transparent:true,opacity:.45,depthWrite:false});
+function drawChecks(){while(CHKG.children.length){const c=CHKG.children.pop();if(c.geometry!==unitBox&&c.geometry)c.geometry.dispose();}
+  const active=[...CHK.values()].filter(c=>c.day===DATE&&simT-c.last<3);
+  active.forEach(c=>{const lvl=TYPE[c.type][1];if(c.type==='crowd'||c.type==='overlap'){const m=c.key.split('|');if(m.length===4&&m[1]!=='plan'){const i=+m[2],j=+m[3],f=+m[1];const w=BAYX[i+1]-BAYX[i],d=BAYY[j+1]-BAYY[j];const b=new THREE.Mesh(unitBox,chkMats[lvl]);b.scale.set(w-0.3,2.2,d-0.3);b.position.set((BAYX[i]+BAYX[i+1])/2,LV(f)+1.1,-(BAYY[j]+BAYY[j+1])/2);b.renderOrder=5;CHKG.add(b);return;}}
+    const r=new THREE.Mesh(new THREE.TorusGeometry(1.4,0.12,8,32),chkMats[lvl]);r.rotation.x=Math.PI/2;r.position.copy(c.pos).add(new THREE.Vector3(0,0.15,0));CHKG.add(r);});
+  [...heat.entries()].filter(([k,v])=>v>20).forEach(([k,v])=>{const [f,x,y]=k.split('|').map(Number);const m=new THREE.Mesh(unitBox,heatMat);m.scale.set(2,0.04,2);m.position.set(x*2,(f===1?0.12:LV(f)+0.12),-y*2);CHKG.add(m);});
+  applyClip(CHKG);CHKG.visible=chkShown;}
+function renderChecks(){const day=CHKLOG.filter(c=>c.day===DATE);const cnt={};day.forEach(c=>cnt[c.type]=(cnt[c.type]||0)+1);
+  $('#chkCount').textContent=day.length?`${day.length} 項`:'無';
+  $('#chkChips').innerHTML=Object.entries(cnt).map(([t,n])=>`<span class="chip ${TYPE[t][1]}">${TYPE[t][0]} ${n}</span>`).join('')||'<span class="sub">目前沒有衝突</span>';
+  $('#chkList').innerHTML=day.slice(0,10).map((c,i)=>`<li data-i="${i}" class="${simT-c.last<3?'live':''}"><span class="num">${hhmm(c.first)}</span><span><span class="tag" style="background:${TYPE[c.type][1]==='bad'?'#ef6158':'#f0c24b'}">${TYPE[c.type][0]}</span>${esc(c.msg)}</span></li>`).join('');
+  $('#chkList').querySelectorAll('li').forEach(li=>li.onclick=()=>{const c=day[+li.dataset.i];if(c.floor>=2)setCut(c.floor);const p=c.pos;flyTo(p.clone().add(new THREE.Vector3(0,1,0)),p.clone().add(new THREE.Vector3(10,12,14)),1.2);});
+  const S=HQ.stats,ws=S.waits;$('#hoSt').textContent={idle:'待命',moving:HQ.target>HQ.stop?'上行':'下行',doors:'開門'}[HQ.state]||'—';$('#hoSt').className='chip '+(HQ.state==='idle'?'mute':'info');
+  $('#hoPos').textContent=`${HQ.state==='moving'?floorOfY(HQ.y)+'F 附近':(HQ.stop===1?'1F':HQ.stop+'F')}`;$('#hoCar').textContent=`${HQ.riders.length} / ${HQ.cap}`;
+  $('#hoQ').textContent=`地面 ${HQ.up.length}、樓上 ${qLen()-HQ.up.length}`;$('#hoMax').textContent=ws.length?`${S.maxWait.toFixed(1)} 分（${hhmm(S.maxWaitAt)}）`:'—';
+  $('#hoAvg').textContent=ws.length?`${(ws.reduce((a,b)=>a+b,0)/ws.length).toFixed(1)} 分 · ${ws.length} 人次`:'—';$('#hoMorn').textContent=S.morningDone?hhmm(S.morningDone):'—';$('#hoTop').textContent=`1F、3F～${hoistMax()}F（2F 不停）`;}
+
+/* =====================================================================
    18. main loop
    ===================================================================== */
-let last=performance.now(),uiT=0,aqT=0,stateT=0;
+let last=performance.now(),uiT=0,aqT=0,stateT=0,drawT=0;
+function simStep(ds){const n=Math.min(60,Math.max(1,Math.ceil(ds*60)));const sub=ds/n,sec=sub*60;
+  for(let i=0;i<n;i++){simT+=sub;if(simT>=TT.end){setDate(DATE+1,TT.start);log(`${dLabel(DATE)} 開始`);}
+    WORKERS.forEach(w=>updateWorker(w,sec,sub,simT));updateCrane(sec,sub,simT);updateVehicles(sec,simT);hoistUpdate(sec);
+    WORKERS.forEach(w=>{if(w.g.visible&&!w.path.length)syncCollider(w);});if(PHYS)PHYS.world.step();
+    stateT+=sub;if(stateT>3){stateT=0;applyDateState(simT,false);}
+    chkT+=sub;if(chkT>=1){chkT=0;runChecks();}}
+  updateWeather(simT,ds);}
 function frame(now){
   const realDt=Math.min(0.5,(now-last)/1000);const dtR=Math.min(0.05,realDt);last=now;
-  const k=speed/60,dv=dtR*k,ds=dtR*k;
-  if(speed>0){
-    simT+=ds;if(simT>=TT.end){setDate(DATE+1,TT.start);log(`${dLabel(DATE)} 開始`);}
-    WORKERS.forEach(w=>updateWorker(w,dv,ds,simT));updateCrane(dv,ds,simT);updateVehicles(dv,simT);updateWeather(simT,ds);
-    const tgtY=hoistStops[hoistI%hoistStops.length]();const cy=cage.position.y;if(Math.abs(cy-tgtY)<0.02){hoistWait-=dv;if(hoistWait<=0){hoistI++;hoistWait=rnd(3,7);}}else cage.position.y=approach(cy,tgtY,2.4*dv);
-    WORKERS.forEach(w=>{if(w.jump>0)w.jump=Math.max(0,w.jump-dtR*1.6);});
-    stateT+=ds;if(stateT>3){stateT=0;applyDateState(simT,false);}
-  }
+  const k=speed/60,ds=dtR*k;
+  if(speed>0){simStep(ds);WORKERS.forEach(w=>{if(w.jump>0)w.jump=Math.max(0,w.jump-dtR*1.6);});}
+  updateTraffic(dtR*clamp(speed/10,0.3,3));WORKERS.forEach(w=>{w.animT+=dtR;});
   if(steelDirty)rebuildSteel();
   WORKERS.forEach(w=>{if(w.g.visible)applyPose(w);});syncInstances();
-  updateFX(speed>0?dv:0);updateSun(simT);
+  updateFX(speed>0?dtR:0);updateSun(simT);
   if(selected){ring.position.copy(selected.g.position).add(new THREE.Vector3(0,0.05,0));ring.visible=selected.g.visible;}
   if(flight){flight.t+=realDt;const f=clamp(flight.t/flight.dur,0,1),e=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2;camera.position.lerpVectors(flight.p0,flight.p1,e);controls.target.lerpVectors(flight.t0,flight.t1,e);if(f>=1)flight=null;}
   else if(follow&&follow.g.visible){const tgt=follow.g.position.clone().add(new THREE.Vector3(0,1.0,0));const d=tgt.clone().sub(controls.target);controls.target.add(d);camera.position.add(d);}
   controls.update();
-  uiT+=dtR;if(uiT>0.25){uiT=0;renderPanels();}
+  uiT+=dtR;if(uiT>0.25){uiT=0;renderPanels();renderChecks();}
+  drawT+=dtR;if(drawT>1){drawT=0;drawChecks();}
   aqT+=dtR;if(aqT>2){aqT=0;drawAQ({pm25:WX.pm25,pm10:WX.pm10,db:WX.db,t:WX.t,h:WX.h});}
   renderer.render(scene,camera);requestAnimationFrame(frame);
 }
-const hoistStops=[()=>0.6,()=>LV(CYCN),()=>LV(pick(HOIST_FLOORS.filter(n=>n>=3))||3),()=>0.6,()=>LV(Math.max(...HOIST_FLOORS)),()=>LV(CYCN-1>=3?CYCN-1:3)];let hoistI=0,hoistWait=3;
 
 // boot
 {const top=$('#top');const setH=()=>document.documentElement.style.setProperty('--topH',top.offsetHeight+'px');setH();new ResizeObserver(setH).observe(top);}
 window.__site={camera,controls,renderer,scene,setDate,jumpTo,useRows,RIGS,GROUPS,getPlan:()=>PLAN,getSched:()=>SCHED,
-  advance(mins,step=0.25){for(let m=0;m<mins;m+=step){simT+=step;if(simT>=TT.end)setDate(DATE+1,TT.start);WORKERS.forEach(w=>updateWorker(w,step,step,simT));updateCrane(step,step,simT);updateVehicles(step,simT);updateWeather(simT,step);if(m%3<step)applyDateState(simT,false);}if(steelDirty)rebuildSteel();renderPanels();
-    return {date:isoOf(DATE),t:hhmm(simT),lifts:ST.lifts,crane:crane.st,cfg:[CFG.seat.toFixed(1),CFG.clamp.toFixed(1)],top:TOP.lv,onDuty:WORKERS.filter(w=>w.onDuty).length,visible:WORKERS.filter(w=>w.g.visible).length,cyc:{...CYC},feed:FEED.slice(0,3).map(f=>hhmm(f.t)+' '+f.msg)};}};
+  advance(mins,step=0.25){for(let m=0;m<mins;m+=step)simStep(step);if(steelDirty)rebuildSteel();renderPanels();renderChecks();drawChecks();
+    return {date:isoOf(DATE),t:hhmm(simT),lifts:ST.lifts,crane:crane.st,cfg:[CFG.seat.toFixed(1),CFG.clamp.toFixed(1)],top:TOP.lv,onDuty:WORKERS.filter(w=>w.onDuty).length,phys:!!PHYS,hoist:{state:HQ.state,stop:HQ.stop,riders:HQ.riders.length,q:qLen(),...HQ.stats,waits:HQ.stats.waits.length},checks:CHKLOG.filter(c=>c.day===DATE).map(c=>TYPE[c.type][0]+'｜'+c.msg).slice(0,12),piles:PILES.length,visible:WORKERS.filter(w=>w.g.visible).length,cyc:{...CYC},feed:FEED.slice(0,3).map(f=>hhmm(f.t)+' '+f.msg)};}};
 buildTimeline();updateWeather(simT,0);
 {const tw=nowMinTW();simT=(tw>=TT.appear&&tw<TT.gone-20)?tw:9*60+20;}
 SRC={kind:'loading'};renderSource();
@@ -1420,6 +1604,7 @@ ROWS=[];setDate(TODAY,simT);
 connectNotion().then(()=>{if(!ROWS.length&&SRC.kind!=='notion'&&SRC.kind!=='loading'){ROWS=demoRows();setDate(DATE,simT);renderSource();}});
 setTimeout(()=>{if(!ROWS.length&&SRC.kind==='loading'){SRC={kind:'demo',msg:'Notion 還沒回應，先用示範排程。'};ROWS=demoRows();setDate(DATE,simT);renderSource();}},12000);
 drawAQ({pm25:WX.pm25,pm10:WX.pm10,db:WX.db,t:WX.t,h:WX.h});
+applyClip(scene);initPhysics().then(()=>applyClip(scene));
 $('#loading').remove();
 requestAnimationFrame(t=>{last=t;frame(t);});
 </script>
