@@ -180,6 +180,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
       <button data-speed="0" title="暫停">❚❚</button><button data-speed="30">×30</button><button data-speed="60" class="on">×60</button><button data-speed="240">×240</button>
     </div>
     <button id="btnNet" class="ghost on" title="顯示或隱藏安全網">安全網</button>
+    <button id="btnNb" class="ghost on" title="顯示或隱藏鄰房">鄰房</button>
     <button id="btnView" class="ghost">回到全景</button>
     <button id="btnL" class="ghost narrow">現場</button>
     <button id="btnR" class="ghost narrow">工進</button>
@@ -294,6 +295,10 @@ const GNAME_X=['1','2','3','4'], GNAME_Y=['D','C','B','A'];
 const LV=n=> n<=1?0.2 : n===2?4.4 : 7.9+(n-3)*3.5;   // 3FL = GL+790, 每層 350
 const FY=n=> n===0?0.1 : n===8?LV(8)+0.03 : LV(n);
 const isSteelLv=n=>n>=4&&n!==8;
+// 塔吊 TOP SKY TD2030（舉臂固定式，臂長 20 m）中心：2-3／B-A（施工電梯平面位置圖 115.09.18）
+const CR={x:15.35,yN:22.1}; const REACH=19.5;
+const inReach=(x,yN)=>Math.hypot(x-CR.x,yN-CR.yN)<=REACH;
+function inPoly(x,y,P){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const [xi,yi]=P[i],[xj,yj]=P[j];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c;}return c;}
 const V=(x,yN,y=0)=>new THREE.Vector3(x,y,-yN);
 function axisLabel(x,yN){
   let xl,yl; const t=0.7;
@@ -408,28 +413,31 @@ const rampEdge=(side,off=0)=>RAMP.map(p=>[p.x+(-p.dy)*side*(RHW+off),p.yN+(p.dx)
 const RAMP_HOLE=[...rampEdge(1,0.2),...rampEdge(-1,0.2).reverse()];
 flat([[-450,-450],[450,-450],[450,450],[-450,450]],0,mat.ground,[SITE.slice().reverse()]);
 flat(SITE,0.06,mat.dirt,[RAMP_HOLE.slice().reverse()]);
-{ // ramp surface
-  const pos=[],uv=[],idx=[];RAMP.forEach((p,i)=>{const nx=-p.dy,ny=p.dx;pos.push(p.x+nx*RHW,p.y,-(p.yN+ny*RHW),p.x-nx*RHW,p.y,-(p.yN-ny*RHW));uv.push(0,p.s/4,1,p.s/4);if(i){const a=(i-1)*2;idx.push(a,a+1,a+2,a+1,a+3,a+2);}});
+{ const pos=[],uv=[],idx=[];RAMP.forEach((p,i)=>{const nx=-p.dy,ny=p.dx;pos.push(p.x+nx*RHW,p.y,-(p.yN+ny*RHW),p.x-nx*RHW,p.y,-(p.yN-ny*RHW));uv.push(0,p.s/4,1,p.s/4);if(i){const a=(i-1)*2;idx.push(a,a+1,a+2,a+1,a+3,a+2);}});
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();
   const m=new THREE.Mesh(g,mat.ramp);m.receiveShadow=true;m.material.side=THREE.DoubleSide;scene.add(m);
-  // retaining walls + 110 cm railing
   const walls=[],rails=[];for(const side of [1,-1]){const e=rampEdge(side,0.1);for(let i=1;i<e.length;i++){const a=e[i-1],b=e[i];if(a[0]>-1.6&&b[0]>-1.6)continue;const L=Math.hypot(b[0]-a[0],b[1]-a[1]);const ang=Math.atan2(b[1]-a[1],b[0]-a[0]);const yb=RAMP[i].y-0.4,yt=0.28;
     walls.push({p:[(a[0]+b[0])/2,(yb+yt)/2,-(a[1]+b[1])/2],s:[L+0.05,yt-yb,0.22],r:[0,ang,0]});rails.push({p:[(a[0]+b[0])/2,yt+0.82,-(a[1]+b[1])/2],s:[L+0.05,0.06,0.06],r:[0,ang,0]});if(i%2)rails.push({p:[a[0],yt+0.41,-a[1]],s:[0.05,0.82,0.05]});}}
   instBoxes(walls,mat.concreteDark);instBoxes(rails,mat.galv,{cast:false});
   box(0.25,0.9,RHW*2,MS(0x5d6468,{metalness:.5}),-6.65,0.5,-27.25).rotation.y=Math.PI/2; // 防水閘門
   box(4.5,2.6,RHW*2+0.4,mat.dark,1.6,-1.25,-15.75,scene,false);                       // tunnel into B1
 }
-const roads={r27:[[-70,31.9],[38,31.9],[38,39.9],[-70,39.9]],r31:[[30,39.9],[38.6,39.9],[48.4,18.2],[90,16.5],[90,8],[52,9.4],[41.4,10.6],[34,31.9]],r11:[[-70,-9.0],[90,-9.0],[90,-14.45],[-70,-14.45]],r13:[[-46,-90],[-40,-90],[-40,90],[-46,90]]};
-Object.values(roads).forEach((p,i)=>flat(p,0.03+i*0.002,mat.asphalt));
+// 道路（A207a 建照圖＋地圖）：27 巷 8 m、11 巷 5.45 m；南京東路一段 31 巷 8 m 沿基地東北斜邊，
+// 繞過 7R（31 巷 6 號）北側後往南；31 巷以東是公園
+const R31=[[31.2,39.9],[34,31.9],[41.4,10.6],[52.0,9.2],[52.2,-80],[60.2,-80],[60,13.2],[48.96,13.22],[41.56,34.52],[39.69,39.9]];
+const R31N=[[31.2,39.9],[39.69,39.9],[54,125],[45.5,125]];
+const PARK=[[40.6,39.9],[54.6,125],[60,170],[220,170],[220,-80],[61,-80],[60.8,13.9],[49.4,13.9],[42.2,34.6]];
+[[[-80,31.9],[36,31.9],[36,39.9],[-80,39.9]],R31,R31N,[[-80,-9.0],[56,-9.0],[56,-14.45],[-80,-14.45]],[[-46,-90],[-40,-90],[-40,90],[-46,90]]].forEach((p,i)=>flat(p,0.03+i*0.002,mat.asphalt));
+flat(PARK,0.04,mat.grass);
+{const pw=MS(0xb9b3a7,{roughness:1});const e=[[40.6,39.9],[42.2,34.6],[49.4,13.9],[60.8,13.9],[61,-80]];for(let i=1;i<e.length;i++){const a=e[i-1],b=e[i];const L=Math.hypot(b[0]-a[0],b[1]-a[1]);const m=box(L,0.12,1.6,pw,(a[0]+b[0])/2+0.6,0.06,-(a[1]+b[1])/2,scene,false);m.rotation.y=Math.atan2(b[1]-a[1],b[0]-a[0]);}}
 const curbMat=MS(0xb3322c);
-[[[-1.4,31.95],[34,31.95]],[[-4.8,-9.05],[41.4,-9.05]]].forEach(([a,b])=>box(b[0]-a[0],0.04,0.18,curbMat,(a[0]+b[0])/2,0.05,-a[1]));
-const yb=new THREE.MeshBasicMaterial({color:0xd7b43a});for(let i=0;i<7;i++) box(0.12,0.02,7.6,yb,-12+i*1.4,0.045,-35.9,scene,false);
-flat([[50,18],[160,14],[160,120],[44,120],[40,42]],0.04,mat.grass);
+[[[-1.4,31.95],[34,31.95]],[[-4.8,-9.05],[23,-9.05]],[[27,-9.05],[41.4,-9.05]]].forEach(([a,b])=>box(b[0]-a[0],0.04,0.18,curbMat,(a[0]+b[0])/2,0.05,-a[1]));
+const yb=new THREE.MeshBasicMaterial({color:0xd7b43a});for(let i=0;i<7;i++) box(0.12,0.02,7.6,yb,4+i*1.4,0.045,-35.9,scene,false);
 const treeGeo=new THREE.IcosahedronGeometry(1,0);
 function tree(x,yN,s=1){const g=new THREE.Group();const t=new THREE.Mesh(new THREE.CylinderGeometry(.18*s,.25*s,3.2*s,6),mat.trunk);t.position.y=1.6*s;t.castShadow=true;g.add(t);
   for(let i=0;i<3;i++){const l=new THREE.Mesh(treeGeo,i%2?mat.leaf:mat.leaf2);l.scale.setScalar(rnd(1.6,2.3)*s);l.position.set(rnd(-.9,.9)*s,(3.6+rnd(0,1.4))*s,rnd(-.9,.9)*s);l.castShadow=true;g.add(l);}g.position.set(x,0,-yN);scene.add(g);}
-for(let i=0;i<34;i++) tree(rnd(52,150),rnd(22,115),rnd(1,1.5));
-[-30,-20,-8,6,18,30,48,62,76].forEach(x=>tree(x,-15.8,1.1));
+for(let i=0,n=0;i<400&&n<46;i++){const x=rnd(44,150),yN=rnd(-75,150);if(!inPoly(x,yN,PARK))continue;if(inPoly(x-3,yN,PARK)&&inPoly(x,yN+3,PARK)&&inPoly(x,yN-3,PARK)){tree(x,yN,rnd(1,1.5));n++;}}
+[-30,-20,-8,6,18,30,42].forEach(x=>tree(x,-15.8,1.1));
 tree(-8.6,9.2,0.9);tree(-3.2,9.0,0.8);
 function facadeTex({base='#cdb89a',win='#3a4651',floors=8,bays=6,ac=true,balcony=false,pil=null,frames=false,glass=false}){
   return canvasTex(256,512,(x,w,h)=>{
@@ -445,20 +453,21 @@ function facadeTex({base='#cdb89a',win='#3a4651',floors=8,bays=6,ac=true,balcony
     if(pil){x.fillStyle=pil;for(let b=0;b<=bays;b+=2)x.fillRect(b*bw-5,0,10,h);}
   });
 }
+const NEIGH=new THREE.Group();scene.add(NEIGH);
 function building(x0,x1,y0,y1,h,opts,roof=0x8e9093){const t=facadeTex(opts);const side=MS(0xffffff,{map:t,roughness:.85});const top=MS(roof,{roughness:.95});
-  const m=new THREE.Mesh(unitBox,[side,side,top,top,side,side]);m.scale.set(x1-x0,h,y1-y0);m.position.set((x0+x1)/2,h/2,-(y0+y1)/2);m.castShadow=true;m.receiveShadow=true;scene.add(m);}
+  const m=new THREE.Mesh(unitBox,[side,side,top,top,side,side]);m.scale.set(x1-x0,h,y1-y0);m.position.set((x0+x1)/2,h/2,-(y0+y1)/2);m.castShadow=true;m.receiveShadow=true;NEIGH.add(m);}
 building(-24,-11.4,13,31.4,26,{base:'#cbb28e',floors:8,bays:6});
 building(-18,-5.6,-8.6,6.4,13.5,{base:'#c4c7c9',floors:4,bays:5},0xa83a2e);
 building(-27,-18.5,-8.6,6.4,7,{base:'#b9a68c',floors:2,bays:3},0x8a6d4e);
 building(-33,-24.5,13,30,18,{base:'#d7d3cb',floors:6,bays:4});
-building(42.6,51.6,-8.6,8.6,23,{base:'#cfcfcb',floors:7,bays:4});
+building(42.6,51.6,-8.6,8.6,23,{base:'#cfcfcb',floors:7,bays:4});                 // 7R（31 巷 6 號）
 building(-22,-4,40.6,56,30,{base:'#e3e2dd',floors:9,bays:6,frames:true});
 building(-3,14,40.6,52,15,{base:'#bfb3a3',floors:5,bays:6});
-building(15,29,40.6,54,22,{base:'#d6c7ae',floors:7,bays:5});
+building(15,29.5,40.6,54,22,{base:'#d6c7ae',floors:7,bays:5});
 building(-6,26,-15.6,-38,84,{base:'#d9d4ca',floors:26,bays:8,balcony:true,pil:'#e8e3d8'},0x9a9a96);
-building(27,44,-15.6,-34,30,{base:'#cbbca6',floors:9,bays:5});
+building(27,50,-15.6,-34,30,{base:'#cbbca6',floors:9,bays:5});
 building(-36,-14,-20,-46,70,{glass:true,floors:18,bays:8},0x6d7880);
-for(let i=0;i<42;i++){const a=rnd(0,Math.PI*2),r=rnd(95,210);const x=16+Math.cos(a)*r,yN=10+Math.sin(a)*r;if(x>38&&yN>-30)continue;
+for(let i=0;i<42;i++){const a=rnd(0,Math.PI*2),r=rnd(95,210);const x=16+Math.cos(a)*r,yN=10+Math.sin(a)*r;if(x>36||inPoly(x,yN,PARK))continue;
   const w=rnd(12,26),d=rnd(12,24),h=pick([12,18,24,30,42,60]);building(x-w/2,x+w/2,yN-d/2,yN+d/2,h,{base:pick(['#cfc6b6','#d8d6d0','#bfc3c5','#c9b89c']),floors:Math.round(h/3.3),bays:5});}
 
 /* =====================================================================
@@ -468,7 +477,7 @@ const P1=[[-1.7,27.0],[31.5,27.0],[31.5,12.0],[38.3,12.0],[38.3,-4.7],[-1.7,-4.7
 const TP=[[-0.6,27.4],[31.6,27.4],[31.6,-4.0],[20.7,-4.0],[20.7,-0.6],[-0.6,-0.6]];
 slab(P1,0.2,0.3,mat.concrete); slab(P1,4.4,0.25,mat.concrete);
 const COLS=[];for(let j=0;j<4;j++)for(let i=0;i<4;i++){let x=GX[i],yN=GYL[j],w=1.15,d=1.05;if(i===2&&(j===1||j===2)){x=20.425;w=1.6;d=0.8;}
-  COLS.push({x,yN,w,d,name:'C'+(j*4+i+1),corner:(i===0||i===3)&&(j===0||j===3),perim:i===0||i===3||j===0||j===3,zone:(i===1||i===2)?'T':'N'});}
+  COLS.push({x,yN,w,d,name:'C'+(j*4+i+1),corner:(i===0||i===3)&&(j===0||j===3),perim:i===0||i===3||j===0||j===3,zone:inReach(x,yN)?'T':'N'});}
 const EXTC=[[0.125,-4.35],[9.125,-4.35],[20.475,-4.525],[31.25,-4.475],[37.925,-4.225],[38.05,0.075],[35.02,10.025]];
 instBoxes([...COLS.map(c=>({p:[c.x,2.3,-c.yN],s:[c.w,4.0,c.d]})),...EXTC.map(e=>({p:[e[0],2.3,-e[1]],s:[0.85,4.0,0.6]}))],mat.concreteDark);
 instBoxes([{p:[11.2,2.3,-13.4],s:[0.25,4,7.4]},{p:[17.8,2.3,-13.4],s:[0.25,4,7.4]},{p:[14.5,2.3,-9.8],s:[6.6,4,0.25]},{p:[24.2,2.3,-12.4],s:[0.25,4,6.2]}],mat.concreteDark);
@@ -478,29 +487,42 @@ function beamSegs(){const s=[];
   for(let i=0;i<4;i++)for(let j=0;j<3;j++) s.push({a:[GX[i],GYL[j]],b:[GX[i],GYL[j+1]],k:'G',name:`G${i+1}-${j+1}`});
   for(let i=0;i<3;i++)for(let j=0;j<3;j++){const ym=(GYL[j]+GYL[j+1])/2;s.push({a:[GX[i],ym],b:[GX[i+1],ym],k:'b',name:`b${i+1}-${j+1}`});}
   s.push({a:[GX[2],-4.0],b:[GX[3],-4.0],k:'b',name:'CBE-3'},{a:[GX[2],-4.0],b:[GX[2],0],k:'b',name:'CG3-0'},{a:[GX[3],-4.0],b:[GX[3],0],k:'b',name:'CG4-0'});
-  s.forEach(sg=>{const mx=(sg.a[0]+sg.b[0])/2;sg.zone=(mx>=9.3&&mx<=20.9)?'T':'N';});return s;}
+  s.forEach(sg=>{const mx=(sg.a[0]+sg.b[0])/2,my=(sg.a[1]+sg.b[1])/2;sg.zone=inReach(mx,my)?'T':'N';});return s;}
 const SEGS=beamSegs();
 function segXform(sg,top,hG=0.9,wG=0.4,hb=0.6,wb=0.3){
   const h=sg.k==='G'?hG:hb,w=sg.k==='G'?wG:wb;const dx=sg.b[0]-sg.a[0],dy=sg.b[1]-sg.a[1];const L=Math.hypot(dx,dy)-(sg.k==='G'?1.0:0.35);
   const cx=(sg.a[0]+sg.b[0])/2,cy=(sg.a[1]+sg.b[1])/2;const alongX=Math.abs(dx)>Math.abs(dy);
   return {p:[cx,top-h/2,-cy],s:alongX?[L,h,w]:[w,h,L],alongX,L,cx,cy,h};}
 
-// 3F (current slab cycle): beam forms, deck tiles, shoring, 2F column forms
+// current RC cycle (built at the 3F reference, lifted to the cycle floor N): beam forms, deck tiles, shoring, (N-1)F column / wall forms
+const CYCG=new THREE.Group();scene.add(CYCG);let CYCN=3;
 const BF3=SEGS.map(sg=>({...segXform(sg,LV(3),1.1,0.68,0.75,0.5),sg}));
-instBoxes(BF3.map(b=>({p:[b.p[0],b.p[1]-0.03,b.p[2]],s:b.s})),mat.ply);
+instBoxes(BF3.map(b=>({p:[b.p[0],b.p[1]-0.03,b.p[2]],s:b.s})),mat.ply,{parent:CYCG});
 const BF3o=BF3.slice().sort((a,b)=>a.cx-b.cx);
-const instBR=new THREE.InstancedMesh(unitBox,mat.rebarSolid,BF3.length);instBR.castShadow=true;scene.add(instBR);
+const instBR=new THREE.InstancedMesh(unitBox,mat.rebarSolid,BF3.length);instBR.castShadow=true;CYCG.add(instBR);
 const TILES=[];for(let i=0;i<8;i++)for(let j=0;j<8;j++){const w=32.2/8,d=28/8;TILES.push({cx:-0.6+w*(i+.5),cy:-0.6+d*(j+.5),w,d});}
 for(let i=0;i<3;i++){const w=10.9/3;TILES.push({cx:20.7+w*(i+.5),cy:-2.3,w,d:3.4});}
 TILES.sort((a,b)=>(a.cx-b.cx)||(b.cy-a.cy));TILES.forEach((t,i)=>{t.i=i;t.rot=Math.random()<.5?0:Math.PI;});
 const instForm=new THREE.InstancedMesh(unitBox,mat.ply,TILES.length),instReb=new THREE.InstancedMesh(unitBox,mat.rebar,TILES.length),instMep=new THREE.InstancedMesh(unitBox,mat.mep,TILES.length),instConc=new THREE.InstancedMesh(unitBox,mat.concFresh,TILES.length);
-instForm.receiveShadow=instForm.castShadow=true;instReb.castShadow=true;instConc.receiveShadow=instConc.castShadow=true;[instForm,instReb,instMep,instConc].forEach(m=>scene.add(m));
+instForm.receiveShadow=instForm.castShadow=true;instReb.castShadow=true;instConc.receiveShadow=instConc.castShadow=true;[instForm,instReb,instMep,instConc].forEach(m=>CYCG.add(m));
 {const L=[];for(let x=0.6;x<31.2;x+=1.9)for(let y=0.4;y<27;y+=1.9){if(COLS.some(c=>Math.abs(c.x-x)<1.1&&Math.abs(c.yN-y)<1.1))continue;L.push({p:[x,(4.4+LV(3)-0.06)/2,-y],s:[0.07,LV(3)-0.06-4.4,0.07]});}
- for(let x=21.3;x<31.2;x+=1.9)L.push({p:[x,(4.4+LV(3))/2,2.2],s:[0.07,3.44,0.07]});instBoxes(L,mat.galv,{cast:false});}
-instBoxes(COLS.map(c=>({p:[c.x,(4.4+LV(3))/2,-c.yN],s:[c.w-0.2,3.5,c.d-0.2]})),mat.steelY);
-{const L=[];COLS.forEach(c=>{for(const sx of [-1,1])for(const sz of [-1,1])L.push({p:[c.x+sx*(c.w/2-0.08),(4.4+LV(3))/2,-c.yN+sz*(c.d/2-0.08)],s:[0.05,3.5,0.05]});for(let k=0;k<6;k++)L.push({p:[c.x,4.7+k*0.55,-c.yN],s:[c.w-0.1,0.03,c.d-0.1]});});instBoxes(L,mat.rebarSolid,{cast:false});}
-const instCF=new THREE.InstancedMesh(unitBox,mat.ply,COLS.length);instCF.castShadow=true;scene.add(instCF);
-const CYC={colForm:0,beamRebar:0,slabForm:0,slabRebar:0,mep:0,pour:0};   // 0..1, driven by the schedule
+ for(let x=21.3;x<31.2;x+=1.9)L.push({p:[x,(4.4+LV(3))/2,2.2],s:[0.07,3.44,0.07]});instBoxes(L,mat.galv,{cast:false,parent:CYCG});}
+instBoxes(COLS.map(c=>({p:[c.x,(4.4+LV(3))/2,-c.yN],s:[c.w-0.2,3.5,c.d-0.2]})),mat.steelY,{parent:CYCG});
+{const L=[];COLS.forEach(c=>{for(const sx of [-1,1])for(const sz of [-1,1])L.push({p:[c.x+sx*(c.w/2-0.08),(4.4+LV(3))/2,-c.yN+sz*(c.d/2-0.08)],s:[0.05,3.5,0.05]});for(let k=0;k<6;k++)L.push({p:[c.x,4.7+k*0.55,-c.yN],s:[c.w-0.1,0.03,c.d-0.1]});});instBoxes(L,mat.rebarSolid,{cast:false,parent:CYCG});}
+const instCF=new THREE.InstancedMesh(unitBox,mat.ply,COLS.length);instCF.castShadow=true;CYCG.add(instCF);
+// core walls (梯廳、電梯井): rebar → forms → concrete
+const CORE=[{x:11.2,z:-13.4,sx:0.25,sz:7.4},{x:17.8,z:-13.4,sx:0.25,sz:7.4},{x:14.5,z:-9.8,sx:6.6,sz:0.25},{x:24.2,z:-12.4,sx:0.25,sz:6.2}];
+const matWallReb=new THREE.MeshStandardMaterial({map:T_rebar,transparent:true,alphaTest:.4,roughness:.8,metalness:.3,side:THREE.DoubleSide});
+const instWR=new THREE.InstancedMesh(unitBox,matWallReb,CORE.length),instWF=new THREE.InstancedMesh(unitBox,mat.ply,CORE.length),instWC=new THREE.InstancedMesh(unitBox,mat.concreteDark,CORE.length);
+[instWR,instWF,instWC].forEach(m=>{m.castShadow=true;CYCG.add(m);});
+// finished RC floors below the cycle floor (slab + encased beams + columns + walls)
+const RC={slab:new THREE.InstancedMesh(unitBox,MS(0xa9aba8,{map:T_concrete}),60),beam:new THREE.InstancedMesh(unitBox,mat.concreteDark,SEGS.length*26),col:new THREE.InstancedMesh(unitBox,mat.concreteDark,16*26),wall:new THREE.InstancedMesh(unitBox,mat.concreteDark,4*26)};
+Object.values(RC).forEach(m=>{m.castShadow=m.receiveShadow=true;m.count=0;scene.add(m);});
+function rebuildRC(slabF,colF){let i=0,j=0,k=0,l=0;
+  slabF.forEach(f=>{setInst(RC.slab,i++,[15.5,LV(f)-0.11,-13.4],[32.2,0.22,28]);setInst(RC.slab,i++,[26.15,LV(f)-0.11,2.3],[10.9,0.22,3.4]);BF3.forEach(b=>setInst(RC.beam,k++,[b.cx,LV(f)-b.h/2,-b.cy],b.s));});
+  colF.forEach(f=>{COLS.forEach(c=>setInst(RC.col,j++,[c.x,(LV(f-1)+LV(f))/2,-c.yN],[c.w,LV(f)-LV(f-1)-0.02,c.d]));CORE.forEach(w=>setInst(RC.wall,l++,[w.x,(LV(f-1)+LV(f))/2,w.z],[w.sx,LV(f)-LV(f-1)-0.02,w.sz]));});
+  RC.slab.count=i;RC.beam.count=k;RC.col.count=j;RC.wall.count=l;Object.values(RC).forEach(m=>m.instanceMatrix.needsUpdate=true);}
+const CYC={colForm:0,wallRebar:0,beamRebar:0,slabForm:0,slabRebar:0,mep:0,pour:0};   // 0..1, driven by the schedule
 function refreshCycle(){
   const n=TILES.length,nf=Math.round(CYC.slabForm*n),nr=Math.min(nf,Math.round(CYC.slabRebar*n)),nm=Math.min(nf,Math.round(CYC.mep*n)),nc=Math.round(CYC.pour*n);
   TILES.forEach((t,i)=>{const conc=i<nc;
@@ -509,8 +531,10 @@ function refreshCycle(){
     setInst(instReb,i,[t.cx,LV(3)+0.07,-t.cy],i<nr&&!conc?[t.w,0.02,t.d]:[0,0,0]);
     setInst(instConc,i,[t.cx,LV(3)+0.06,-t.cy],conc?[t.w+0.01,0.14,t.d+0.01]:[0,0,0]);});
   const nb=Math.round(CYC.beamRebar*BF3o.length);BF3o.forEach((b,i)=>setInst(instBR,BF3.indexOf(b),[b.cx,LV(3)+0.07,-b.cy],i<nb&&CYC.pour<1?(b.alongX?[b.L,0.14,0.42]:[0.42,0.14,b.L]):[0,0,0]));
-  const nc2=Math.round(CYC.colForm*COLS.length);COLS.forEach((c,i)=>setInst(instCF,i,[c.x,(4.4+LV(3)-0.05)/2,-c.yN],i<nc2?[c.w+0.06,3.45,c.d+0.06]:[0,0,0]));
-  [instForm,instReb,instMep,instConc,instBR,instCF].forEach(m=>m.instanceMatrix.needsUpdate=true);
+  const poured=CYC.pour>=1;const nc2=Math.round(CYC.colForm*COLS.length);COLS.forEach((c,i)=>setInst(instCF,i,[c.x,(4.4+LV(3)-0.05)/2,-c.yN],i<nc2&&!poured?[c.w+0.06,3.45,c.d+0.06]:[0,0,0]));
+  const nwr=Math.round(CYC.wallRebar*CORE.length),nwf=Math.round(CYC.colForm*CORE.length),yw=(4.4+LV(3))/2;
+  CORE.forEach((w,i)=>{setInst(instWR,i,[w.x,yw,w.z],i<nwr&&!poured?[w.sx+0.05,3.4,w.sz+0.05]:[0,0,0]);setInst(instWF,i,[w.x,yw,w.z],i<nwf&&!poured?[w.sx+0.16,3.42,w.sz+0.16]:[0,0,0]);setInst(instWC,i,[w.x,yw,w.z],poured?[w.sx,3.45,w.sz]:[0,0,0]);});
+  [instForm,instReb,instMep,instConc,instBR,instCF,instWR,instWF,instWC].forEach(m=>m.instanceMatrix.needsUpdate=true);
 }
 // 8F DECK 遮斷
 {const g=new THREE.ShapeGeometry(polyShape(TP));g.rotateX(-Math.PI/2);const uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)/32,uv.getY(i)/32);
@@ -562,14 +586,17 @@ function rebuildNets(){
   let i=0;const spliceY=TOP.col-3*3.5+0.0;COLS.filter(c=>c.perim).forEach(c=>{const ox=c.x<1?-1:c.x>30?1:0,oz=c.yN<1?1:c.yN>26?-1:0;for(const y of [spliceY-0.45,TOP.col-0.6]){setInst(instCage,i++,[c.x+ox*1.0,y,-c.yN+oz*1.0],[ox?0.9:1.7,1.1,oz?0.9:1.7]);}});instCage.count=i;instCage.instanceMatrix.needsUpdate=true;
 }
 
-// scaffold (框式施工架) around the podium
-{const posts=[],ledg=[],planks=[],braces=[];const H=LV(3)+1.5,lift=1.7;
- for(let e=0;e<P1.length;e++){const a=P1[e],b=P1[(e+1)%P1.length];const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy);const ux=dx/L,uy=dy/L,nx=-uy,ny=ux;const n=Math.max(1,Math.round(L/1.83));const step=L/n;
-  for(let k=0;k<=n;k++)for(const off of [0.35,1.25]){const x=a[0]+ux*k*step+nx*off,y=a[1]+uy*k*step+ny*off;posts.push({p:[x,H/2,-y],s:[0.05,H,0.05]});}
+// scaffold (框式施工架): podium to 3F+1.5 m, tower part grows with the finished RC floors
+function buildScaffold(poly,y0,y1,parent){const posts=[],ledg=[],planks=[],braces=[];const H=y1-y0,lift=1.7;
+ for(let e=0;e<poly.length;e++){const a=poly[e],b=poly[(e+1)%poly.length];const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy);const ux=dx/L,uy=dy/L,nx=-uy,ny=ux;const n=Math.max(1,Math.round(L/1.83));const step=L/n;
+  for(let k=0;k<=n;k++)for(const off of [0.35,1.25]){const x=a[0]+ux*k*step+nx*off,y=a[1]+uy*k*step+ny*off;posts.push({p:[x,y0+H/2,-y],s:[0.05,H,0.05]});}
   for(let k=0;k<n;k++){const cx=a[0]+ux*(k+.5)*step,cy=a[1]+uy*(k+.5)*step;const ang=Math.atan2(uy,ux);
-   for(let l=1;l*lift<H+0.1;l++){const y=Math.min(l*lift,H);planks.push({p:[cx+nx*0.8,y,-(cy+ny*0.8)],s:[step,0.05,0.85],r:[0,ang,0]});ledg.push({p:[cx+nx*1.25,y+1.0,-(cy+ny*1.25)],s:[step,0.04,0.04],r:[0,ang,0]});braces.push({p:[cx+nx*1.27,y-lift/2,-(cy+ny*1.27)],s:[Math.hypot(step,lift),0.035,0.035],ang,tilt:Math.atan2(lift,step)});}}}
- instBoxes(posts,mat.galv,{cast:false});instBoxes(planks,mat.galvDark);instBoxes(ledg,mat.galv,{cast:false});
- const bm=new THREE.InstancedMesh(unitBox,mat.galv,braces.length);braces.forEach((b,i)=>{const q1=new THREE.Quaternion().setFromEuler(new THREE.Euler(0,b.ang,0));q1.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),(i%2?1:-1)*b.tilt));tmpM.compose(tmpV.set(...b.p),q1,tmpS.set(...b.s));bm.setMatrixAt(i,tmpM);});scene.add(bm);}
+   for(let l=1;l*lift<H+0.1;l++){const y=y0+Math.min(l*lift,H);planks.push({p:[cx+nx*0.8,y,-(cy+ny*0.8)],s:[step,0.05,0.85],r:[0,ang,0]});ledg.push({p:[cx+nx*1.25,y+1.0,-(cy+ny*1.25)],s:[step,0.04,0.04],r:[0,ang,0]});braces.push({p:[cx+nx*1.27,y-lift/2,-(cy+ny*1.27)],s:[Math.hypot(step,lift),0.035,0.035],ang,tilt:Math.atan2(lift,step)});}}}
+ instBoxes(posts,mat.galv,{cast:false,parent});instBoxes(planks,mat.galvDark,{parent});instBoxes(ledg,mat.galv,{cast:false,parent});
+ const bm=new THREE.InstancedMesh(unitBox,mat.galv,Math.max(1,braces.length));braces.forEach((b,i)=>{const q1=new THREE.Quaternion().setFromEuler(new THREE.Euler(0,b.ang,0));q1.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),(i%2?1:-1)*b.tilt));tmpM.compose(tmpV.set(...b.p),q1,tmpS.set(...b.s));bm.setMatrixAt(i,tmpM);});bm.count=braces.length;parent.add(bm);}
+buildScaffold(P1,0,LV(3)+1.5,scene);
+const SCAF_T=new THREE.Group();scene.add(SCAF_T);let scafN=3;
+function buildTowerScaffold(N){if(N===scafN)return;scafN=N;while(SCAF_T.children.length)SCAF_T.remove(SCAF_T.children[0]);if(N>3)buildScaffold(TP,LV(3),LV(N)+1.5,SCAF_T);}
 
 // labels
 function makeLabel(text,{bg='rgba(16,20,26,.78)',px=34,scale=0.05}={}){
@@ -590,12 +617,12 @@ function fenceSeg(a,b,lower){const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)
   else if(lower==='brand')lm=MS(0xffffff,{map:T_brand,roughness:.9}); else lm=mat.navy;
   box(L,1.9,0.3,lm,0,1.55,0,g);const t=T_canvas.clone();t.needsUpdate=true;t.wrapS=THREE.RepeatWrapping;t.repeat.set(Math.max(1,Math.round(L/9)),1);box(L,3.4,0.12,MS(0xffffff,{map:t,roughness:.95}),0,4.2,0,g);}
 fenceSeg([-10.4,31.9],[-9.6,31.9],'white');fenceSeg([-1.4,31.9],[34.0,31.9],'green');fenceSeg([34.0,31.9],[41.4,10.6],'green');fenceSeg([41.4,10.6],[41.4,-9.0],'navy');
-fenceSeg([41.4,-9.0],[20,-9.0],'brand');fenceSeg([20,-9.0],[-4.8,-9.0],'brand');fenceSeg([-4.8,-9.0],[-4.8,7.0],'navy');fenceSeg([-4.8,7.0],[-10.4,7.0],'navy');fenceSeg([-10.4,7.0],[-10.4,31.9],'navy');
+fenceSeg([41.4,-9.0],[27,-9.0],'brand');fenceSeg([23,-9.0],[-4.8,-9.0],'brand');box(0.3,6.2,0.3,mat.galvDark,27,3.1,9.0);box(0.3,6.2,0.3,mat.galvDark,23,3.1,9.0);box(4.3,0.6,0.5,mat.galvDark,25,5.9,9.0);fenceSeg([-4.8,-9.0],[-4.8,7.0],'navy');fenceSeg([-4.8,7.0],[-10.4,7.0],'navy');fenceSeg([-10.4,7.0],[-10.4,31.9],'navy');
 {const gx0=-9.6,gx1=-1.4,yN=31.9;box(0.25,6.6,0.25,mat.white,gx0,3.3,-yN);box(0.25,6.6,0.25,mat.white,gx1,3.3,-yN);box(gx1-gx0,0.18,0.25,mat.white,(gx0+gx1)/2,6.55,-yN);box(gx1-gx0,0.12,0.25,mat.white,(gx0+gx1)/2,5.9,-yN);
  for(let i=0;i<10;i++){const x=gx0+0.4+i*(gx1-gx0-0.8)/9;const m=box(0.06,0.9,0.06,mat.white,x,6.22,-yN);m.rotation.z=i%2?0.6:-0.6;}
  const t=T_white.clone();t.needsUpdate=true;box(2.4,2.5,0.08,MS(0xffffff,{map:t}),gx0+1.25,1.35,-yN-0.25);box(2.4,2.5,0.08,MS(0xffffff,{map:t}),gx1-1.25,1.35,-yN-0.25);}
 box(4.6,2.7,2.4,MS(0xdfe2e3),30.8,1.45,-30.2);box(4.8,0.15,2.6,MS(0x9aa0a4),30.8,2.85,-30.2);box(0.9,2.0,0.05,MS(0x8f969b),29.6,1.1,-29.0);box(1.2,0.9,0.05,mat.glass,31.8,1.7,-29.0);
-for(let i=0;i<6;i++)box(6,0.16,0.16,mat.rebarSolid,-7.5,0.2+Math.floor(i/3)*0.17,-10+(i%3)*0.25-0.25,scene,false);box(2.4,0.6,1.2,mat.ply,-7.2,0.4,-12.2);
+for(let i=0;i<6;i++)box(5,0.16,0.16,mat.rebarSolid,2.0,0.2+Math.floor(i/3)*0.17,-30.6-(i%3)*0.25,scene,false);box(2.4,0.6,1.2,mat.ply,-0.6,0.4,-30.9);
 const T_notice=canvasTex(256,320,(x,w,h)=>{x.fillStyle='#1f6a3d';x.fillRect(0,0,w,h);x.strokeStyle='#e7efe9';x.lineWidth=3;x.strokeRect(6,6,w-12,h-12);x.fillStyle='#fff';x.font=`700 20px ${FONT}`;x.fillText('工程告示牌',70,38);x.font=`500 14px ${FONT}`;['工程名稱  森仰住宅新建工程','起造人  璞全建設股份有限公司','承造人  翊豐營造','工程概要  地下6層 地上24層 SRC'].forEach((s,i)=>{x.fillText(s,18,74+i*40);x.fillStyle='rgba(255,255,255,.35)';x.fillRect(18,84+i*40,w-36,1);x.fillStyle='#fff';});});
 {const m=new THREE.Mesh(new THREE.PlaneGeometry(2.2,2.75),MS(0xffffff,{map:T_notice}));m.position.set(0.6,3.0,-32.08);m.rotation.y=Math.PI;scene.add(m);}
 const T_aq=canvasTex(256,320,()=>{});{const m=new THREE.Mesh(new THREE.PlaneGeometry(1.1,1.4),new THREE.MeshBasicMaterial({map:T_aq}));m.position.set(2.3,3.9,-32.08);m.rotation.y=Math.PI;scene.add(m);}
@@ -603,39 +630,73 @@ function drawAQ(v){const c=T_aq.userData.canvas,x=c.getContext('2d');x.fillStyle
   [['PM2.5',v.pm25,'#43e07a'],['PM10',v.pm10,'#43e07a'],['噪音',v.db,v.db>70?'#ff5a4e':'#ffd23e'],['溫度',v.t.toFixed(1),'#ff5a4e'],['濕度',v.h.toFixed(1),'#ff5a4e']].forEach(([k,val,col],i)=>{x.fillStyle='#d9dde0';x.font=`700 22px ${FONT}`;x.fillText(k,12,82+i*54);x.fillStyle=col;x.font='700 36px monospace';x.fillText(String(val),130,86+i*54);});T_aq.needsUpdate=true;}
 
 /* =====================================================================
-   7. tower crane (動臂式，坐／夾樓層依 Notion 爬升紀錄) + hoist
+   7. cranes (塔吊 TD2030 臂長 20 m + 非塔吊區吊卡車) and SC200 施工電梯
    ===================================================================== */
-const CR={x:14.5,yN:19.5};const JIB_L=38,PIV={x:1.4,y:1.7},STICK=18.1;
-const crane=new THREE.Group();crane.position.set(CR.x,0,-CR.yN);scene.add(crane);
-const mastMesh=new THREE.InstancedMesh(unitBox,mat.craneRed,420);mastMesh.castShadow=true;crane.add(mastMesh);
-const seatFrame=new THREE.Group(),clampFrame=new THREE.Group();crane.add(seatFrame,clampFrame);
-for(const fr of [seatFrame,clampFrame]){box(9.4,0.45,0.5,mat.craneRed,0,0,1.25,fr);box(9.4,0.45,0.5,mat.craneRed,0,0,-1.25,fr);box(0.5,0.45,8.8,mat.craneRed,1.25,0.02,0,fr);box(0.5,0.45,8.8,mat.craneRed,-1.25,0.02,0,fr);}
+const JIB_L=20,PIV={x:1.0,y:1.6},STICK=17;
+const craneG=new THREE.Group();craneG.position.set(CR.x,0,-CR.yN);scene.add(craneG);
+const mastMesh=new THREE.InstancedMesh(unitBox,mat.craneRed,420);mastMesh.castShadow=true;craneG.add(mastMesh);
+const seatFrame=new THREE.Group(),clampFrame=new THREE.Group();craneG.add(seatFrame,clampFrame);
+for(const fr of [seatFrame,clampFrame]){box(7.4,0.45,0.5,mat.craneRed,0,0,1.15,fr);box(7.4,0.45,0.5,mat.craneRed,0,0,-1.15,fr);box(0.5,0.45,7.0,mat.craneRed,1.15,0.02,0,fr);box(0.5,0.45,7.0,mat.craneRed,-1.15,0.02,0,fr);}
+const slew=new THREE.Group();craneG.add(slew);
 let MAST={base:0,top:0};
-function updateMast(base,top){if(Math.abs(base-MAST.base)<1e-3&&Math.abs(top-MAST.top)<1e-3)return;MAST={base,top};let i=0;const w=2.0,seg=2.6;
-  for(const sx of [-1,1])for(const sz of [-1,1])setInst(mastMesh,i++,[sx*w/2,(base+top)/2,sz*w/2],[0.18,top-base,0.18]);
+function updateMast(base,top){if(Math.abs(base-MAST.base)<1e-3&&Math.abs(top-MAST.top)<1e-3)return;MAST={base,top};let i=0;const w=1.8,seg=2.4;
+  for(const sx of [-1,1])for(const sz of [-1,1])setInst(mastMesh,i++,[sx*w/2,(base+top)/2,sz*w/2],[0.16,top-base,0.16]);
   for(let y=base+0.3;y<top-0.2&&i<410;y+=seg){for(const [px,pz,sx,sz] of [[0,w/2,w,0.1],[0,-w/2,w,0.1],[w/2,0,0.1,w],[-w/2,0,0.1,w]])setInst(mastMesh,i++,[px,y,pz],[sx,0.1,sz]);
-    const d=Math.hypot(w,seg),a=Math.atan2(seg,w);setInst(mastMesh,i++,[0,y+seg/2,w/2],[d,0.08,0.08],[0,0,a]);setInst(mastMesh,i++,[0,y+seg/2,-w/2],[d,0.08,0.08],[0,0,-a]);setInst(mastMesh,i++,[w/2,y+seg/2,0],[0.08,0.08,d],[a,0,0]);setInst(mastMesh,i++,[-w/2,y+seg/2,0],[0.08,0.08,d],[-a,0,0]);}
+    const d=Math.hypot(w,seg),a=Math.atan2(seg,w);setInst(mastMesh,i++,[0,y+seg/2,w/2],[d,0.07,0.07],[0,0,a]);setInst(mastMesh,i++,[0,y+seg/2,-w/2],[d,0.07,0.07],[0,0,-a]);setInst(mastMesh,i++,[w/2,y+seg/2,0],[0.07,0.07,d],[a,0,0]);setInst(mastMesh,i++,[-w/2,y+seg/2,0],[0.07,0.07,d],[-a,0,0]);}
   mastMesh.count=i;mastMesh.instanceMatrix.needsUpdate=true;slew.position.y=top;}
-const slew=new THREE.Group();crane.add(slew);
-box(6.0,0.5,3.0,mat.craneRed,-0.8,0.25,0,slew);box(3.2,2.3,2.4,mat.craneRed,-1.6,1.6,0,slew);box(1.4,1.6,1.2,MS(0xe9ecee),1.9,1.3,1.4,slew);box(1.2,0.9,1.05,mat.glass,2.0,1.45,1.45,slew,false);
-box(6.5,0.5,1.6,mat.craneRed,-6.0,0.5,0,slew);box(2.6,2.2,2.2,MS(0x9fa3a5,{map:T_concrete}),-8.0,-0.4,0,slew);
-const aTop=new THREE.Vector3(-1.2,7.2,0);
-for(const z of [-0.9,0.9]){const m=box(0.25,7.4,0.25,mat.craneRed,-0.6,3.8,z,slew);m.rotation.z=0.18;const n=box(0.25,7.0,0.25,mat.craneRed,-2.0,3.7,z,slew);n.rotation.z=-0.22;}
+box(4.2,0.5,2.6,mat.craneRed,-0.4,0.25,0,slew);box(2.2,2.0,2.2,mat.craneRed,-1.3,1.4,0,slew);box(1.3,1.5,1.1,MS(0xe9ecee),1.0,1.2,1.25,slew);box(1.1,0.85,0.95,mat.glass,1.1,1.35,1.3,slew,false);
+box(2.4,0.45,1.4,mat.craneRed,-2.6,0.45,0,slew);box(1.4,1.7,1.8,MS(0x9fa3a5,{map:T_concrete}),-3.2,-0.2,0,slew);   // 後桁架 R2.6 m + 配重
+const aTop=new THREE.Vector3(-0.8,5.4,0);
+for(const z of [-0.8,0.8]){const m=box(0.22,5.6,0.22,mat.craneRed,-0.3,2.9,z,slew);m.rotation.z=0.16;const n=box(0.22,5.3,0.22,mat.craneRed,-1.4,2.8,z,slew);n.rotation.z=-0.2;}
 const jib=new THREE.Group();jib.position.set(PIV.x,PIV.y,0);slew.add(jib);
-{const L=[];const n=19,sl=JIB_L/n;L.push({p:[JIB_L/2,0.9,0],s:[JIB_L,0.14,0.14]},{p:[JIB_L/2,-0.2,0.7],s:[JIB_L,0.14,0.14]},{p:[JIB_L/2,-0.2,-0.7],s:[JIB_L,0.14,0.14]});
- for(let k=0;k<n;k++){const x=k*sl;L.push({p:[x+sl/2,0.35,0.35],s:[Math.hypot(sl,1.3),0.06,0.06],r:[0.5,0,k%2?0.7:-0.7]},{p:[x+sl/2,0.35,-0.35],s:[Math.hypot(sl,1.3),0.06,0.06],r:[-0.5,0,k%2?-0.7:0.7]},{p:[x,-0.2,0],s:[0.06,0.06,1.4]});}
+{const L=[];const n=10,sl=JIB_L/n;L.push({p:[JIB_L/2,0.8,0],s:[JIB_L,0.13,0.13]},{p:[JIB_L/2,-0.2,0.6],s:[JIB_L,0.13,0.13]},{p:[JIB_L/2,-0.2,-0.6],s:[JIB_L,0.13,0.13]});
+ for(let k=0;k<n;k++){const x=k*sl;L.push({p:[x+sl/2,0.3,0.3],s:[Math.hypot(sl,1.2),0.06,0.06],r:[0.5,0,k%2?0.6:-0.6]},{p:[x+sl/2,0.3,-0.3],s:[Math.hypot(sl,1.2),0.06,0.06],r:[-0.5,0,k%2?-0.6:0.6]},{p:[x,-0.2,0],s:[0.06,0.06,1.2]});}
  instBoxes(L,mat.craneRed,{parent:jib});}
-const hook=new THREE.Group();scene.add(hook);box(0.6,0.7,0.5,MS(0xf2c230,{metalness:.3}),0,0.35,0,hook);
+// truck crane for 非塔吊區 (outside the 20 m jib), on 11 巷
+const MC_POS={x:14,yN:-11.7},MC_L=58,MC_PIV={x:1.2,y:1.0};
+const mcrane=new THREE.Group();mcrane.position.set(MC_POS.x,0,-MC_POS.yN);mcrane.visible=false;scene.add(mcrane);
+{const y=MS(0xe8b52a,{roughness:.5,metalness:.3});box(12,1.3,2.6,y,0,1.25,0,mcrane);box(2.2,2.1,2.5,MS(0xf0efe8),6.5,1.9,0,mcrane);box(0.1,0.9,2.2,mat.glass,7.62,2.3,0,mcrane,false);
+ for(const x of [-4.6,4.2])for(const z of [-1,1]){box(0.3,0.3,1.9,y,x,0.9,z*2.1,mcrane);box(0.6,0.12,0.6,mat.galvDark,x,0.06,z*3.0,mcrane);}wheelSetEarly(mcrane,11,2.4);}
+const mcSlew=new THREE.Group();mcSlew.position.y=2.0;mcrane.add(mcSlew);
+box(3.6,1.3,2.4,MS(0xe8b52a,{roughness:.5,metalness:.3}),-0.4,0.65,0,mcSlew);box(1.4,1.6,2.4,MS(0x6b7076),-2.4,0.8,0,mcSlew);box(1.0,1.2,1.0,mat.glass,1.0,0.8,1.0,mcSlew,false);
+const mcBoom=new THREE.Group();mcBoom.position.set(MC_PIV.x,MC_PIV.y,0);mcSlew.add(mcBoom);
+{const y=MS(0xe8b52a,{roughness:.45,metalness:.35});[[0,21,0.9],[20,40,0.72],[39,MC_L,0.56]].forEach(([a,b,w])=>box(b-a,w,w,y,(a+b)/2,0,0,mcBoom));}
+function wheelSetEarly(g,len,wid){const wg=new THREE.CylinderGeometry(0.5,0.5,0.35,12);wg.rotateX(Math.PI/2);for(const fx of [-len*0.38,-len*0.2,len*0.3,len*0.4])for(const fz of [-wid/2,wid/2]){const w=new THREE.Mesh(wg,mat.black);w.position.set(fx,0.5,fz);g.add(w);}}
 const lineMat=new THREE.LineBasicMaterial({color:0x202224});
 function mkLine(){const g=new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute(new Float32Array(6),3));const l=new THREE.Line(g,lineMat);l.frustumCulled=false;scene.add(l);return l;}
-const ropeHoist=mkLine(),ropeLuff=mkLine(),sling1=mkLine(),sling2=mkLine();
 function setLine(l,a,b){const p=l.geometry.attributes.position;p.setXYZ(0,a.x,a.y,a.z);p.setXYZ(1,b.x,b.y,b.z);p.needsUpdate=true;}
-const loadMesh=box(1,0.9,0.4,mat.steelY,0,0,0,scene);loadMesh.visible=false;
-const HO={x:26.0,yN:30.4};
-const hoistMast=new THREE.InstancedMesh(unitBox,mat.galvDark,200);scene.add(hoistMast);
-const cage=new THREE.Group();scene.add(cage);box(1.7,2.6,1.6,mat.hoistBlue,0,1.3,0,cage);box(1.72,0.5,1.62,MS(0xf2c230),0,2.4,0,cage,false);cage.position.set(HO.x,0.2,-(HO.yN-1.15));
-let hoistTop=0;function buildHoist(top){if(Math.abs(top-hoistTop)<0.1)return;hoistTop=top;let i=0;for(const sx of [-.45,.45])for(const sz of [-.45,.45])setInst(hoistMast,i++,[HO.x+sx,top/2,-HO.yN+sz],[0.1,top,0.1]);
-  for(let y=0.8;y<top&&i<190;y+=1.5){setInst(hoistMast,i++,[HO.x,y,-HO.yN+0.45],[0.9,0.06,0.06]);setInst(hoistMast,i++,[HO.x,y,-HO.yN-0.45],[0.9,0.06,0.06]);}hoistMast.count=i;hoistMast.instanceMatrix.needsUpdate=true;}
+function makeRig(o){const r=Object.assign({phi:o.phi0,theta:1.2,hookY:o.hook0,phiT:o.phi0,thetaT:1.2,hookYT:o.hook0,st:'idle',wait:2,load:null,job:null,desc:'待命',lifts:0},o);
+  r.hook=new THREE.Group();scene.add(r.hook);box(0.6,0.7,0.5,MS(0xf2c230,{metalness:.3}),0,0.35,0,r.hook);
+  r.ropeHoist=mkLine();r.ropeLuff=o.aTop?mkLine():null;r.sl1=mkLine();r.sl2=mkLine();r.loadMesh=box(1,1,1,mat.steelY,0,0,0,scene);r.loadMesh.visible=false;return r;}
+const TOWER=makeRig({kind:'tower',name:'塔吊',cx:CR.x,cyN:CR.yN,L:JIB_L,piv:PIV,rmin:4.3,rmax:19.6,slew,jib,aTop,top:45,phi0:2.0,hook0:40,group:craneG,on:true});
+const MOBILE=makeRig({kind:'mobile',name:'吊卡車',cx:MC_POS.x,cyN:MC_POS.yN,L:MC_L,piv:MC_PIV,rmin:6,rmax:34,slew:mcSlew,jib:mcBoom,top:2.0,phi0:Math.PI/2,hook0:20,group:mcrane,on:false});
+const RIGS=[TOWER,MOBILE];
+const crane=TOWER;
+
+// SC200 施工電梯：車廂中心 4軸以東約 5.5 m、B軸南側 1.5 m；架外式，經施工架平台進出（2F 不停）
+const HO={x:36.5,yN:16.4},MAST_YN=15.35;
+const hoistMast=new THREE.InstancedMesh(unitBox,mat.galvDark,300);hoistMast.castShadow=true;scene.add(hoistMast);
+const hoistLand=new THREE.InstancedMesh(unitBox,mat.galvDark,40);hoistLand.castShadow=true;scene.add(hoistLand);
+const hoistGate=new THREE.InstancedMesh(unitBox,MS(0xd8452f,{roughness:.6}),40);scene.add(hoistGate);
+const cage=new THREE.Group();scene.add(cage);
+{const carMat=MS(0xd9dde0,{metalness:.45,roughness:.45});box(3.0,2.5,1.3,carMat,0,1.25,0,cage);box(3.05,0.12,1.35,MS(0x9aa1a6),0,2.56,0,cage);box(0.06,2.3,1.2,MS(0xd33a2c),-1.53,1.2,0,cage);
+ box(0.6,0.55,0.5,MS(0xeceeee),-0.8,2.9,0,cage);box(0.6,0.55,0.5,MS(0xeceeee),0.8,2.9,0,cage);
+ const T_gjj=canvasTex(256,96,(x,w,h)=>{x.fillStyle='#e4e7e9';x.fillRect(0,0,w,h);x.fillStyle='#c4252a';x.font='900 64px Arial Black, Arial, sans-serif';x.fillText('GJJ',58,72);});
+ const sg=new THREE.Mesh(new THREE.PlaneGeometry(1.6,0.6),MS(0xffffff,{map:T_gjj}));sg.position.set(0,2.0,0.66);cage.add(sg);}
+cage.position.set(HO.x,0.6,-HO.yN);
+{ // ground landing: raised platform, canopy, blue padded rails (photo)
+  box(2.0,0.6,2.8,mat.galvDark,34.0,0.3,-HO.yN);box(1.6,0.08,2.0,mat.galvDark,32.4,0.3,-HO.yN).rotation.z=0.35;
+  box(5.6,0.08,3.8,MS(0xd5d9db,{metalness:.4}),35.4,3.5,-HO.yN);for(const x of [32.8,38.0])for(const z of [-1.8,1.8])box(0.08,3.5,0.08,mat.galv,x,1.75,-HO.yN+z);
+  const foam=MS(0x7fc7ec,{roughness:.9});const cg=new THREE.CylinderGeometry(0.06,0.06,1,8);cg.rotateZ(Math.PI/2);
+  for(const z of [-1.35,1.35])for(const y of [1.05,1.6]){const m=new THREE.Mesh(cg,foam);m.scale.set(2.6,1,1);m.position.set(33.6,y,-HO.yN+z);scene.add(m);}}
+let hoistTop=0,HOIST_FLOORS=[1,3];
+function buildHoist(floors){const top=LV(Math.max(...floors))+5;const key=floors.join(',');if(key===HOIST_FLOORS.join(',')&&Math.abs(top-hoistTop)<0.1)return;HOIST_FLOORS=floors.slice();hoistTop=top;
+  let i=0;for(const sx of [-.33,.33])for(const sz of [-.33,.33])setInst(hoistMast,i++,[HO.x+sx,top/2,-MAST_YN+sz],[0.09,top,0.09]);
+  for(let y=0.6;y<top&&i<280;y+=1.5){setInst(hoistMast,i++,[HO.x,y,-MAST_YN+0.33],[0.66,0.05,0.05]);setInst(hoistMast,i++,[HO.x,y,-MAST_YN-0.33],[0.66,0.05,0.05]);setInst(hoistMast,i++,[HO.x+0.33,y+0.75,-MAST_YN],[0.05,0.05,0.66]);}
+  for(let n=3;n<=Math.max(...floors);n+=3){if(i>=298)break;setInst(hoistMast,i++,[(31.6+HO.x)/2,LV(n)+0.8,-MAST_YN],[HO.x-31.6,0.12,0.12]);}   // 附牆架
+  hoistMast.count=i;hoistMast.instanceMatrix.needsUpdate=true;
+  let k=0;floors.filter(n=>n>=3).forEach(n=>{setInst(hoistLand,k,[33.3,LV(n)-0.04,-HO.yN],[3.4,0.08,1.4]);setInst(hoistGate,k,[34.95,LV(n)+1.0,-HO.yN],[0.06,2.0,1.3]);k++;});
+  hoistLand.count=hoistGate.count=k;hoistLand.instanceMatrix.needsUpdate=true;hoistGate.instanceMatrix.needsUpdate=true;}
 
 /* =====================================================================
    8. vehicles
@@ -656,7 +717,7 @@ function mkTruck(kind){const g=new THREE.Group();
 function mkCar(){const g=new THREE.Group();const c=pick([0xf4f4f2,0x2b2e33,0x9aa3ab,0xb8352b,0x2f5aa0,0xd9d5c8]);box(4.3,0.9,1.8,MS(c,{roughness:.4,metalness:.3}),0,0.75,0,g);box(2.3,0.7,1.6,mat.glass,-0.2,1.5,0,g);wheelSet(g,4.1,1.7);return g;}
 function mkScooter(){const g=new THREE.Group();box(1.8,0.6,0.45,MS(pick([0xf0f0f0,0x2b2e33,0x8fb7d9,0xd8463a]),{roughness:.4}),0,0.6,0,g);box(0.35,1.0,0.4,MS(0x2d3a4a),-0.1,1.3,0,g);const h=new THREE.Mesh(new THREE.SphereGeometry(0.17,10,8),MS(pick([0xffffff,0xf2c230,0x222222])));h.position.set(-0.1,1.95,0);g.add(h);return g;}
 [[-2,-10.4],[6,-10.4],[25,38.8]].forEach(([x,yN])=>{const c=mkCar();c.children[0].material=MS(0xf4f4f2,{roughness:.4,metalness:.3});c.position.set(x,0,-yN);scene.add(c);});
-const PATHS={p31:[V(92,12.3),V(47,14),V(37,35),V(30,37.8),V(-72,37.8)],p11:[V(-72,-11.6),V(92,-11.6)],p13:[V(-43,-92),V(-43,92)]};
+const PATHS={p31:[V(56.2,-80),V(56.2,10.2),V(46.4,11.9),V(37.9,33.3),V(33.5,37.8),V(-72,37.8)],p11:[V(-72,-11.6),V(53,-11.6),V(56.2,-16),V(56.2,-80)],p13:[V(-43,-92),V(-43,92)]};
 function pathLen(p){let s=0;for(let i=1;i<p.length;i++)s+=p[i].distanceTo(p[i-1]);return s;}
 Object.values(PATHS).forEach(p=>p.len=pathLen(p));
 function pointAt(p,d){d=((d%p.len)+p.len)%p.len;for(let i=1;i<p.length;i++){const l=p[i].distanceTo(p[i-1]);if(d<=l){const t=d/l;return {pos:new THREE.Vector3().lerpVectors(p[i-1],p[i],t),dir:new THREE.Vector3().subVectors(p[i],p[i-1]).normalize()};}d-=l;}return {pos:p[p.length-1].clone(),dir:new THREE.Vector3(1,0,0)};}
@@ -829,8 +890,8 @@ function cycleRows(D){
 function updateCycle(D,t){
   const {rows}=cycleRows(D);const by=k=>rows.filter(r=>r.kind===k);const avg=(list,dflt)=>list.length?list.reduce((s,r)=>s+rowPct(r,D,t),0)/list.length:dflt;
   const pourR=by('pour');const done=pourR.length&&pourR.every(r=>r.d1<D);
-  const nxt={colForm:avg(by('colForm'),0),beamRebar:avg(by('beamRebar'),0),slabForm:avg(by('slabForm'),0),slabRebar:avg(by('slabRebar'),0),mep:avg(by('mep'),0),pour:done?1:avg(pourR,0)};
-  if(nxt.pour>0){nxt.slabForm=nxt.slabRebar=nxt.mep=nxt.beamRebar=nxt.colForm=1;}
+  const nxt={colForm:avg(by('colForm'),0),wallRebar:avg(by('wallRebar'),0),beamRebar:avg(by('beamRebar'),0),slabForm:avg(by('slabForm'),0),slabRebar:avg(by('slabRebar'),0),mep:avg(by('mep'),0),pour:done?1:avg(pourR,0)};
+  if(nxt.pour>0){nxt.slabForm=nxt.slabRebar=nxt.mep=nxt.beamRebar=nxt.colForm=nxt.wallRebar=1;}
   let changed=false;for(const k in nxt){const q=Math.round(nxt[k]*80)/80;if(q!==CYC[k]){CYC[k]=q;changed=true;}}
   if(changed)refreshCycle();
 }
@@ -869,23 +930,26 @@ function planDay(D){
   PLAN={active:act,crews,roles};
   // deliveries
   Object.values(VPOOL).forEach(g=>g.visible=false);SCHED=[];
-  const add=(kind,idx,name,plate,arrive,leave,slot,role,extra={})=>SCHED.push({kind,g:vehicle(kind,idx),name,plate,arrive,leave,slot,role,state:'away',...extra});
+  const add=(kind,idx,name,plate,arrive,leave,slot,role,extra={})=>SCHED.push({kind,g:vehicle(kind,idx),name,plate,arrive,leave,slot,role,state:'away',lane:'27',...extra});
   const lift=act.find(r=>r.kind==='lift');const damper=act.find(r=>r.kind==='damper');const pour=act.find(r=>r.kind==='pour');
-  if(lift){add('trailer',0,'鋼構拖車','KLC-2087',455,745,-4,`第${lift.sec??'?'}節 鋼柱、鋼梁`,{cargo:'steel',load:14});add('trailer',1,'鋼構拖車','KLC-2391',785,1000,-4,`第${lift.sec??'?'}節 鋼梁`,{cargo:'steel',load:12});}
-  if(damper)add('trailer',0,'制震器運送車','KLD-5103',470,700,-4,'制震器',{cargo:'damper',load:8});
-  if(act.some(r=>r.crews.includes('rebar')&&/吊料|進料|綁紮/.test(r.name))&&!pour)add('rebar',0,'鋼筋車','KLB-6312',510,585,9.5,'版筋、樑筋進料');
-  if(act.some(r=>r.crews.includes('form')&&r.kind!=='pour'))add('form',0,'模板材料車','KEA-1906',630,690,9.5,'夾板、角材');
-  if(act.some(r=>r.crews.includes('mep')&&r.kind!=='pour'))add('van',0,'水電材料車','BDN-7751',570,610,19.5,'CD 管、出線盒');
-  if(act.some(r=>/清運/.test(r.name)))add('garbage',0,'廢棄物清運車','KED-5520',600,660,11,'營建廢棄物');
-  if(pour){add('pump',0,'混凝土泵浦車','KPC-0807',440,1000,8,'3FL 澆置');for(let i=0;i<14;i++)add('mixer',i%3,'預拌車',`KMX-${2100+i}`,480+i*36,480+i*36+28,20,'預拌混凝土 6 m³');}
+  const liftT=act.find(r=>r.kind==='lift'&&(r.szone||'T')==='T'),liftN=act.find(r=>r.kind==='lift'&&r.szone==='N');
+  if(liftT){add('trailer',0,'鋼構拖車','KLC-2087',455,745,8,`第${liftT.sec??'?'}節 塔吊區鋼柱、鋼梁`,{cargo:'steel',load:14});add('trailer',1,'鋼構拖車','KLC-2391',785,1000,8,`第${liftT.sec??'?'}節 塔吊區鋼梁`,{cargo:'steel',load:12});}
+  if(liftN){add('trailer',2,'鋼構拖車','KLC-3155',455,745,-2,`第${liftN.sec??'?'}節 非塔吊區鋼柱、鋼梁`,{cargo:'steel',load:14,lane:'11'});add('trailer',3,'鋼構拖車','KLC-3302',785,1000,-2,`第${liftN.sec??'?'}節 非塔吊區鋼梁`,{cargo:'steel',load:12,lane:'11'});}
+  MOBILE.on=!!liftN;
+  if(damper)add('trailer',0,'制震器運送車','KLD-5103',470,700,8,'制震器',{cargo:'damper',load:8});
+  if(act.some(r=>r.crews.includes('rebar')&&/吊料|進料|綁紮/.test(r.name))&&!pour)add('rebar',0,'鋼筋車','KLB-6312',510,585,20,'版筋、樑筋進料');
+  if(act.some(r=>r.crews.includes('form')&&r.kind!=='pour'))add('form',0,'模板材料車','KEA-1906',630,690,20,'夾板、角材');
+  if(act.some(r=>r.crews.includes('mep')&&r.kind!=='pour'))add('van',0,'水電材料車','BDN-7751',570,610,28,'CD 管、出線盒');
+  if(act.some(r=>/清運/.test(r.name)))add('garbage',0,'廢棄物清運車','KED-5520',600,660,28,'營建廢棄物');
+  if(pour){add('pump',0,'混凝土泵浦車','KPC-0807',440,1000,13,`${pour.floor||'3FL'} 澆置`);for(let i=0;i<14;i++)add('mixer',i%3,'預拌車',`KMX-${2100+i}`,480+i*36,480+i*36+28,23,'預拌混凝土 6 m³');}
 }
 function homeOf(w){const r=w.role,row=w.row;
   if(!r)return 0;if(['st_rig','mg_eng'].includes(r))return 0;
   if(r.startsWith('st_')){const top=Math.round(TOP.lv);if(r==='st_climb'){const c=craneCfg(DATE,600);return Math.round(c.to?c.to[0]:c.seat);}
     if(r==='st_deck')return 8;if(r==='st_weld'&&row&&row.sec)return Math.min(top,3*row.sec-2);if(r==='st_damper'){return row&&row.f0?row.f0:Math.max(4,top-3);}
     if(r==='st_conn'||r==='st_bolt'||r==='st_sig'||r==='st_calib')return Math.max(4,top-1);return Math.max(4,top-2);}
-  if(['fm_col','fm_shore','rb_wall','me_wall'].includes(r))return 2;
-  return 3;}
+  if(['fm_col','fm_shore','rb_wall','me_wall','fm_pour'].includes(r))return CYCN-1;
+  return CYCN;}
 
 /* ---- task assignment ---- */
 const QUOTES={
@@ -899,23 +963,23 @@ const SLACK_Q={phone:['（偷看一下股票…）','（回個 LINE 就好）','
 const lvY=n=>FY(n);
 function nodeNear(c,lv){const dirs=[[1,0],[-1,0],[0,1],[0,-1]].filter(([dx,dy])=>{const x=c.x+dx,y=c.yN+dy;return x>-0.3&&x<31.4&&y>-0.3&&y<27.1;});const [dx,dy]=pick(dirs);return V(c.x+dx*1.1,c.yN+dy*1.1,lvY(lv));}
 function tileFront(key,need){const n=TILES.length;const lim=Math.round(CYC[key]*n);const lo=Math.max(0,lim-3),hi=Math.min(n-1,lim+2);return TILES[Math.floor(rnd(lo,hi+0.99))]||pick(TILES);}
-function deckPos(t){return V(t.cx+rnd(-.38,.38)*t.w,t.cy+rnd(-.38,.38)*t.d,lvY(3));}
+function deckPos(t){return V(t.cx+rnd(-.38,.38)*t.w,t.cy+rnd(-.38,.38)*t.d,lvY(CYCN));}
 function rowLabel(w,fallback){return w.row?w.row.short:fallback;}
 function assign(w){
   const r=w.role,h=w.home;let t;
   switch(r){
     case 'fm_deck':t={label:rowLabel(w,'3F 版模封板'),anim:'hammer',pos:deckPos(tileFront('slabForm'))};break;
-    case 'fm_col':{const c=pick(COLS);t={label:`${rowLabel(w,'2F 柱模組立')}（${c.name}）`,anim:'hammer',pos:V(c.x+c.w/2+0.55,c.yN+rnd(-.3,.3),lvY(2))};break;}
-    case 'fm_shore':t={label:'2F 支撐調整、水平繫材',anim:'bolt',pos:V(rnd(1,30),rnd(1,26),lvY(2))};break;
+    case 'fm_col':{const c=pick(COLS);t={label:`${rowLabel(w,'2F 柱模組立')}（${c.name}）`,anim:'hammer',pos:V(c.x+c.w/2+0.55,c.yN+rnd(-.3,.3),lvY(CYCN-1))};break;}
+    case 'fm_shore':t={label:`${CYCN-1}F 支撐調整、水平繫材`,anim:'bolt',pos:V(rnd(1,30),rnd(1,26),lvY(CYCN-1))};break;
     case 'fm_hang':t={label:rowLabel(w,'吊模'),anim:'hammer',pos:deckPos(pick(TILES))};break;
-    case 'fm_pour':t={label:'澆置顧模（2F 支撐巡查）',anim:'inspect',pos:V(rnd(1,30),rnd(1,26),lvY(2))};break;
+    case 'fm_pour':t={label:`澆置顧模（${CYCN-1}F 支撐巡查）`,anim:'inspect',pos:V(rnd(1,30),rnd(1,26),lvY(CYCN-1))};break;
     case 'fm_misc':t={label:rowLabel(w,'模板整料'),anim:'bolt',pos:deckPos(pick(TILES))};break;
     case 'rb_slab':t={label:rowLabel(w,'3F 版筋綁紮'),anim:'tie',pos:deckPos(tileFront('slabRebar'))};break;
-    case 'rb_beam':{const b=pick(BF3);const s=rnd(-0.35,0.35)*b.L;t={label:`${rowLabel(w,'樑筋綁紮')}（${b.sg.name}）`,anim:'tie',pos:V(b.cx+(b.alongX?s:0.5),b.cy+(b.alongX?0.5:s),lvY(3))};break;}
-    case 'rb_wall':{const c=pick(COLS);t={label:rowLabel(w,'2F 牆筋綁紮'),anim:'tie',pos:V(c.x+0.9,c.yN+0.7,lvY(2))};break;}
+    case 'rb_beam':{const b=pick(BF3);const s=rnd(-0.35,0.35)*b.L;t={label:`${rowLabel(w,'樑筋綁紮')}（${b.sg.name}）`,anim:'tie',pos:V(b.cx+(b.alongX?s:0.5),b.cy+(b.alongX?0.5:s),lvY(CYCN))};break;}
+    case 'rb_wall':{const c=pick(COLS);t={label:rowLabel(w,'2F 牆筋綁紮'),anim:'tie',pos:V(c.x+0.9,c.yN+0.7,lvY(CYCN-1))};break;}
     case 'rb_hang':t={label:rowLabel(w,'預留筋綁紮'),anim:'tie',pos:deckPos(pick(TILES))};break;
     case 'rb_pour':t={label:'澆置顧筋、振動棒',anim:'vibrate',pos:deckPos(tileFront('pour'))};break;
-    case 'rb_misc':t={label:rowLabel(w,'鋼筋分料'),anim:'tie',pos:V(rnd(-8,-4),rnd(8,13),0.1)};break;
+    case 'rb_misc':t={label:rowLabel(w,'鋼筋分料'),anim:'tie',pos:V(rnd(0,4),rnd(30.2,31.2),0.1)};break;
     case 'me_deck':t={label:rowLabel(w,'3F 版 CD 管配管'),anim:'pipe',pos:deckPos(tileFront('mep'))};break;
     case 'me_layout':t={label:rowLabel(w,'水電放樣'),anim:'pipe',pos:deckPos(pick(TILES))};break;
     case 'me_pour':t={label:'澆置顧管（CD 管、套管）',anim:'inspect',pos:deckPos(tileFront('pour'))};break;
@@ -928,10 +992,10 @@ function assign(w){
     case 'st_deck':t={label:rowLabel(w,'DECK 鋪設、檢查'),anim:'bolt',pos:V(rnd(1,30),rnd(1,26),lvY(8))};break;
     case 'st_climb':{const a=rnd(0,Math.PI*2);t={label:rowLabel(w,'塔吊爬升：座樑、斜撐拆除'),anim:pick(['climb','bolt','guide']),pos:V(CR.x+Math.cos(a)*1.6,CR.yN+Math.sin(a)*1.6,lvY(h)),face:V(CR.x,CR.yN,lvY(h))};break;}
     case 'st_sig':t={label:'塔吊指揮（無線電）',anim:'signal',pos:V(5.0,26.75,lvY(h)),need:9999};break;
-    case 'st_rig':{const i=WORKERS.filter(x=>x.role==='st_rig').indexOf(w);const tr=SCHED.some(s=>s.kind==='trailer'&&s.state==='parked');t=tr?{label:'掛勾、試吊',anim:'rig',pos:V(-6.5+i*4,34.3,1.62),need:9999,onTrailer:true,withTrailer:true}:{label:'等拖車進場、整理吊具',anim:'stand',pos:V(-3.2+i*1.3,29.6,0.1),need:9999,withTrailer:false};break;}
+    case 'st_rig':{const i=WORKERS.filter(x=>x.role==='st_rig').indexOf(w);const trs=SCHED.filter(s=>s.kind==='trailer'&&s.state==='parked');const tr=trs[i%Math.max(1,trs.length)];t=tr?{label:'掛勾、試吊',anim:'rig',pos:V(tr.slot-2.5+(i%2)*4,tr.lane==='11'?-11.7:PARK_YN,1.62),need:9999,onTrailer:true,withTrailer:true}:{label:'等拖車進場、整理吊具',anim:'stand',pos:V(-3.2+i*1.3,29.6,0.1),need:9999,withTrailer:false};break;}
     case 'st_misc':{const c=pick(COLS);t={label:rowLabel(w,'鋼構作業'),anim:'bolt',pos:nodeNear(c,h)};break;}
-    case 'mg_chief':t={label:'3F 巡查、查驗準備',anim:'inspect',pos:V(rnd(2,30),rnd(1,26),lvY(3)),need:rnd(12,25)};break;
-    case 'mg_safety':t={label:'工安巡檢（開口、護欄、安全帶）',anim:'inspect',pos:V(rnd(0,31),pick([0.2,26.6,rnd(1,26)]),lvY(3)),need:rnd(10,20)};break;
+    case 'mg_chief':t={label:`${CYCN}F 巡查、查驗準備`,anim:'inspect',pos:V(rnd(2,30),rnd(1,26),lvY(CYCN)),need:rnd(12,25)};break;
+    case 'mg_safety':t={label:'工安巡檢（開口、護欄、安全帶）',anim:'inspect',pos:V(rnd(0,31),pick([0.2,26.6,rnd(1,26)]),lvY(CYCN)),need:rnd(10,20)};break;
     case 'mg_eng':t={label:pick(['進料點收、拍照','構件編號核對','與司機確認卸料位置']),anim:'inspect',pos:V(rnd(-1,10),rnd(29.2,31.3),0.1),need:rnd(15,30)};break;
     default:t={label:'材料整理、環境清潔',anim:'bolt',pos:h?V(rnd(1,30),rnd(1,26),lvY(h)):V(rnd(0,10),30.8,0.1)};
   }
@@ -939,12 +1003,16 @@ function assign(w){
 }
 
 /* ---- paths & walking ---- */
-const GATE_OUT=V(-5.5,33.2,0.03),GATE_IN=V(-5.5,30.6,0.1),HOIST_G=V(24.3,28.9,0.1),STRIP=28.9;
-const landAt=n=>n<=3?V(25.4,26.6,lvY(n)):V(26.0,26.75,lvY(n));
+const GATE_OUT=V(-5.5,33.2,0.03),GATE_IN=V(-5.5,30.6,0.1),GATE_S_IN=V(25,-7.6,0.1),GATE_S_OUT=V(25,-10.4,0.03),HOIST_G=V(34.3,HO.yN,0.6),STRIP=28.9;
+const landAt=n=>isSteelLv(n)&&!(n<=CYCN)?V(31.025,HO.yN,lvY(n)):V(30.9,HO.yN,lvY(n));
 const STEEL_ROWS=[0,4.6,9.2,13.55,17.9,22.3,26.75];
-const inside=v=>-v.z<31.85;
+const inside=v=>inPoly(v.x,-v.z,SITE);
 function groundRoute(w,dest){const p=w.g.position;const pts=[];
-  if(inside(p)&&!inside(dest)){if(p.x>-1.5)pts.push(V(p.x,STRIP,0.1),V(-5.5,STRIP,0.1));pts.push(GATE_IN.clone(),GATE_OUT.clone());}
+  const south=v=>-v.z<-9;
+  if(inside(p)&&!inside(dest)&&south(dest)){pts.push(GATE_S_IN.clone(),GATE_S_OUT.clone());}
+  else if(!inside(p)&&inside(dest)&&south(p)){pts.push(GATE_S_OUT.clone(),GATE_S_IN.clone());if(dest.x>-1.5)pts.push(V(dest.x,STRIP,0.1));}
+  else if(!inside(p)&&!inside(dest)&&south(p)!==south(dest)){pts.push(...(south(p)?[GATE_S_OUT,GATE_S_IN,V(-5.5,STRIP,0.1),GATE_IN,GATE_OUT]:[GATE_OUT,GATE_IN,V(-5.5,STRIP,0.1),GATE_S_IN,GATE_S_OUT]).map(v=>v.clone()));}
+  else if(inside(p)&&!inside(dest)){if(p.x>-1.5)pts.push(V(p.x,STRIP,0.1),V(-5.5,STRIP,0.1));pts.push(GATE_IN.clone(),GATE_OUT.clone());}
   else if(!inside(p)&&inside(dest)){pts.push(GATE_OUT.clone(),GATE_IN.clone());if(dest.x>-1.5)pts.push(V(-5.5,STRIP,0.1),V(dest.x,STRIP,0.1));}
   else if(inside(p)&&inside(dest)&&Math.abs(p.x-dest.x)>3){pts.push(V(p.x>-1.5?p.x:-5.5,STRIP,0.1),V(dest.x>-1.5?dest.x:-5.5,STRIP,0.1));}
   pts.push(dest.clone());w.path=pts;}
@@ -964,7 +1032,7 @@ function walk(w,dv){const tgt=w.path[0];const p=w.g.position;const d=tmpV.subVec
 const TT={appear:420,cali:435,go:445,b1:600,b1e:615,lunch:720,lunchE:780,b2:900,b2e:915,leave:1015,gone:1050,start:410,end:1070};
 function phaseAt(t){if(t<TT.appear||t>=TT.gone)return 'night';if(t<TT.cali)return 'gather';if(t<TT.go)return 'cali';if(t>=TT.leave)return 'leave';if(t>=TT.b1&&t<TT.b1e)return 'break';if(t>=TT.lunch&&t<TT.lunchE)return 'lunch';if(t>=TT.b2&&t<TT.b2e)return 'break';return 'work';}
 const workHours=t=>t>=465&&t<1005&&phaseAt(t)==='work';
-function lineSlot(w){const on=WORKERS.filter(x=>x.onDuty);const i=Math.max(0,on.indexOf(w)),row=i%3,col=Math.floor(i/3);return V(2+col*1.0,28.6+row*0.95,0.1);}
+function lineSlot(w){const on=WORKERS.filter(x=>x.onDuty);const i=Math.max(0,on.indexOf(w)),row=i%3,col=Math.floor(i/3);return V(6+col*1.0,28.6+row*0.95,0.1);}
 function setVisible(w,v){w.g.visible=v;}
 function updateWorker(w,dv,ds,t){
   const ph=phaseAt(t);w.animT+=dv;
@@ -986,88 +1054,93 @@ function updateWorker(w,dv,ds,t){
   if(w.slack){w.slack.t-=ds;w.pose=w.slack.kind;if(w.slack.t<=0){w.slack=null;w.slackCD=rnd(60,160)*(w.mood/70);}return;}
   if(w.trade!=='mgmt'&&!T.onTrailer&&w.role!=='st_sig'){w.slackCD-=ds;if(w.slackCD<=0){const k=Math.random();w.slack={kind:k<0.6?'phone':k<0.75?'smoke':'squat',t:rnd(4,10)};w.quote=pick(SLACK_Q[w.slack.kind]);return;}}
   w.pose=T.anim;
-  if(T.anim==='rig')w.pose=(crane.st==='rig'||crane.st==='lowerPick')?'rig':'stand';
-  if(T.anim==='signal')w.pose=crane.st==='idle'?'stand':'signal';
+  if(T.anim==='rig')w.pose=RIGS.some(r=>r.on&&(r.st==='rig'||r.st==='lowerPick'))?'rig':'stand';
+  if(T.anim==='signal')w.pose=RIGS.every(r=>!r.on||r.st==='idle')?'stand':'signal';
   w.worked+=ds;w.mood=clamp(w.mood-ds*0.012-(t>780&&t<900?ds*0.008:0),5,100);
   T.prog=Math.min(1,T.prog+ds/T.need);if(T.prog>=1&&T.need<9000)w.task=null;
 }
 
 /* =====================================================================
-   11. crane state machine
+   11. crane state machines (tower crane + truck crane)
    ===================================================================== */
-Object.assign(crane,{phi:2.2,theta:1.15,hookY:50,phiT:2.2,thetaT:1.15,hookYT:50,st:'idle',wait:2,load:null,job:null,desc:'待命',top:47});
 let CFG={seat:6,clamp:9,climbing:null};
-const safeY=()=>Math.max(TOP.col,LV(10))+4.6;
-function crTip(phi,theta){const r=PIV.x+JIB_L*Math.cos(theta);return new THREE.Vector3(CR.x+Math.cos(phi)*r,crane.top+PIV.y+JIB_L*Math.sin(theta),-CR.yN-Math.sin(phi)*r);}
-function aimAt(px,pz){const dx=px-CR.x,dz=pz+CR.yN;let phi=Math.atan2(-dz,dx);while(phi-crane.phi>Math.PI)phi-=Math.PI*2;while(phi-crane.phi<-Math.PI)phi+=Math.PI*2;crane.phiT=phi;const r=clamp(Math.hypot(dx,dz),8.5,JIB_L*0.97);crane.thetaT=Math.acos(clamp((r-PIV.x)/JIB_L,0,1));}
+const safeY=r=>r.kind==='tower'?Math.max(TOP.col,LV(10))+4.0:Math.max(TOP.col,LV(10))+3.0;
+function rigTip(r,phi=r.phi,theta=r.theta){const rad=r.piv.x+r.L*Math.cos(theta);return new THREE.Vector3(r.cx+Math.cos(phi)*rad,r.top+r.piv.y+r.L*Math.sin(theta),-r.cyN-Math.sin(phi)*rad);}
+function aimAt(r,px,pz){const dx=px-r.cx,dz=pz+r.cyN;let phi=Math.atan2(-dz,dx);while(phi-r.phi>Math.PI)phi-=Math.PI*2;while(phi-r.phi<-Math.PI)phi+=Math.PI*2;r.phiT=phi;const rad=clamp(Math.hypot(dx,dz),r.rmin,r.rmax);r.thetaT=Math.acos(clamp((rad-r.piv.x)/r.L,0,1));}
 function approach(cur,tgt,rate){const d=tgt-cur;return Math.abs(d)<=rate?tgt:cur+Math.sign(d)*rate;}
-const parkedTrailer=()=>SCHED.find(s=>s.kind==='trailer'&&s.state==='parked'&&s.load>0);
-const liftGroup=()=>{const r=PLAN.active.find(r=>r.kind==='lift');if(!r||!r.sec)return null;const g=GROUPS[`${r.sec}${r.szone||'T'}`];return g&&g.shown<g.list.length?g:null;};
+const parkedTrailer=lane=>SCHED.find(s=>s.kind==='trailer'&&s.lane===lane&&s.state==='parked'&&s.load>0);
+const liftGroup=zone=>{const r=PLAN.active.find(r=>r.kind==='lift'&&(r.szone||'T')===zone);if(!r||!r.sec)return null;const g=GROUPS[`${r.sec}${zone}`];return g&&g.shown<g.list.length?g:null;};
 let windHold=0;
-function setCraneCfg(c){CFG=c;crane.top=LV(c.clamp)+STICK;updateMast(LV(c.seat),crane.top);seatFrame.position.y=LV(c.seat)+0.2;clampFrame.position.y=LV(c.clamp)+0.2;}
-function updateCrane(dv,ds,t){
-  const k=dv;crane.phi=approach(crane.phi,crane.phiT,0.34*k);crane.theta=approach(crane.theta,crane.thetaT,0.2*k);crane.hookY=approach(crane.hookY,crane.hookYT,5.5*k);
-  slew.rotation.y=crane.phi;jib.rotation.z=crane.theta;
-  const tip=crTip(crane.phi,crane.theta);crane.hookY=Math.min(crane.hookY,tip.y-2);hook.position.set(tip.x,crane.hookY,tip.z);
-  setLine(ropeHoist,tip,new THREE.Vector3(tip.x,crane.hookY+0.7,tip.z));const aW=aTop.clone();slew.localToWorld(aW);setLine(ropeLuff,aW,tip);
-  if(crane.load){const L=crane.load;loadMesh.visible=true;loadMesh.scale.set(L.s[0],L.s[1],L.s[2]);loadMesh.material=L.mat;const hang=L.vertical?L.s[1]/2+1.0:1.65;loadMesh.position.set(tip.x,crane.hookY-hang,tip.z);
-    const hp=new THREE.Vector3(tip.x,crane.hookY,tip.z);const e=L.vertical?0:0.35;
-    setLine(sling1,hp,new THREE.Vector3(tip.x+(L.alongX?L.s[0]*e:0),crane.hookY-1.2,tip.z+(L.alongX?0:L.s[2]*e)));setLine(sling2,hp,new THREE.Vector3(tip.x-(L.alongX?L.s[0]*e:0),crane.hookY-1.2,tip.z-(L.alongX?0:L.s[2]*e)));sling1.visible=sling2.visible=true;}
-  else{loadMesh.visible=false;sling1.visible=sling2.visible=false;}
-  const arrived=Math.abs(crane.phi-crane.phiT)<1e-3&&Math.abs(crane.theta-crane.thetaT)<1e-3&&Math.abs(crane.hookY-crane.hookYT)<0.05;
-  if(CFG.climbing&&workHours(t)){crane.desc='爬升作業中';crane.st='idle';crane.load=null;return;}
-  if(windHold>0){windHold-=ds;crane.desc='強風暫停';return;}
-  switch(crane.st){
-    case 'idle':{crane.desc='待命';crane.wait-=ds;if(crane.wait>0||!workHours(t))break;
-      const tr=parkedTrailer();const g=liftGroup();
-      if(tr&&tr.cargo==='steel'&&g){crane.job={type:'member',tr,g};aimAt(-4,-34.3);crane.hookYT=safeY();crane.st='goPick';crane.desc='回拖車取料';}
-      else if(tr){crane.job={type:tr.cargo==='damper'?'damper':'mat',tr};aimAt(-4,-34.3);crane.hookYT=safeY();crane.st='goPick';}
-      else if(PLAN.crews.rebar||PLAN.crews.form){crane.job={type:PLAN.crews.rebar?'rebar':'ply'};aimAt(-7.5,-10);crane.hookYT=safeY();crane.st='goPick';crane.desc='地面材料區';}
-      else crane.wait=rnd(10,20);break;}
-    case 'goPick':if(arrived){crane.hookYT=['rebar','ply'].includes(crane.job.type)?1.6:3.0;crane.st='lowerPick';crane.desc='下鉤';}break;
-    case 'lowerPick':if(arrived){crane.st='rig';crane.wait=3.5;crane.desc='掛勾中';}break;
-    case 'rig':crane.wait-=ds;if(crane.wait<=0){const j=crane.job;
-        if(j.type==='member'){const m=j.g.list[j.g.shown];if(!m){crane.st='back';break;}j.m=m;const vertical=m.kind.startsWith('col');crane.load={s:m.s,alongX:m.alongX,vertical,mat:vertical?(m.kind==='colB'?mat.steelB:mat.steelY):(m.kind==='G'?mat.steelY:mat.steelR),name:m.name+(vertical?'':` ${m.lv}F`)};j.tr.load=Math.max(0,j.tr.load-1);fillStack(j.tr);}
-        else if(j.type==='damper'){crane.load={s:[3.2,0.5,0.5],alongX:true,mat:mat.damper,name:'制震器'};j.tr.load--;fillStack(j.tr);}
-        else if(j.type==='mat'){crane.load={s:[3,0.9,1.2],alongX:true,mat:mat.deck,name:'DECK 浪板（一捆）'};j.tr.load--;fillStack(j.tr);}
-        else crane.load=j.type==='rebar'?{s:[6,0.5,1.0],alongX:true,mat:mat.rebarSolid,name:'鋼筋（一捆）'}:{s:[2.4,0.6,1.2],alongX:true,mat:mat.ply,name:'夾板（一捆）'};
-        crane.hookYT=safeY();crane.st='raise';crane.desc='起吊';ST.noiseBoost=4;}break;
-    case 'raise':if(arrived){const j=crane.job;
-        if(j.type==='member'){const m=j.m;aimAt(m.p[0],m.p[2]);crane.desc=`吊往 ${m.lv}F ${axisLabel(m.p[0],-m.p[2])}`;
+function setCraneCfg(c){CFG=c;TOWER.top=LV(c.clamp)+STICK;updateMast(LV(c.seat),TOWER.top);seatFrame.position.y=LV(c.seat)+0.2;clampFrame.position.y=LV(c.clamp)+0.2;}
+const PICK={tower:()=>{const tr=parkedTrailer('27');return tr?[tr.slot+1,PARK_YN]:null;},mobile:()=>{const tr=parkedTrailer('11');return tr?[tr.slot+1,-11.7]:null;}};
+function updateRig(r,dv,ds,t){
+  r.group.visible=r.on;if(!r.on){r.hook.visible=false;r.loadMesh.visible=false;[r.ropeHoist,r.ropeLuff,r.sl1,r.sl2].forEach(l=>l&&(l.visible=false));return;}
+  r.hook.visible=true;r.ropeHoist.visible=true;if(r.ropeLuff)r.ropeLuff.visible=true;
+  const k=dv;r.phi=approach(r.phi,r.phiT,(r.kind==='tower'?0.34:0.22)*k);r.theta=approach(r.theta,r.thetaT,0.18*k);r.hookY=approach(r.hookY,r.hookYT,5.0*k);
+  r.slew.rotation.y=r.phi-(r.kind==='mobile'?0:0);r.jib.rotation.z=r.theta;
+  const tip=rigTip(r);const tipT=rigTip(r,r.phiT,r.thetaT);if(r.hookYT>tipT.y-2)r.hookYT=tipT.y-2;r.hookY=Math.min(r.hookY,tip.y-2);r.hook.position.set(tip.x,r.hookY,tip.z);
+  setLine(r.ropeHoist,tip,new THREE.Vector3(tip.x,r.hookY+0.7,tip.z));if(r.ropeLuff){const aW=r.aTop.clone();r.slew.localToWorld(aW);setLine(r.ropeLuff,aW,tip);}
+  if(r.load){const L=r.load;r.loadMesh.visible=true;r.loadMesh.scale.set(L.s[0],L.s[1],L.s[2]);r.loadMesh.material=L.mat;const hang=L.vertical?L.s[1]/2+1.0:1.65;r.loadMesh.position.set(tip.x,r.hookY-hang,tip.z);
+    const hp=new THREE.Vector3(tip.x,r.hookY,tip.z);const e=L.vertical?0:0.35;
+    setLine(r.sl1,hp,new THREE.Vector3(tip.x+(L.alongX?L.s[0]*e:0),r.hookY-1.2,tip.z+(L.alongX?0:L.s[2]*e)));setLine(r.sl2,hp,new THREE.Vector3(tip.x-(L.alongX?L.s[0]*e:0),r.hookY-1.2,tip.z-(L.alongX?0:L.s[2]*e)));r.sl1.visible=r.sl2.visible=true;}
+  else{r.loadMesh.visible=false;r.sl1.visible=r.sl2.visible=false;}
+  const arrived=Math.abs(r.phi-r.phiT)<1e-3&&Math.abs(r.theta-r.thetaT)<1e-3&&Math.abs(r.hookY-r.hookYT)<0.05;
+  if(r.kind==='tower'&&CFG.climbing&&workHours(t)){r.desc='爬升作業中';r.st='idle';r.load=null;return;}
+  if(windHold>0){r.desc='強風暫停';return;}
+  switch(r.st){
+    case 'idle':{r.desc='待命';r.wait-=ds;if(r.wait>0||!workHours(t))break;
+      if(r.kind==='mobile'){const g=liftGroup('N'),pk=PICK.mobile();if(g&&pk){const tr=parkedTrailer('11');r.job={type:'member',tr,g,pick:pk};aimAt(r,pk[0],-pk[1]);r.hookYT=12;r.st='goPick';r.desc='回拖車取料';}else r.wait=rnd(6,12);break;}
+      const tr=parkedTrailer('27');const g=liftGroup('T');const pk=PICK.tower();
+      if(tr&&tr.cargo==='steel'&&g){r.job={type:'member',tr,g,pick:pk};}
+      else if(tr){r.job={type:tr.cargo==='damper'?'damper':'mat',tr,pick:pk};}
+      else if(PLAN.crews.rebar||PLAN.crews.form){r.job={type:PLAN.crews.rebar?'rebar':'ply',pick:[2.0,30.8]};}
+      else{r.wait=rnd(10,20);break;}
+      aimAt(r,r.job.pick[0],-r.job.pick[1]);r.hookYT=safeY(r);r.st='goPick';r.desc=r.job.tr?'回拖車取料':'地面材料區';break;}
+    case 'goPick':if(arrived){r.hookYT=['rebar','ply'].includes(r.job.type)?1.6:3.0;r.st='lowerPick';r.desc='下鉤';}break;
+    case 'lowerPick':if(arrived){r.st='rig';r.wait=3.5;r.desc='掛勾中';}break;
+    case 'rig':r.wait-=ds;if(r.wait<=0){const j=r.job;
+        if(j.type==='member'){const m=j.g.list[j.g.shown];if(!m){r.st='back';break;}j.m=m;const vertical=m.kind.startsWith('col');r.load={s:m.s,alongX:m.alongX,vertical,mat:vertical?(m.kind==='colB'?mat.steelB:mat.steelY):(m.kind==='G'?mat.steelY:mat.steelR),name:m.name+(vertical?'':` ${m.lv}F`)};j.tr.load=Math.max(0,j.tr.load-1);fillStack(j.tr);}
+        else if(j.type==='damper'){r.load={s:[3.2,0.5,0.5],alongX:true,mat:mat.damper,name:'制震器'};j.tr.load--;fillStack(j.tr);}
+        else if(j.type==='mat'){r.load={s:[3,0.9,1.2],alongX:true,mat:mat.deck,name:'DECK 浪板（一捆）'};j.tr.load--;fillStack(j.tr);}
+        else r.load=j.type==='rebar'?{s:[6,0.5,1.0],alongX:true,mat:mat.rebarSolid,name:'鋼筋（一捆）'}:{s:[2.4,0.6,1.2],alongX:true,mat:mat.ply,name:'夾板（一捆）'};
+        r.hookYT=safeY(r);r.st='raise';r.desc='起吊';ST.noiseBoost=4;}break;
+    case 'raise':if(arrived){const j=r.job;
+        if(j.type==='member'){const m=j.m;aimAt(r,m.p[0],m.p[2]);r.desc=`吊往 ${m.lv}F ${axisLabel(m.p[0],-m.p[2])}`;
           if(!m.kind.startsWith('col')){const ends=m.alongX?[[m.cx-m.L/2-0.3,m.cy],[m.cx+m.L/2+0.3,m.cy]]:[[m.cx,m.cy-m.L/2-0.3],[m.cx,m.cy+m.L/2+0.3]];
-            WORKERS.filter(w=>w.role==='st_conn'&&w.g.visible&&w.stage==='floor').slice(0,2).forEach((w,i)=>{w.connect=V(ends[i][0],ends[i][1],LV(m.lv));w.connectYaw=Math.atan2(m.cx-ends[i][0],-m.cy+ends[i][1]);});}}
-        else if(j.type==='damper'){aimAt(pick([4.7,25.9]),-pick([26.75,0]));crane.desc='吊往制震器樓層';}
-        else if(j.type==='mat'){aimAt(rnd(4,28),-rnd(3,24));crane.desc=`吊往 ${Math.round(TOP.lv)}F`;}
-        else{const tl=pick(TILES);aimAt(tl.cx,-tl.cy);crane.desc='吊往 3F 版';}
-        crane.st='goPlace';}break;
-    case 'goPlace':if(arrived){const j=crane.job;crane.hookYT=j.type==='member'?(j.m.kind.startsWith('col')?j.m.top+1.0:j.m.top+1.65+0.45):j.type==='mat'?LV(Math.round(TOP.lv))+2.3:j.type==='damper'?LV(Math.round(TOP.lv))+2.5:LV(3)+2.2;crane.st='lowerPlace';crane.desc='就位';}break;
-    case 'lowerPlace':if(arrived){crane.st='connect';crane.wait=crane.job.type==='member'?5:2.5;crane.desc=crane.job.type==='member'?'接合、穿螺栓':'卸料';}break;
-    case 'connect':crane.wait-=ds;if(crane.wait<=0){const j=crane.job;ST.lifts++;
-        if(j.type==='member'){j.g.shown=Math.min(j.g.list.length,j.g.shown+1);steelDirty=true;log(`第 ${ST.lifts} 吊：${crane.load.name} 就位（${axisLabel(j.m.p[0],-j.m.p[2])}）`,'lift');WORKERS.forEach(w=>w.connect=null);}
-        else log(`第 ${ST.lifts} 吊：${crane.load.name}`,'lift');
-        crane.load=null;crane.hookYT=safeY();crane.st='back';crane.desc='收鉤';}break;
-    case 'back':if(arrived){crane.st='idle';crane.wait=rnd(2,6);}break;
+            WORKERS.filter(w=>w.role==='st_conn'&&w.g.visible&&w.stage==='floor'&&!w.connect).slice(0,2).forEach((w,i)=>{w.connect=V(ends[i][0],ends[i][1],LV(m.lv));w.connectYaw=Math.atan2(m.cx-ends[i][0],-m.cy+ends[i][1]);});}}
+        else if(j.type==='damper'){aimAt(r,pick([4.7,25.9]),-pick([26.75,9.2]));r.desc='吊往制震器樓層';}
+        else if(j.type==='mat'){aimAt(r,rnd(6,26),-rnd(10,26));r.desc=`吊往 ${Math.round(TOP.lv)}F`;}
+        else{const tl=pick(TILES.filter(t=>inReach(t.cx,t.cy)));aimAt(r,tl.cx,-tl.cy);r.desc=`吊往 ${CYCN}F 版`;}
+        r.st='goPlace';}break;
+    case 'goPlace':if(arrived){const j=r.job;r.hookYT=j.type==='member'?(j.m.kind.startsWith('col')?j.m.top+1.0:j.m.top+1.65+0.45):j.type==='mat'?LV(Math.round(TOP.lv))+2.3:j.type==='damper'?LV(Math.round(TOP.lv))+2.5:LV(CYCN)+2.2;r.st='lowerPlace';r.desc='就位';}break;
+    case 'lowerPlace':if(arrived){r.st='connect';r.wait=r.job.type==='member'?5:2.5;r.desc=r.job.type==='member'?'接合、穿螺栓':'卸料';}break;
+    case 'connect':r.wait-=ds;if(r.wait<=0){const j=r.job;ST.lifts++;r.lifts++;
+        if(j.type==='member'){j.g.shown=Math.min(j.g.list.length,j.g.shown+1);steelDirty=true;log(`${r.name}第 ${r.lifts} 吊：${r.load.name} 就位（${axisLabel(j.m.p[0],-j.m.p[2])}）`,'lift');WORKERS.forEach(w=>w.connect=null);}
+        else log(`${r.name}第 ${r.lifts} 吊：${r.load.name}`,'lift');
+        r.load=null;r.hookYT=r.kind==='tower'?safeY(r):14;r.st='back';r.desc='收鉤';}break;
+    case 'back':if(arrived){r.st='idle';r.wait=rnd(2,6);}break;
   }
 }
+const updateCrane=(dv,ds,t)=>RIGS.forEach(r=>updateRig(r,dv,ds,t));
 
 /* =====================================================================
    12. vehicles, effects, weather, sun
    ===================================================================== */
-const PARK_YN=34.3;
+const PARK_YN=34.3;const laneY=s=>s.lane==='11'?-11.7:PARK_YN;
 function updateVehicles(dv,t){
   TRAFFIC.forEach(c=>{c.d+=c.speed*dv;const {pos,dir}=pointAt(c.path,c.d);const side=new THREE.Vector3(-dir.z,0,dir.x);c.g.position.copy(pos).addScaledVector(side,c.offset);c.g.rotation.y=Math.atan2(-dir.z,dir.x);});
   SCHED.forEach(s=>{
-    if(s.state==='away'&&t>=s.arrive&&t<s.leave-5){if(SCHED.some(o=>o!==s&&o.g===s.g&&o.state!=='away'&&o.state!=='done'))return;s.state='in';s.g.visible=true;s.g.position.set(48,0,-37.6);fillStack(s);log(`${s.name} ${s.plate} 抵達 27 巷大門（${s.role}）`,'veh');}
-    if(s.state==='in'){const tgt=V(s.slot,PARK_YN,0);const d=tgt.clone().sub(s.g.position);d.y=0;const L=d.length();if(L<0.15){s.state='parked';s.g.rotation.y=Math.PI;if(s.kind==='pump')setPumpBoom(s.g);}else{s.g.position.addScaledVector(d,Math.min(1,6*dv/L));s.g.rotation.y=Math.atan2(-d.z,d.x);}}
-    if(s.state==='parked'&&(t>=s.leave||(s.kind==='trailer'&&s.load<=0&&!(crane.job&&crane.job.tr===s&&crane.st!=='idle')))){s.state='out';log(`${s.name} ${s.plate} 卸料完成離場`,'veh');}
-    if(s.state==='out'){s.g.position.x-=6*dv;s.g.rotation.y=Math.PI;if(s.g.position.x<-75){s.state='done';s.g.visible=false;}}
+    if(s.state==='away'&&t>=s.arrive&&t<s.leave-5){if(SCHED.some(o=>o!==s&&o.g===s.g&&o.state!=='away'&&o.state!=='done'))return;s.state='in';s.g.visible=true;if(s.lane==='11')s.g.position.set(-60,0,11.7);else s.g.position.set(46,0,-37.6);fillStack(s);log(`${s.name} ${s.plate} 抵達 27 巷大門（${s.role}）`,'veh');}
+    if(s.state==='in'){const tgt=V(s.slot,laneY(s),0);const d=tgt.clone().sub(s.g.position);d.y=0;const L=d.length();if(L<0.15){s.state='parked';s.g.rotation.y=s.lane==='11'?0:Math.PI;if(s.kind==='pump')setPumpBoom(s.g);}else{s.g.position.addScaledVector(d,Math.min(1,6*dv/L));s.g.rotation.y=Math.atan2(-d.z,d.x);}}
+    if(s.state==='parked'&&(t>=s.leave||(s.kind==='trailer'&&s.load<=0&&!RIGS.some(r=>r.job&&r.job.tr===s&&r.st!=='idle')))){s.state='out';log(`${s.name} ${s.plate} 卸料完成離場`,'veh');}
+    if(s.state==='out'){if(s.lane==='11'){s.g.position.x+=6*dv;s.g.rotation.y=0;if(s.g.position.x>52){s.state='done';s.g.visible=false;}}else{s.g.position.x-=6*dv;s.g.rotation.y=Math.PI;if(s.g.position.x<-75){s.state='done';s.g.visible=false;}}}
     if(s.g.userData.drum&&s.g.visible)s.g.userData.drum.rotation.y+=dv*2;
   });
 }
 function setPumpBoom(g){const b=g.userData.boom;if(!b||b.children.length)return;const P=[new THREE.Vector3(0,0.3,0),new THREE.Vector3(-1,10,0),new THREE.Vector3(-5,13,-6),new THREE.Vector3(-10,9.5,-12)];
   // boom drawn in the truck's local frame (truck faces -x when parked)
   for(let i=1;i<P.length;i++)g.userData.seg(P[i-1],P[i]);}
-function resyncVehicles(t){SCHED.forEach(s=>{const busy=SCHED.find(o=>o!==s&&o.g===s.g&&t>=o.arrive&&t<o.leave);if(t>=s.arrive&&t<s.leave&&!(busy&&busy.arrive<s.arrive)){s.state='parked';s.g.visible=true;s.g.position.set(s.slot,0,-PARK_YN);s.g.rotation.y=Math.PI;if(s.kind==='pump')setPumpBoom(s.g);if(s.load!==undefined){s.load0=s.load0??s.load;s.load=Math.max(2,Math.round(s.load0*(1-(t-s.arrive)/(s.leave-s.arrive))));fillStack(s);}}else{s.state=t>=s.leave?'done':'away';if(!SCHED.some(o=>o!==s&&o.g===s.g&&t>=o.arrive&&t<o.leave))s.g.visible=false;}});}
+function resyncVehicles(t){SCHED.forEach(s=>{const busy=SCHED.find(o=>o!==s&&o.g===s.g&&t>=o.arrive&&t<o.leave);if(t>=s.arrive&&t<s.leave&&!(busy&&busy.arrive<s.arrive)){s.state='parked';s.g.visible=true;s.g.position.set(s.slot,0,-laneY(s));s.g.rotation.y=s.lane==='11'?0:Math.PI;if(s.kind==='pump')setPumpBoom(s.g);if(s.load!==undefined){s.load0=s.load0??s.load;s.load=Math.max(2,Math.round(s.load0*(1-(t-s.arrive)/(s.leave-s.arrive))));fillStack(s);}}else{s.state=t>=s.leave?'done':'away';if(!SCHED.some(o=>o!==s&&o.g===s.g&&t>=o.arrive&&t<o.leave))s.g.visible=false;}});}
 const SPN=420;const spGeo=new THREE.BufferGeometry();const spPos=new Float32Array(SPN*3).fill(-999);spGeo.setAttribute('position',new THREE.BufferAttribute(spPos,3));
 const spV=new Float32Array(SPN*3),spL=new Float32Array(SPN);let spI=0;
 const sparks=new THREE.Points(spGeo,new THREE.PointsMaterial({color:0xffc35a,size:0.09,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));sparks.frustumCulled=false;scene.add(sparks);
@@ -1087,7 +1160,7 @@ const ST={lifts:0,checks:0,caught:0,noiseBoost:0};
 const WX={t:21,h:70,w:4,pm25:9,pm10:12,db:55,cond:'多雲時晴',gustAt:rnd(680,880),gustDone:false};
 function updateWeather(t,ds){
   WX.t=17.6+5.2*Math.sin(Math.PI*clamp((t-390)/560,0,1))+Math.sin(t/37)*0.25;WX.h=80-14*Math.sin(Math.PI*clamp((t-390)/560,0,1));WX.w=3.6+1.6*Math.sin(t/23)+Math.sin(t/7.3)*0.7;
-  if(!WX.gustDone&&t>=WX.gustAt&&t<WX.gustAt+12){WX.w=10.6+Math.sin(t)*0.4;if(windHold<=0&&crane.st==='idle'&&!CFG.climbing){windHold=12;log('陣風 10.6 m/s（塔吊高度）：塔吊暫停作業','warn');}}
+  if(!WX.gustDone&&t>=WX.gustAt&&t<WX.gustAt+12){WX.w=10.6+Math.sin(t)*0.4;if(windHold<=0&&RIGS.every(r=>r.st==='idle')&&!CFG.climbing){windHold=12;log('陣風 10.6 m/s（塔吊高度）：塔吊暫停作業','warn');}}
   if(t>=WX.gustAt+12)WX.gustDone=true;
   WX.pm25=Math.round(9+3*Math.sin(t/90)+(ST.noiseBoost>0?2:0));WX.pm10=WX.pm25+Math.round(4+2*Math.sin(t/50));
   let weld=0,ham=0;WORKERS.forEach(w=>{if(!w.g.visible)return;if(w.pose==='weld')weld++;else if(w.pose==='hammer')ham++;});const trucks=SCHED.filter(s=>s.state==='parked').length;
@@ -1156,7 +1229,7 @@ function renderPanels(){
   $('#crew').innerHTML=Object.entries(st).filter(([,s])=>s.n>0).map(([k,s])=>`<div class="row"><span class="dot" style="background:${TRADE[k].hex}"></span><div><div style="display:flex;justify-content:space-between"><span>${TRADE[k].n}${k==='mgmt'?'人員':'班'}</span><span class="num">${s.on}/${s.n}</span></div><div class="mini"><i style="width:${s.work/s.n*100}%;background:var(--ok)"></i><i style="width:${s.move/s.n*100}%;background:var(--info)"></i><i style="width:${s.rest/s.n*100}%;background:#8a949c"></i><i style="width:${s.slack/s.n*100}%;background:var(--bad)"></i></div></div></div>`).join('')||'<div class="sub">今天沒有工班進場</div>';
   const c=CFG;$('#crTitle').textContent=c.climbing?`塔吊 · 爬升中 → 座 ${c.to[0]}F 夾 ${c.to[1]}F`:`塔吊 · 座 ${Math.round(c.seat)}F 夾 ${Math.round(c.clamp)}F`;
   const s=c.climbing&&workHours(t)?['爬升中','warn']:windHold>0?['強風暫停','bad']:crane.st==='idle'?(workHours(t)?['待命','mute']:['停機','mute']):['作業中','ok'];const cs=$('#crSt');cs.textContent=s[0];cs.className='chip '+s[1];
-  $('#crLifts').textContent=ST.lifts;$('#crLoad').textContent=crane.load?crane.load.name:crane.desc;$('#crR').textContent=(PIV.x+JIB_L*Math.cos(crane.theta)).toFixed(1)+' m';$('#crH').textContent=crane.hookY.toFixed(1)+' m';
+  $('#crLifts').textContent=MOBILE.on?`${TOWER.lifts}（吊卡車 ${MOBILE.lifts}）`:TOWER.lifts;$('#crLoad').textContent=crane.load?crane.load.name:crane.desc;$('#crR').textContent=(PIV.x+JIB_L*Math.cos(crane.theta)).toFixed(1)+' m';$('#crH').textContent=crane.hookY.toFixed(1)+' m';
   $('#chkStat').textContent=`${ST.checks} 次 · 抓到 ${ST.caught}`;
   $('#wxT').textContent=WX.t.toFixed(0)+'°';$('#wxH').textContent=Math.round(WX.h)+'%';$('#wxW').textContent=WX.w.toFixed(1)+' m/s';$('#wxC').textContent=WX.cond;
   const wt=$('#wxTag');if(WX.w>=10){wt.textContent='停止吊掛';wt.className='chip bad';}else if(WX.w>=8){wt.textContent='注意風速';wt.className='chip warn';}else{wt.textContent='可吊掛';wt.className='chip ok';}
@@ -1176,10 +1249,10 @@ function pickWorker(cx,cy){const r=renderer.domElement.getBoundingClientRect();l
     const ax=(a.x+1)/2*r.width+r.left,ay=(1-a.y)/2*r.height+r.top,bx=(b.x+1)/2*r.width+r.left,by=(1-b.y)/2*r.height+r.top;const hpx=Math.abs(by-ay);
     const d=Math.min(Math.hypot(cx-bx,cy-by),Math.hypot(cx-ax,cy-ay));const th=Math.max(12,hpx*0.6);if(d<th&&d<bd){bd=d;best=w;}});return best;}
 function pickAt(cx,cy){const w=pickWorker(cx,cy);if(w)return {worker:w};const r=renderer.domElement.getBoundingClientRect();ptr.set((cx-r.left)/r.width*2-1,-(cy-r.top)/r.height*2+1);ray.setFromCamera(ptr,camera);
-  const h2=ray.intersectObjects([crane,...SCHED.filter(s=>s.g.visible).map(s=>s.g)],true);if(h2.length){let p=h2[0].object;while(p){if(p===crane)return {crane:true};const v=SCHED.find(s=>s.g===p&&s.state!=='away'&&s.state!=='done');if(v)return {vehicle:v};p=p.parent;}}return null;}
+  const h2=ray.intersectObjects([craneG,...(mcrane.visible?[mcrane]:[]),...SCHED.filter(s=>s.g.visible).map(s=>s.g)],true);if(h2.length){let p=h2[0].object;while(p){if(p===craneG)return {crane:true};if(p===mcrane)return {crane:true,mobile:true};const v=SCHED.find(s=>s.g===p&&s.state!=='away'&&s.state!=='done');if(v)return {vehicle:v};p=p.parent;}}return null;}
 renderer.domElement.addEventListener('pointerdown',e=>{downXY=[e.clientX,e.clientY];});
 renderer.domElement.addEventListener('pointerup',e=>{if(!downXY)return;const moved=Math.hypot(e.clientX-downXY[0],e.clientY-downXY[1]);downXY=null;if(moved>5)return;const h=pickAt(e.clientX,e.clientY);
-  if(h&&h.worker)selectWorker(h.worker);else if(h&&h.crane)showInfoCard('crane');else if(h&&h.vehicle)showInfoCard('veh',h.vehicle);else closeCard();});
+  if(h&&h.worker)selectWorker(h.worker);else if(h&&h.crane)showInfoCard(h.mobile?'mobile':'crane');else if(h&&h.vehicle)showInfoCard('veh',h.vehicle);else closeCard();});
 let tipT=0;renderer.domElement.addEventListener('pointermove',e=>{if(e.buttons)return;const now=performance.now();if(now-tipT<70)return;tipT=now;const h=pickAt(e.clientX,e.clientY);const tip=$('#tip');
   if(h){tip.hidden=false;tip.textContent=h.worker?`${h.worker.name} · ${TRADE[h.worker.trade].n}${ROLE_LABEL[h.worker.role]?'・'+ROLE_LABEL[h.worker.role]:''}`:h.crane?'塔吊':`${h.vehicle.name} ${h.vehicle.plate}`;tip.style.left=(e.clientX+14)+'px';tip.style.top=(e.clientY+10)+'px';renderer.domElement.style.cursor='pointer';}
   else{tip.hidden=true;renderer.domElement.style.cursor='';}});
@@ -1201,8 +1274,11 @@ function renderCard(w){const c=$('#card');const tr=TRADE[w.trade];
   $('#c_mood').textContent=`${emo} ${mt}`;const mb=$('#c_moodbar');mb.style.width=w.mood+'%';mb.style.background=w.mood>55?'var(--ok)':w.mood>35?'var(--warn)':'var(--bad)';
   $('#c_prog').textContent=has?pctTxt(p):'—';$('#c_progbar').style.width=(p*100)+'%';$('#c_quote').textContent=`「${w.quote}」`;const cf=$('#cf');cf.textContent=follow===w?'停止跟拍':'跟拍';cf.classList.toggle('on',follow===w);}
 function showInfoCard(kind,v){selected=null;ring.visible=false;const c=$('#card');c.dataset.wid='';
+  if(kind==='mobile'){const m=MOBILE,r=m.piv.x+m.L*Math.cos(m.theta);c.innerHTML=`<div class="hd"><div class="av" style="background:#e8b52a">吊</div><div><b>吊卡車（非塔吊區吊裝）</b><span class="sub">停 11 巷 · 吊臂 ${MC_L} m（模擬）</span></div><button class="x" id="cx">✕</button></div>
+   <div class="kv"><span>狀態</span><b>${esc(m.desc)}</b><span>吊物</span><b>${esc(m.load?m.load.name:'—')}</b><span>作業半徑</span><b class="num">${r.toFixed(1)} m</b><span>今日吊次</span><b class="num">${m.lifts}</b></div>
+   <div class="quote">塔吊臂長 20 m，吊不到南側的非塔吊區，這一區的鋼柱、鋼梁改用吊卡車從 11 巷吊裝。</div>`;c.hidden=false;$('#cx').onclick=closeCard;return;}
   if(kind==='crane'){const r=PIV.x+JIB_L*Math.cos(crane.theta);const cl=ROWS.filter(r=>r.kind==='climb');
-    c.innerHTML=`<div class="hd"><div class="av" style="background:var(--crane);color:#fff">吊</div><div><b>動臂式塔吊</b><span class="sub">座 ${Math.round(CFG.seat)}F、夾 ${Math.round(CFG.clamp)}F · 臂長 ${JIB_L} m</span></div><button class="x" id="cx">✕</button></div>
+    c.innerHTML=`<div class="hd"><div class="av" style="background:var(--crane);color:#fff">吊</div><div><b>動臂式塔吊</b><span class="sub">TOP SKY TD2030 · 座 ${Math.round(CFG.seat)}F、夾 ${Math.round(CFG.clamp)}F · 臂長 ${JIB_L} m</span></div><button class="x" id="cx">✕</button></div>
    <div class="kv"><span>狀態</span><b>${esc(CFG.climbing&&workHours(simT)?'爬升作業中':crane.desc)}</b><span>吊物</span><b>${esc(crane.load?crane.load.name:'—')}</b><span>作業半徑</span><b class="num">${r.toFixed(1)} m</b><span>吊鉤高度</span><b class="num">${crane.hookY.toFixed(1)} m</b><span>今日吊次</span><b class="num">${ST.lifts}</b><span>風速</span><b class="num">${WX.w.toFixed(1)} m/s</b></div>
    <div class="quote">${cl.length?'爬升紀錄：'+cl.map(r=>`${mdOf(r.d0)} ${esc(r.short.replace(/（.*?）/,''))}${r.seat?`（座${r.seat}F夾${r.clamp}F）`:''}`).join('；'):'排程裡沒有爬升紀錄'}</div>`;}
   else{c.innerHTML=`<div class="hd"><div class="av" style="background:var(--info);color:#fff">車</div><div><b>${esc(v.name)}</b><span class="sub">${esc(v.plate)}（模擬）</span></div><button class="x" id="cx">✕</button></div>
@@ -1228,6 +1304,7 @@ function inspect(w){if(inspecting)return;
     inspecting=false;renderPanels();},1700);}
 $('#btnCheck').onclick=()=>inspect(selected);
 addEventListener('keydown',e=>{if(e.key==='Escape')closeCard();});
+$('#btnNb').onclick=e=>{NEIGH.visible=!NEIGH.visible;e.currentTarget.classList.toggle('on',NEIGH.visible);};
 $('#btnNet').onclick=e=>{netsShown=!netsShown;NETS.visible=netsShown;e.currentTarget.classList.toggle('on',netsShown);};
 document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{speed=+b.dataset.speed;document.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x===b));});
 $('#btnL').onclick=()=>{$('#left').classList.toggle('open');$('#right').classList.remove('open');};
@@ -1240,23 +1317,30 @@ $('#dPrev').onclick=()=>setDate(DATE-1);$('#dNext').onclick=()=>setDate(DATE+1);
 let simT=9*60+20,speed=60;
 function syncSteel(t,snap){Object.values(GROUPS).forEach(g=>{const target=Math.round(erectFrac(g.sec,g.zone,DATE,t)*g.list.length);const lifting=PLAN.active.some(r=>r.kind==='lift'&&r.sec===g.sec&&(r.szone||'T')===g.zone);
     if(snap||!lifting){if(g.shown!==target){g.shown=target;steelDirty=true;}}else if(target-g.shown>4){g.shown=target-2;steelDirty=true;}});}
-function sceneLabels(){const L=[];const lvls=new Set([2,3,8,Math.round(CFG.seat),Math.round(CFG.clamp),Math.round(TOP.lv)]);
+function sceneLabels(){const L=[];const lvls=new Set([2,CYCN,8,Math.round(CFG.seat),Math.round(CFG.clamp),Math.round(TOP.lv)]);
   if(CFG.climbing){lvls.delete(Math.round(CFG.seat));lvls.delete(Math.round(CFG.clamp));lvls.add(CFG.to[0]);lvls.add(CFG.to[1]);}
   const seatN=CFG.climbing?CFG.to[0]:Math.round(CFG.seat),clampN=CFG.climbing?CFG.to[1]:Math.round(CFG.clamp);
-  lvls.forEach(n=>{let t=`${n}F`;if(n===3)t+=CYC.pour>=1?' 版已澆置':' 版施工中';if(n===8)t+=' DECK 遮斷';if(n===seatN)t+=CFG.climbing?' 新塔吊座':' 塔吊座';if(n===clampN)t+=CFG.climbing?' 新塔吊夾':' 塔吊夾';if(n===Math.round(TOP.lv))t+=' 鋼構頂';L.push([t,V(35.0,7,LV(n)+0.9)]);});
+  lvls.forEach(n=>{let t=`${n}F`;if(n===CYCN)t+=CYC.pour>=1?' 版已澆置':' 版施工中';if(n===8)t+=' DECK 遮斷';if(n===seatN)t+=CFG.climbing?' 新塔吊座':' 塔吊座';if(n===clampN)t+=CFG.climbing?' 新塔吊夾':' 塔吊夾';if(n===Math.round(TOP.lv))t+=' 鋼構頂';L.push([t,V(35.0,7,LV(n)+0.9)]);});
   L.push(['B6～B1 地下室已完成',V(39.4,7,1.4),{bg:'rgba(16,20,26,.6)',px:30}]);L.push(['汽機車共用車道 S:1/8',V(-9.8,24,1.6),{bg:'rgba(16,20,26,.7)',px:28}]);
-  L.push([CFG.climbing?`塔吊爬升中 → 座${CFG.to[0]}F夾${CFG.to[1]}F`:`塔吊 座${Math.round(CFG.seat)}F夾${Math.round(CFG.clamp)}F`,V(CR.x,CR.yN,crane.top+5.2),{bg:'rgba(160,30,24,.85)',px:30}]);L.push(['施工電梯',V(HO.x+1.8,HO.yN,hoistTop+1),{bg:'rgba(30,80,170,.85)',px:30,scale:0.045}]);setLabels(L);}
+  L.push([CFG.climbing?`塔吊爬升中 → 座${CFG.to[0]}F夾${CFG.to[1]}F`:`塔吊 座${Math.round(CFG.seat)}F夾${Math.round(CFG.clamp)}F`,V(CR.x,CR.yN,TOWER.top+4.6),{bg:'rgba(160,30,24,.85)',px:30}]);L.push(['施工電梯 SC200',V(HO.x+1.8,HO.yN,hoistTop+1),{bg:'rgba(30,80,170,.85)',px:30,scale:0.045}]);setLabels(L);}
 let lastCfgKey='';
 function applyDateState(t,snap){
   CYC_t=t;updateCycle(DATE,t);syncSteel(t,snap);if(steelDirty)rebuildSteel();
-  const c=craneCfg(DATE,t);const key=`${c.seat.toFixed(2)}|${c.clamp.toFixed(2)}`;if(key!==lastCfgKey||snap){setCraneCfg(c);buildHoist(Math.max(LV(12),TOP.lv>=13?LV(Math.round(TOP.lv)-1):0)+3);}
+  const N=cycleFloor(DATE);if(N!==CYCN||snap){CYCN=N;CYCG.position.y=LV(N)-LV(3);}
+  const fin=finishedFloors(DATE).filter(f=>f!==CYCN);const colF=[...fin,...(CYC.pour>=1?[CYCN]:[])];const rcKey=fin.join(',')+'|'+colF.join(',');if(rcKey!==lastRC||snap){lastRC=rcKey;rebuildRC(fin,colF);}
+  buildTowerScaffold(Math.max(3,...fin));
+  const served=[1,...Array.from({length:Math.max(0,Math.min(23,Math.round(TOP.lv)-1)-2)},(_,i)=>i+3)];buildHoist(served);
+  const c=craneCfg(DATE,t);const key=`${c.seat.toFixed(2)}|${c.clamp.toFixed(2)}`;if(key!==lastCfgKey||snap){setCraneCfg(c);}
   CFG=c;const dm=[];ROWS.filter(r=>r.kind==='damper'&&r.d1<DATE||(r.kind==='damper'&&r.d0<=DATE&&rowPct(r,DATE,t)>0.5)).forEach(r=>{const f0=r.f0||3*(r.sec||3)-3,f1=r.f1||f0+2;for(let f=f0;f<=f1;f++)dm.push(f);});setDampers([...new Set(dm)].slice(0,18));
   const k2=key+'|'+TOP.lv+'|'+CYC.pour+'|'+!!c.climbing;if(k2!==lastCfgKey){lastCfgKey=k2;sceneLabels();}
 }
-let CYC_t=0;
+let CYC_t=0,lastRC='';
+const floorOf=r=>{const m=(r.floor+' '+r.name).match(/(\d+)\s*F/);return m?+m[1]:3;};
+function cycleFloor(D){const {pour}=cycleRows(D);return pour?Math.max(3,floorOf(pour)):3;}
+function finishedFloors(D){return [...new Set(ROWS.filter(r=>r.kind==='pour'&&r.d1<D).map(floorOf))].filter(f=>f>=3).sort((a,b)=>a-b);}
 function setDate(D,t=null){
   DATE=D;if(t!==null)simT=t;ST.lifts=0;EVTS.length=0;windHold=0;WX.gustAt=rnd(680,880);WX.gustDone=false;
-  crane.st='idle';crane.load=null;crane.job=null;crane.wait=1;
+  RIGS.forEach(r=>{r.st='idle';r.load=null;r.job=null;r.wait=1;r.lifts=0;});
   applyDateState(simT,true);planDay(D);applyDateState(simT,true);
   WORKERS.forEach(w=>{w.worked=0;w.mood=rnd(60,92);});
   resyncWorkers(simT);resyncVehicles(simT);
@@ -1267,7 +1351,7 @@ function resyncWorkers(t){const ph=phaseAt(t);
     if(!w.onDuty||ph==='night'||(ph==='leave'&&t>TT.leave+20)){w.stage='offsite';setVisible(w,false);return;}
     setVisible(w,true);if(ph==='gather'||ph==='cali'){w.stage='ground';w.g.position.copy(lineSlot(w));return;}
     w.stage=w.home===0?'ground':'floor';assign(w);w.g.position.copy(w.task.pos);w.worked=Math.max(0,Math.min(t,1005)-465-(t>615?15:0)-(t>780?60:0)-(t>915?15:0));});}
-function jumpTo(t){simT=t;applyDateState(t,true);resyncWorkers(t);resyncVehicles(t);crane.st='idle';crane.load=null;crane.wait=1;WORKERS.forEach(w=>w.connect=null);renderPanels();}
+function jumpTo(t){simT=t;applyDateState(t,true);resyncWorkers(t);resyncVehicles(t);RIGS.forEach(r=>{r.st='idle';r.load=null;r.job=null;r.wait=1;});WORKERS.forEach(w=>w.connect=null);renderPanels();}
 
 /* =====================================================================
    17. Notion connection (mcp capability)
@@ -1322,11 +1406,11 @@ function frame(now){
   aqT+=dtR;if(aqT>2){aqT=0;drawAQ({pm25:WX.pm25,pm10:WX.pm10,db:WX.db,t:WX.t,h:WX.h});}
   renderer.render(scene,camera);requestAnimationFrame(frame);
 }
-const hoistStops=[()=>0.2,()=>LV(3),()=>LV(8),()=>LV(Math.max(10,Math.round(TOP.lv)-1)),()=>LV(3),()=>0.2,()=>LV(2)];let hoistI=0,hoistWait=3;
+const hoistStops=[()=>0.6,()=>LV(CYCN),()=>LV(pick(HOIST_FLOORS.filter(n=>n>=3))||3),()=>0.6,()=>LV(Math.max(...HOIST_FLOORS)),()=>LV(CYCN-1>=3?CYCN-1:3)];let hoistI=0,hoistWait=3;
 
 // boot
 {const top=$('#top');const setH=()=>document.documentElement.style.setProperty('--topH',top.offsetHeight+'px');setH();new ResizeObserver(setH).observe(top);}
-window.__site={camera,controls,renderer,scene,setDate,jumpTo,useRows,
+window.__site={camera,controls,renderer,scene,setDate,jumpTo,useRows,RIGS,GROUPS,getPlan:()=>PLAN,getSched:()=>SCHED,
   advance(mins,step=0.25){for(let m=0;m<mins;m+=step){simT+=step;if(simT>=TT.end)setDate(DATE+1,TT.start);WORKERS.forEach(w=>updateWorker(w,step,step,simT));updateCrane(step,step,simT);updateVehicles(step,simT);updateWeather(simT,step);if(m%3<step)applyDateState(simT,false);}if(steelDirty)rebuildSteel();renderPanels();
     return {date:isoOf(DATE),t:hhmm(simT),lifts:ST.lifts,crane:crane.st,cfg:[CFG.seat.toFixed(1),CFG.clamp.toFixed(1)],top:TOP.lv,onDuty:WORKERS.filter(w=>w.onDuty).length,visible:WORKERS.filter(w=>w.g.visible).length,cyc:{...CYC},feed:FEED.slice(0,3).map(f=>hhmm(f.t)+' '+f.msg)};}};
 buildTimeline();updateWeather(simT,0);
